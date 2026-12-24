@@ -324,7 +324,7 @@
      - export.js (PNG / JPG / Print) is a dynamic import, loaded on click.
      ====================================================================== */
 
-  const VERSION = '20261224v3p';
+  const VERSION = '20261224v4';
   const TPL = root.dataset.template || 'boarding';
 
   /* ---------- Sample copy per template ---------- */
@@ -408,7 +408,8 @@
       coverage: 'Japan',
       data: '10 GB', validity: '15 Days',
       apnNotes: 'APN internet · Turn ON Data Roaming after landing.',
-      lpa: 'LPA:1$rsp.example.com$MATCHING-ID-DEMO',
+      smdp: 'rsp.example.com',
+      matchingId: 'MATCHING-ID-DEMO',
       from: 'Alex'
     },
     social: {
@@ -464,8 +465,15 @@
     sticker: { name: 'Sticker Pack Gift Card', short: 'Sticker Gift Card' },
     wallpaper: { name: 'Phone Wallpaper Card', short: 'Phone Wallpaper' }
   };
-  /* 12 one-click Style presets: palette + pattern + frame (all inside Shadow DOM) */
+  /* 17 card Style presets: palette + pattern + frame (all inside Shadow DOM).
+     The 5 airline-texture palettes are colour inspiration only — no airline names or logos. */
+  const AIRLINE_STYLE_IDS = ['porcelain-blue', 'ivory-navy', 'pearl-burgundy', 'jade-gold', 'indigo-champagne'];
   const STYLE_COMBOS = {
+    'porcelain-blue':   { name: 'Porcelain Blue',   palette: 'porcelain',   pattern: 'plain',     frame: 'classic' },
+    'ivory-navy':       { name: 'Ivory Navy-Red',   palette: 'ivorynavy',   pattern: 'linen',     frame: 'classic' },
+    'pearl-burgundy':   { name: 'Pearl Burgundy',   palette: 'pearlburgundy', pattern: 'dots',    frame: 'classic' },
+    'jade-gold':        { name: 'Jade Gold',        palette: 'jadegold',    pattern: 'arch',      frame: 'classic' },
+    'indigo-champagne': { name: 'Indigo Champagne', palette: 'indigo',      pattern: 'guilloche', frame: 'classic' },
     midnight:   { name: 'Midnight Ink',      palette: 'midnight',   pattern: 'guilloche', frame: 'classic' },
     ivory:      { name: 'Ivory Classic',     palette: 'ivory',      pattern: 'linen',     frame: 'classic' },
     rose:       { name: 'Rose Champagne',    palette: 'rose',       pattern: 'dots',      frame: 'postcard' },
@@ -490,25 +498,28 @@
     'film-frame':     { name: 'Film Frame',       palette: 'film',     pattern: 'plain', frame: 'film' },
     'obsidian-gold':  { name: 'Obsidian Gold',    palette: 'obsidian', pattern: 'plain', frame: 'classic' }
   };
+  const WALLPAPER_BASE_IDS = ['midnight', 'ivory', 'rose', 'gold', 'sage', 'ocean', 'lavender', 'terracotta', 'forest', 'espresso', 'coral', 'slate'];
+  const WALLPAPER_STYLE_IDS = WALLPAPER_BASE_IDS.concat(Object.keys(WALLPAPER_EXTRA));
   Object.keys(WALLPAPER_EXTRA).forEach(k => { STYLE_COMBOS[k] = WALLPAPER_EXTRA[k]; });
   const STYLE_IDS = Object.keys(STYLE_COMBOS);
-  /* 7 curated styles per normal card template (84 picks); wallpaper keeps all 20 */
+  /* 12 curated styles per normal card template (144 picks incl. the 5 airline-texture palettes); wallpaper keeps its 20 */
   const STYLE_PICKS = {
-    boarding:   ['midnight', 'gold', 'ivory', 'ocean', 'forest', 'terracotta', 'sage'],
-    concert:    ['midnight', 'ocean', 'coral', 'forest', 'rose', 'espresso', 'terracotta'],
-    hotel:      ['ivory', 'sage', 'ocean', 'gold', 'forest', 'lavender', 'slate'],
-    birthday:   ['coral', 'gold', 'rose', 'terracotta', 'lavender', 'ocean', 'ivory'],
-    dinner:     ['midnight', 'gold', 'rose', 'forest', 'terracotta', 'espresso', 'ivory'],
-    spa:        ['sage', 'ivory', 'lavender', 'rose', 'gold', 'ocean', 'slate'],
-    esim:       ['midnight', 'ocean', 'slate', 'forest', 'gold', 'ivory', 'sage'],
-    social:     ['coral', 'midnight', 'lavender', 'ocean', 'gold', 'rose', 'slate'],
-    occasion:   ['ivory', 'sage', 'gold', 'rose', 'terracotta', 'slate', 'midnight'],
-    invitation: ['ivory', 'gold', 'sage', 'midnight', 'rose', 'slate', 'lavender'],
-    giftcard:   ['midnight', 'gold', 'slate', 'forest', 'espresso', 'ocean', 'ivory'],
-    sticker:    ['coral', 'lavender', 'rose', 'gold', 'sage', 'terracotta', 'ocean']
+    boarding:   ['porcelain-blue', 'ivory-navy', 'pearl-burgundy', 'jade-gold', 'indigo-champagne', 'midnight', 'gold', 'ivory', 'ocean', 'forest', 'terracotta', 'sage'],
+    concert:    ['midnight', 'ocean', 'coral', 'forest', 'rose', 'espresso', 'terracotta', 'porcelain-blue', 'ivory-navy', 'pearl-burgundy', 'jade-gold', 'indigo-champagne'],
+    hotel:      ['ivory', 'sage', 'ocean', 'gold', 'forest', 'lavender', 'slate', 'porcelain-blue', 'ivory-navy', 'pearl-burgundy', 'jade-gold', 'indigo-champagne'],
+    birthday:   ['coral', 'gold', 'rose', 'terracotta', 'lavender', 'ocean', 'ivory', 'porcelain-blue', 'ivory-navy', 'pearl-burgundy', 'jade-gold', 'indigo-champagne'],
+    dinner:     ['midnight', 'gold', 'rose', 'forest', 'terracotta', 'espresso', 'ivory', 'porcelain-blue', 'ivory-navy', 'pearl-burgundy', 'jade-gold', 'indigo-champagne'],
+    spa:        ['sage', 'ivory', 'lavender', 'rose', 'gold', 'ocean', 'slate', 'porcelain-blue', 'ivory-navy', 'pearl-burgundy', 'jade-gold', 'indigo-champagne'],
+    esim:       ['porcelain-blue', 'ivory-navy', 'pearl-burgundy', 'jade-gold', 'indigo-champagne', 'midnight', 'ocean', 'slate', 'forest', 'gold', 'ivory', 'sage'],
+    social:     ['coral', 'midnight', 'lavender', 'ocean', 'gold', 'rose', 'slate', 'porcelain-blue', 'ivory-navy', 'pearl-burgundy', 'jade-gold', 'indigo-champagne'],
+    occasion:   ['ivory', 'sage', 'gold', 'rose', 'terracotta', 'slate', 'midnight', 'porcelain-blue', 'ivory-navy', 'pearl-burgundy', 'jade-gold', 'indigo-champagne'],
+    invitation: ['ivory', 'gold', 'sage', 'midnight', 'rose', 'slate', 'lavender', 'porcelain-blue', 'ivory-navy', 'pearl-burgundy', 'jade-gold', 'indigo-champagne'],
+    giftcard:   ['midnight', 'gold', 'slate', 'forest', 'espresso', 'ocean', 'ivory', 'porcelain-blue', 'ivory-navy', 'pearl-burgundy', 'jade-gold', 'indigo-champagne'],
+    sticker:    ['coral', 'lavender', 'rose', 'gold', 'sage', 'terracotta', 'ocean', 'porcelain-blue', 'ivory-navy', 'pearl-burgundy', 'jade-gold', 'indigo-champagne']
   };
   function stylePicksForTpl(tpl) {
-    return tpl === 'wallpaper' ? STYLE_IDS.slice() : (STYLE_PICKS[tpl] || STYLE_IDS.slice());
+    if (tpl === 'wallpaper') return WALLPAPER_STYLE_IDS.slice();
+    return STYLE_PICKS[tpl] || STYLE_IDS.slice();
   }
 
   /* Phone wallpaper screen sizes (portrait Width × Height) */
@@ -603,6 +614,77 @@
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const DAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
+  /* ---------- eSIM LPA smart parse: LPA:1$<SM-DP+>$<Matching ID> ----------
+     Accepts a full LPA string with optional spaces, surrounding quotes and a
+     leading https:// prefix, and returns the two clean parts. */
+  function parseLpa(raw) {
+    let s = String(raw == null ? '' : raw).trim();
+    if (!s) return null;
+    try { s = decodeURIComponent(s); } catch (e) { /* keep raw */ }
+    s = s.replace(/[\u00a0\u2000-\u200b\ufeff]/g, ' ').replace(/\s+/g, '');
+    s = s.replace(/^["'<>()\[\]]+|[\"'<>()\[\]]+$/g, '');
+    s = s.replace(/^(?:https?:\/\/)+/i, '');
+    const li = s.search(/lpa\s*:/i);
+    if (li !== -1) s = s.slice(li);
+    s = s.replace(/^lpa\s*:?\s*/i, '');
+    if (!s) return null;
+    const rawParts = s.split('$').map(p => p.replace(/^["'<>()\[\]]+|[\"'<>()\[\]]+$/g, '').replace(/^(?:https?:\/\/)+/i, '').trim());
+    while (rawParts.length && rawParts[0] === '') rawParts.shift();
+    let version = '1', smdp = '', matchingId = '';
+    if (rawParts.length >= 3 && /^\d+$/.test(rawParts[0])) {
+      version = rawParts[0]; smdp = rawParts[1] || ''; matchingId = rawParts.slice(2).join('$');
+    } else if (rawParts.length >= 2) {
+      smdp = rawParts[0] || ''; matchingId = rawParts.slice(1).join('$');
+    }
+    smdp = smdp.replace(/^https?:\/\//i, '').trim();
+    matchingId = matchingId.trim();
+    if (!smdp || !matchingId) return null;
+    return { version: version, smdp: smdp, matchingId: matchingId, lpa: 'LPA:' + version + '$' + smdp + '$' + matchingId };
+  }
+
+  /* Soft theme mist behind the V5 mobile card stage — tuned per palette */
+  const PALETTE_MIST = {
+    porcelain:     { a: '#DAE8F7', b: '#F4F8FD', hi: 'rgba(255,255,255,.78)', glow: 'rgba(90,150,224,.30)', ink: '#102A46', soft: 'rgba(16,42,70,.56)', glass: 'rgba(255,255,255,.62)', border: 'rgba(16,42,70,.12)' },
+    ivorynavy:     { a: '#EFE7D6', b: '#FAF5E9', hi: 'rgba(255,255,255,.78)', glow: 'rgba(190,150,90,.24)', ink: '#172F52', soft: 'rgba(23,47,82,.58)', glass: 'rgba(255,255,255,.62)', border: 'rgba(23,47,82,.14)' },
+    pearlburgundy: { a: '#F3E7E3', b: '#FBF6F4', hi: 'rgba(255,255,255,.80)', glow: 'rgba(190,130,140,.24)', ink: '#4A1D2E', soft: 'rgba(74,29,46,.58)', glass: 'rgba(255,255,255,.64)', border: 'rgba(74,29,46,.14)' },
+    jadegold:      { a: '#DDEBE0', b: '#F4F8F5', hi: 'rgba(255,255,255,.78)', glow: 'rgba(100,165,130,.26)', ink: '#103F34', soft: 'rgba(16,63,52,.58)', glass: 'rgba(255,255,255,.62)', border: 'rgba(16,63,52,.14)' },
+    indigo:        { a: '#1D2B5C', b: '#0B122B', hi: 'rgba(255,255,255,.10)', glow: 'rgba(120,145,240,.34)', ink: '#F7F1E3', soft: 'rgba(247,241,227,.60)', glass: 'rgba(255,255,255,.12)', border: 'rgba(255,255,255,.20)' },
+    midnight:      { a: '#18243C', b: '#0A0F1B', hi: 'rgba(255,255,255,.10)', glow: 'rgba(224,185,111,.20)', ink: '#F7EEDB', soft: 'rgba(247,238,219,.58)', glass: 'rgba(255,255,255,.10)', border: 'rgba(247,238,219,.20)' },
+    ocean:         { a: '#13335E', b: '#07162E', hi: 'rgba(255,255,255,.10)', glow: 'rgba(120,170,240,.30)', ink: '#EEF3FB', soft: 'rgba(238,243,251,.58)', glass: 'rgba(255,255,255,.10)', border: 'rgba(238,243,251,.20)' },
+    forest:        { a: '#143024', b: '#081710', hi: 'rgba(255,255,255,.10)', glow: 'rgba(120,180,130,.25)', ink: '#EEF5EC', soft: 'rgba(238,245,236,.58)', glass: 'rgba(255,255,255,.10)', border: 'rgba(238,245,236,.20)' },
+    espresso:      { a: '#2C1E15', b: '#140D09', hi: 'rgba(255,255,255,.10)', glow: 'rgba(200,140,80,.25)', ink: '#F6ECDD', soft: 'rgba(246,236,221,.58)', glass: 'rgba(255,255,255,.10)', border: 'rgba(246,236,221,.20)' },
+    slate:         { a: '#DCE3EA', b: '#F3F5F7', hi: 'rgba(255,255,255,.76)', glow: 'rgba(140,165,190,.28)', ink: '#1E252D', soft: 'rgba(30,37,45,.56)', glass: 'rgba(255,255,255,.62)', border: 'rgba(30,37,45,.14)' },
+    gold:          { a: '#F3E4C2', b: '#FBF3DF', hi: 'rgba(255,255,255,.74)', glow: 'rgba(212,166,74,.28)', ink: '#33260F', soft: 'rgba(51,38,15,.58)', glass: 'rgba(255,255,255,.60)', border: 'rgba(51,38,15,.14)' },
+    rose:          { a: '#F5DCD7', b: '#FCEDEA', hi: 'rgba(255,255,255,.76)', glow: 'rgba(214,155,166,.30)', ink: '#4A2531', soft: 'rgba(74,37,49,.58)', glass: 'rgba(255,255,255,.62)', border: 'rgba(74,37,49,.14)' },
+    sage:          { a: '#E2EAD7', b: '#EEF2E6', hi: 'rgba(255,255,255,.76)', glow: 'rgba(150,180,130,.30)', ink: '#22301F', soft: 'rgba(34,48,31,.58)', glass: 'rgba(255,255,255,.62)', border: 'rgba(34,48,31,.14)' },
+    lavender:      { a: '#E9E2F5', b: '#F4F0FA', hi: 'rgba(255,255,255,.76)', glow: 'rgba(180,155,230,.30)', ink: '#2E2542', soft: 'rgba(46,37,66,.58)', glass: 'rgba(255,255,255,.62)', border: 'rgba(46,37,66,.14)' },
+    terracotta:    { a: '#F7DFCC', b: '#FDF1E7', hi: 'rgba(255,255,255,.76)', glow: 'rgba(224,146,96,.30)', ink: '#3A2015', soft: 'rgba(58,32,21,.58)', glass: 'rgba(255,255,255,.62)', border: 'rgba(58,32,21,.14)' },
+    ivory:         { a: '#F4EAD4', b: '#FBF6E9', hi: 'rgba(255,255,255,.76)', glow: 'rgba(200,152,74,.24)', ink: '#2B2218', soft: 'rgba(43,34,24,.58)', glass: 'rgba(255,255,255,.62)', border: 'rgba(43,34,24,.14)' },
+    coral:         { a: '#FFE0D6', b: '#FFF1EC', hi: 'rgba(255,255,255,.76)', glow: 'rgba(240,150,110,.30)', ink: '#3A1B14', soft: 'rgba(58,27,20,.58)', glass: 'rgba(255,255,255,.62)', border: 'rgba(58,27,20,.14)' },
+    aurora:        { a: '#0A2438', b: '#04101C', hi: 'rgba(255,255,255,.08)', glow: 'rgba(127,240,200,.28)', ink: '#EEF8F5', soft: 'rgba(238,248,245,.58)', glass: 'rgba(255,255,255,.10)', border: 'rgba(238,248,245,.20)' },
+    dune:          { a: '#EED7B9', b: '#F8ECDB', hi: 'rgba(255,255,255,.72)', glow: 'rgba(230,180,120,.30)', ink: '#3A2A17', soft: 'rgba(58,42,23,.58)', glass: 'rgba(255,255,255,.62)', border: 'rgba(58,42,23,.14)' },
+    mono:          { a: '#ECE9E1', b: '#F7F5EF', hi: 'rgba(255,255,255,.76)', glow: 'rgba(160,160,150,.25)', ink: '#0B0B0B', soft: 'rgba(11,11,11,.56)', glass: 'rgba(255,255,255,.62)', border: 'rgba(11,11,11,.14)' },
+    gridnotes:     { a: '#F3F4F0', b: '#FBFBF8', hi: 'rgba(255,255,255,.76)', glow: 'rgba(140,170,210,.28)', ink: '#232A33', soft: 'rgba(35,42,51,.56)', glass: 'rgba(255,255,255,.62)', border: 'rgba(35,42,51,.14)' },
+    sunset:        { a: '#48203F', b: '#1A0C24', hi: 'rgba(255,255,255,.08)', glow: 'rgba(255,150,90,.30)', ink: '#FFF1E4', soft: 'rgba(255,241,228,.60)', glass: 'rgba(255,255,255,.10)', border: 'rgba(255,241,228,.20)' },
+    mint:          { a: '#CDEEE4', b: '#E9F8F2', hi: 'rgba(255,255,255,.76)', glow: 'rgba(120,220,200,.30)', ink: '#0E3A33', soft: 'rgba(14,58,51,.58)', glass: 'rgba(255,255,255,.62)', border: 'rgba(14,58,51,.14)' },
+    film:          { a: '#1A1A1E', b: '#0A0A0C', hi: 'rgba(255,255,255,.10)', glow: 'rgba(232,197,116,.20)', ink: '#F2EFE6', soft: 'rgba(242,239,230,.58)', glass: 'rgba(255,255,255,.10)', border: 'rgba(242,239,230,.20)' },
+    obsidian:      { a: '#131316', b: '#050506', hi: 'rgba(255,255,255,.08)', glow: 'rgba(212,175,106,.18)', ink: '#F3EAD8', soft: 'rgba(243,234,216,.58)', glass: 'rgba(255,255,255,.10)', border: 'rgba(243,234,216,.20)' }
+  };
+  function applyV5Mist(palette) {
+    const el = $('#mini-preview');
+    if (!el) return;
+    const m = PALETTE_MIST[palette] || PALETTE_MIST.porcelain;
+    el.dataset.palette = palette || 'porcelain';
+    el.style.setProperty('--v5-mist-a', m.a);
+    el.style.setProperty('--v5-mist-b', m.b);
+    el.style.setProperty('--v5-mist-hi', m.hi);
+    el.style.setProperty('--v5-mist-glow', m.glow);
+    el.style.setProperty('--v5-stage-ink', m.ink);
+    el.style.setProperty('--v5-stage-soft', m.soft);
+    el.style.setProperty('--v5-glass-bg', m.glass);
+    el.style.setProperty('--v5-glass-border', m.border);
+  }
+
   /* ---------- Draft storage (localStorage only, per template) ---------- */
   const LS = 'giftpass.v3.';
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
@@ -626,6 +708,11 @@
             Object.keys(state[tpl]).forEach(k => {
               if (typeof d.fields[k] !== 'undefined' && d.fields[k] !== null) state[tpl][k] = d.fields[k];
             });
+            /* Migrate legacy eSIM drafts that stored one LPA string */
+            if (tpl === 'esim' && d.fields.lpa && (!state.esim.smdp || !state.esim.matchingId || state.esim.smdp === DEFAULTS.esim.smdp && state.esim.matchingId === DEFAULTS.esim.matchingId)) {
+              const legacy = parseLpa(d.fields.lpa);
+              if (legacy) { state.esim.smdp = legacy.smdp; state.esim.matchingId = legacy.matchingId; }
+            }
           }
           if (d.style && STYLE_SETS[tpl].indexOf(d.style) !== -1) styles[tpl] = d.style;
           if (d.mystery && MYSTERY_TPLS.indexOf(tpl) !== -1) draftMystery[tpl] = true;
@@ -717,6 +804,8 @@
     } else {
       paperHost.style.removeProperty('--scene-img');
     }
+    root.dataset.v5palette = combo.palette;
+    applyV5Mist(combo.palette);
     queueMiniSync();
   }
 
@@ -766,12 +855,15 @@
   function miniScale() {
     if (!miniStage) return 0.3;
     const r = miniStage.getBoundingClientRect();
-    const availW = Math.max(120, r.width - 24);
-    const availH = Math.max(90, r.height - 12);
+    const cs = getComputedStyle(miniStage);
+    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    const availW = Math.max(120, r.width - padX - 8);
+    const availH = Math.max(90, r.height - padY - 8);
     return Math.max(0.12, Math.min(availW / 720, availH / cardHeight(), 1));
   }
   function queueMiniSync() {
-    if (miniFrame) return;
+    if (miniFrame || !mobileView()) return;
     miniFrame = window.requestAnimationFrame(() => { miniFrame = 0; syncMiniPreview(); });
   }
   function syncMiniPreview() {
@@ -829,6 +921,15 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openZoomViewer(); }
       });
     }
+    if (miniStage) {
+      miniStage.addEventListener('click', () => {
+        if (mobileView() && root.dataset.mobileTab === 'edit' && !zoomOpen) openZoomViewer();
+      });
+      miniStage.addEventListener('keydown', (e) => {
+        if (!mobileView() || root.dataset.mobileTab !== 'edit' || zoomOpen) return;
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openZoomViewer(); }
+      });
+    }
     window.addEventListener('resize', () => { if (zoomOpen) syncZoomViewer(); });
     if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { if (zoomOpen) syncZoomViewer(); });
   }
@@ -879,7 +980,8 @@
     zoomOverlay.hidden = true;
     document.body.style.overflow = '';
     window.__gpZoomOpen = false;
-    if (paperHost && typeof paperHost.focus === 'function') paperHost.focus();
+    if (mobileView() && root.dataset.mobileTab === 'edit' && miniStage && typeof miniStage.focus === 'function') miniStage.focus();
+    else if (paperHost && typeof paperHost.focus === 'function') paperHost.focus();
   }
 
   /* ---------- Mobile editor extras: More options, style strip, Download sheet ---------- */
@@ -887,12 +989,16 @@
     const mq = window.matchMedia('(max-width: 1023px)');
     const more = $('#more-options'), moreToggle = $('#more-toggle'), moreBody = $('#more-body');
     const secDetails = $('#sec-details') ? $('#sec-details').closest('section.form-section') : null;
+    const secStyle = $('#sec-style') ? $('#sec-style').closest('section.form-section') : null;
     const secScene = $('#sec-scene') ? $('#sec-scene').closest('section.form-section') : null;
     const secPaper = $('#sec-paper') ? $('#sec-paper').closest('section.form-section') : null;
     if (more && moreToggle && moreBody && secDetails && secScene && secPaper) {
       const applyLayout = () => {
         if (mq.matches) {
           more.hidden = false;
+          /* V5 drawer: keep Style circles + fields in the first screen; card design,
+             backdrop scene and paper/layout live in the collapsible More options. */
+          if (secStyle && secStyle.parentNode !== moreBody) moreBody.appendChild(secStyle);
           if (secScene.parentNode !== moreBody) {
             moreBody.appendChild(secScene);
             moreBody.appendChild(secPaper);
@@ -902,6 +1008,7 @@
           moreBody.hidden = true;
           more.classList.remove('is-open');
           moreToggle.setAttribute('aria-expanded', 'false');
+          if (secStyle && secStyle.parentNode === moreBody) secDetails.parentNode.insertBefore(secStyle, secDetails);
           if (secScene.parentNode === moreBody) {
             secDetails.parentNode.insertBefore(secScene, secDetails);
             secDetails.parentNode.insertBefore(secPaper, secDetails.nextSibling);
@@ -965,6 +1072,18 @@
     if (shareMobile) shareMobile.addEventListener('click', () => { copyShareLink(); });
     const previewBtn = $('#mobile-preview-btn');
     if (previewBtn) previewBtn.addEventListener('click', () => setMobileTab('preview'));
+    const miniShare = $('#mini-share-btn');
+    if (miniShare) miniShare.addEventListener('click', () => { copyShareLink(); });
+    const barShare = $('#mobile-share-btn');
+    if (barShare) barShare.addEventListener('click', () => { copyShareLink(); });
+
+    const designChip = $('#v5-design-chip');
+    if (designChip) designChip.addEventListener('click', () => {
+      const list = STYLE_SETS[TPL] || [];
+      if (!list.length) return;
+      const next = list[(list.indexOf(styles[TPL]) + 1) % list.length];
+      chooseStyle(next);
+    });
 
     const miniToggle = $('#mini-toggle');
     if (miniToggle && miniPreview) {
@@ -973,9 +1092,13 @@
         miniToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
         const lab = miniToggle.querySelector('.mini-toggle-label');
         if (lab) lab.textContent = collapsed ? 'Show preview' : 'Hide preview';
+        const v5Chev = $('#v5-collapse-btn');
+        if (v5Chev) v5Chev.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
         if (!collapsed) window.requestAnimationFrame(() => { syncMiniPreview(); });
         requestFit();
       });
+      const v5Collapse = $('#v5-collapse-btn');
+      if (v5Collapse) v5Collapse.addEventListener('click', () => { miniToggle.click(); });
     }
     if (miniStage && typeof ResizeObserver === 'function') {
       try { new ResizeObserver(() => { if (miniReady) queueMiniSync(); }).observe(miniStage); } catch (e) { /* ignore */ }
@@ -1142,9 +1265,13 @@
       fromLine: fromLineOf('spa')
     };
 
+    const esimSmdp = String(state.esim.smdp || '').trim();
+    const esimMatch = String(state.esim.matchingId || '').trim();
+    const esimLpa = (esimSmdp && esimMatch) ? ('LPA:1$' + esimSmdp + '$' + esimMatch) : '';
     const esim = {
       kindLabel: state.esim.kind === 'calls' ? 'DATA + CALLS eSIM' : 'DATA-ONLY eSIM',
-      lpaDisplay: String(state.esim.lpa || '').trim() || 'No LPA code added',
+      lpaDisplay: esimLpa || 'No LPA code added',
+      lpa: esimLpa,
       fromLine: fromLineOf('esim')
     };
 
@@ -1333,9 +1460,11 @@
 
   /* ---------- Empty-state helpers for local QR cards ---------- */
   function renderDynamicQR() {
-    /* eSIM card: uploaded screenshot wins, otherwise a real QR from the LPA string */
+    /* eSIM card: uploaded screenshot wins, otherwise a real QR assembled from SM-DP+ + Matching ID */
     const es = state.esim;
-    const lpa = String(es.lpa || '').trim();
+    const smdp = String(es.smdp || '').trim();
+    const matchingId = String(es.matchingId || '').trim();
+    const lpa = (smdp && matchingId) ? ('LPA:1$' + smdp + '$' + matchingId) : '';
     const up = uploads.esim;
     const esImg = card$('#esim-qr-img'), esQr = card$('#qr-esim'), esEmpty = card$('#esim-qr-empty'), esCap = card$('#esim-qr-cap');
     if (esImg && esQr && esEmpty) {
@@ -1356,7 +1485,7 @@
           clearQR(esQr);
           if (esQr.hidden !== true) esQr.hidden = true;
           if (esEmpty.hidden !== false) esEmpty.hidden = false;
-          if (esCap) setText(esCap, 'ADD A CODE OR SCREENSHOT IN THE EDITOR');
+          if (esCap) setText(esCap, 'ADD SM-DP+ & MATCHING ID IN THE EDITOR');
         }
       }
     }
@@ -1570,10 +1699,23 @@
   }
 
   function updateChrome() {
-    const summary = $('#editor-summary');
-    if (summary && TEMPLATE_META[TPL]) {
-      const combo = STYLE_COMBOS[styleId] || STYLE_COMBOS.midnight;
-      setText(summary, `${TEMPLATE_META[TPL].name} · ${combo.name}`);
+    const combo = STYLE_COMBOS[styleId] || STYLE_COMBOS.midnight;
+    const meta = TEMPLATE_META[TPL];
+    const esTpl = $('#es-tpl');
+    const esStyle = $('#es-style');
+    if (meta) {
+      if (esTpl) setText(esTpl, meta.name);
+      if (esStyle) setText(esStyle, combo.name);
+    }
+    const v5Title = $('#v5-stage-title');
+    if (v5Title && meta) setText(v5Title, meta.short);
+    const v5Sub = $('#v5-stage-sub');
+    if (v5Sub) setText(v5Sub, combo.name.toUpperCase() + ' · LIVE');
+    const designChip = $('#v5-design-chip');
+    if (designChip && STYLE_META[styles[TPL]]) {
+      const dlabel = 'Switch card design — current: ' + STYLE_META[styles[TPL]].name;
+      if (designChip.title !== dlabel) designChip.title = dlabel;
+      if (designChip.getAttribute('aria-label') !== dlabel) designChip.setAttribute('aria-label', dlabel);
     }
     const sceneName = $('#scene-name');
     if (sceneName) setText(sceneName, SCENE_NAMES[effectiveScene()] || 'Auto (style)');
@@ -1778,10 +1920,61 @@
   function syncUploadUI() {
     const esClear = $('#es-upload-clear'), stClear = $('#st-upload-clear');
     const esStatus = $('#es-upload-status'), stStatus = $('#st-upload-status');
-    if (esStatus) esStatus.textContent = uploads.esim ? 'Uploaded image is used on the card and is not saved.' : 'No image chosen (the LPA string above is used).';
+    if (esStatus) esStatus.textContent = uploads.esim ? 'Uploaded image is used on the card and is not saved.' : 'No image chosen (the SM-DP+ Address + Matching ID above are used).';
     if (esClear) esClear.hidden = !uploads.esim;
     if (stStatus) stStatus.textContent = uploads.sticker ? 'Uploaded image is shown on the card and is not saved.' : 'No image chosen (a built-in sticker illustration is shown).';
     if (stClear) stClear.hidden = !uploads.sticker;
+  }
+
+  /* ---------- eSIM smart dual fields: auto-split LPA, auto-assemble + live QR ---------- */
+  function setupEsimSmartFields() {
+    if (TPL !== 'esim') return;
+    const smdpEl = $('#es-smdp'), matchEl = $('#es-match'), statusEl = $('#lpa-status');
+    if (!smdpEl || !matchEl) return;
+    function statusForManual() {
+      if (!statusEl) return;
+      const s = smdpEl.value.trim(), m = matchEl.value.trim();
+      if (s && m) statusEl.textContent = 'LPA:1$' + s + '$' + m + ' — assembled from both boxes; QR updates live.';
+      else if (s || m) statusEl.textContent = 'Add both SM-DP+ Address and Matching ID to draw the QR code.';
+      else statusEl.textContent = 'Paste a full LPA:1$… string into either box to auto-fill both.';
+    }
+    function applySplit(parsed) {
+      if (!parsed) return false;
+      if (smdpEl.value !== parsed.smdp) smdpEl.value = parsed.smdp;
+      if (matchEl.value !== parsed.matchingId) matchEl.value = parsed.matchingId;
+      state.esim.smdp = parsed.smdp;
+      state.esim.matchingId = parsed.matchingId;
+      if (statusEl) statusEl.textContent = 'LPA:' + parsed.version + '$ split into SM-DP+ Address and Matching ID — QR updated live.';
+      scheduleDraftSave('esim');
+      clearHashOnEdit();
+      scheduleRender();
+      return true;
+    }
+    [smdpEl, matchEl].forEach(el => {
+      el.addEventListener('paste', (e) => {
+        const cd = e.clipboardData || window.clipboardData;
+        const text = cd ? cd.getData('text') : '';
+        const parsed = parseLpa(text);
+        if (parsed) {
+          e.preventDefault();
+          applySplit(parsed);
+          return;
+        }
+        window.setTimeout(() => {
+          const p2 = parseLpa(el.value);
+          if (p2) applySplit(p2); else statusForManual();
+        }, 0);
+      });
+      el.addEventListener('input', () => {
+        const v = el.value;
+        if (/\$/.test(v) || /^\s*(?:https?:\/\/)?\s*lpa\s*:/i.test(v)) {
+          const parsed = parseLpa(v);
+          if (parsed) { applySplit(parsed); return; }
+        }
+        statusForManual();
+      });
+    });
+    statusForManual();
   }
 
   /* ---------- Settings (theme / paper / layout / view) ---------- */
@@ -1930,7 +2123,7 @@
   }
 
   /* ---------- #hash share links (non-secret fields only) ---------- */
-  const SENSITIVE = { esim: ['lpa'], giftcard: ['code'] };
+  const SENSITIVE = { esim: ['lpa', 'smdp', 'matchingId'], giftcard: ['code'] };
   const SHARE_PRIVACY_MSG = 'For your privacy, codes & images are not included in share links';
 
   function b64urlEncode(str) {
@@ -1980,7 +2173,7 @@
         else if (typeof v === 'boolean') state[TPL][k] = v;
       });
       if (STYLE_SETS[TPL].indexOf(obj.s) !== -1) styles[TPL] = obj.s;
-      if (STYLE_IDS.indexOf(obj.sy) !== -1) styleId = obj.sy;
+      if (stylePicksForTpl(TPL).indexOf(obj.sy) !== -1) styleId = obj.sy;
       if (SCENES.indexOf(obj.sc) !== -1 && obj.sc !== 'image') scene = obj.sc;
       if (obj.my && MYSTERY_TPLS.indexOf(TPL) !== -1) mysteryOn = true;
       if (isWallpaper() && obj.sz && obj.sz.w >= SCREEN_MIN && obj.sz.w <= SCREEN_MAX && obj.sz.h >= SCREEN_MIN && obj.sz.h <= SCREEN_MAX) {
@@ -2385,7 +2578,8 @@
       window.__gpLastReveal = rv;
     });
 
-    setupUpload('es-upload', 'es-upload-clear', 'es-upload-status', 'esim', 'No image chosen (the LPA string above is used).');
+    setupEsimSmartFields();
+    setupUpload('es-upload', 'es-upload-clear', 'es-upload-status', 'esim', 'No image chosen (the SM-DP+ Address + Matching ID above are used).');
     setupUpload('st-upload', 'st-upload-clear', 'st-upload-status', 'sticker', 'No image chosen (a built-in sticker illustration is shown).');
 
     const resetBtn = $('#reset-sample');
@@ -2588,6 +2782,11 @@
       getScene: () => effectiveScene(),
       getScreen: () => ({ id: screenId, w: screenW, h: screenH, cardH: cardHeight() }),
       getMystery: () => mysteryOn,
+      getLpa: () => {
+        if (TPL !== 'esim') return '';
+        const s = String(state.esim.smdp || '').trim(), m = String(state.esim.matchingId || '').trim();
+        return (s && m) ? ('LPA:1$' + s + '$' + m) : '';
+      },
       setStatus: setStatus
     };
     try {

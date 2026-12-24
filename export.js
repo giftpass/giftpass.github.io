@@ -13,9 +13,9 @@
    - If rasterisation fails the caller gets { ok:false } and shows an honest
      "use Print / Save as PDF or take a screenshot" fallback — never a lie.
    ========================================================================== */
-import { canExportClean } from './entitlement.js?v=20261224v3p';
+import { canExportClean } from './entitlement.js?v=20261224v4';
 
-const VERSION = '20261224v3p';
+const VERSION = '20261224v4';
 const CARD_H = 440;      // default card height (wallpaper = 1280)
 const CARD_W = 720;
 

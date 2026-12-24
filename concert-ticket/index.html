@@ -25,9 +25,9 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/PlayfairDisplay-700-sub.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Jost-400-sub.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles/fonts.css?v=20261224v3p">
-  <link rel="stylesheet" href="/styles/ui.css?v=20261224v3p">
-  <link rel="stylesheet" href="/styles/v3.css?v=20261224v3p">
+  <link rel="stylesheet" href="/styles/fonts.css?v=20261224v4">
+  <link rel="stylesheet" href="/styles/ui.css?v=20261224v4">
+  <link rel="stylesheet" href="/styles/v3.css?v=20261224v4">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebApplication","name":"GiftPass Concert Ticket Studio","url":"https://giftpass.github.io/concert-ticket/","applicationCategory":"DesignApplication","operatingSystem":"Any modern browser","browserRequirements":"Requires JavaScript. Works offline after the first load.","description":"Announce the show before the night. Fill in the artist, venue, date and seat and print a serrated keepsake ticket that says “you're going” — made in your browser, with nothing uploaded. The on-screen preview is clean and free, ad-supported exports are 1× with a slim “Made with GiftPass” brand strip at the bottom; a one-time $2.99 Stripe checkout unlock removes the strip and adds 3× HD PNG and vector PDF export (a signed restore code restores it on another device). No account, no uploads — anonymous aggregate analytics only.","isPartOf":{"@type":"WebApplication","name":"GiftPass","url":"https://giftpass.github.io/"},"featureList":["Dedicated Live Concert Reveal template with live preview in an isolated Shadow DOM","Three card-style presets and four colour palettes for this template","Local QR code generation — offline, zero uploads","US Letter and A4 single-page print layouts, single card or folding envelope sheet","PNG and JPG export rendered in the browser on demand","Private #hash share links that exclude codes and uploaded images","Per-template draft saved only in this browser (localStorage)"]}
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the concert ticket valid for entry?","acceptedAnswer":{"@type":"Answer","text":"No. It is a keepsake reveal card, not a real ticket. It prints “SURPRISE GIFT VOUCHER · NOT FOR TRAVEL / ENTRY” and cannot be used for admission — buy the real tickets separately and use this card to reveal them."}},{"@type":"Question","name":"Can I use a real artist or venue name?","acceptedAnswer":{"@type":"Answer","text":"Yes, type any artist, show and venue you like. The sample text uses a fictional act (The Midnight Hours) and a fictional venue (The Starlight Pavilion) so the default never imitates a real ticket."}},{"@type":"Question","name":"Is my event information private?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everything happens in this browser tab: there is no account, no uploads — anonymous aggregate analytics only, counted without advertising cookies. Drafts stay in this browser's local storage and can be cleared at any time."}},{"@type":"Question","name":"What can I export?","acceptedAnswer":{"@type":"Answer","text":"Print or save a one-page vector PDF on US Letter or A4, download a PNG or JPG of the ticket, or choose Copy Share Link to send the card without printing it."}}]}
@@ -77,20 +77,56 @@
     <div class="workspace">
       <aside class="editor-panel" id="editor-panel" aria-label="Customize your Concert Reveal">
         <div class="mini-preview" id="mini-preview">
-          <div class="mini-stage" id="mini-stage" aria-hidden="true"><div class="mini-host" id="mini-host"></div></div>
+          <div class="v5-stage-top">
+            <button type="button" class="v5-glass-circle" id="v5-collapse-btn" aria-label="Toggle preview" aria-expanded="true" aria-controls="mini-stage">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="v5-stage-title"><strong id="v5-stage-title">Concert Reveal</strong><span id="v5-stage-sub">MIDNIGHT INK · LIVE</span></div>
+            <button type="button" class="v5-glass-circle v5-glass-share" id="mini-share-btn" aria-label="Copy share link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V4M8 7.5 12 3.5l4 4M5 13v6.5h14V13"/></svg>
+            </button>
+          </div>
+          <div class="mini-stage" id="mini-stage" role="button" tabindex="0" aria-label="Tap to enlarge the live card preview"><div class="mini-host" id="mini-host"></div></div>
           <button type="button" class="mini-toggle" id="mini-toggle" aria-expanded="true" aria-controls="mini-stage"><span class="mini-toggle-label">Hide preview</span><span class="mini-chev" aria-hidden="true">▴</span></button>
         </div>
 
+        <div class="v5-drawer">
+        <div class="drawer-grab" aria-hidden="true"></div>
         <div class="editor-head">
-          <span class="editor-head-title">Customize your card</span>
-          <span class="editor-summary" id="editor-summary">Live Concert Reveal · Midnight Ink · Vinyl Night</span>
+          <div class="editor-head-copy">
+            <span class="editor-head-title desktop-copy">Customize your card</span>
+            <span class="v5-kicker">Palette</span>
+            <span class="editor-summary" id="editor-summary"><span class="es-tpl" id="es-tpl">Live Concert Reveal</span><span class="es-sep"> · </span><span class="es-style" id="es-style">Midnight Ink</span></span>
+          </div>
+          <button type="button" class="v5-edit-chip" id="v5-design-chip" title="Switch card design — current: Vinyl Night" aria-label="Switch card design — current: Vinyl Night">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.4l-1.9-5.6L4.5 10.9 10.1 9 12 3.5ZM18.6 16.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8.8-2.1Z"/></svg>
+            Auto-match
+          </button>
         </div>
 
         <div class="editor-body" id="editor-body">
           <form id="editor-form" novalidate autocomplete="off">
 
+            <section class="form-section" aria-labelledby="sec-theme">
+              <div class="section-head"><span class="step-num" aria-hidden="true">01</span><h2 id="sec-theme">Style</h2><span class="style-hint section-hint">12 looks for this template</span></div>
+              <div class="sty-grid" id="style-picker" role="group" aria-label="Card style">
+                  <button type="button" class="sty-opt is-active" data-style-id="midnight" data-palette="midnight" data-pattern="guilloche" data-frame="classic" aria-pressed="true" title="Midnight Ink"><span class="sty-sw sty-sw-midnight" aria-hidden="true"></span><span class="sty-name">Midnight Ink</span></button>
+                  <button type="button" class="sty-opt" data-style-id="ocean" data-palette="ocean" data-pattern="stripes" data-frame="stub" aria-pressed="false" title="Dusk Ocean"><span class="sty-sw sty-sw-ocean" aria-hidden="true"></span><span class="sty-name">Dusk Ocean</span></button>
+                  <button type="button" class="sty-opt" data-style-id="coral" data-palette="coral" data-pattern="confetti" data-frame="editorial" aria-pressed="false" title="Coral Pop"><span class="sty-sw sty-sw-coral" aria-hidden="true"></span><span class="sty-name">Coral Pop</span></button>
+                  <button type="button" class="sty-opt" data-style-id="forest" data-palette="forest" data-pattern="linen" data-frame="classic" aria-pressed="false" title="Velvet Forest"><span class="sty-sw sty-sw-forest" aria-hidden="true"></span><span class="sty-name">Velvet Forest</span></button>
+                  <button type="button" class="sty-opt" data-style-id="rose" data-palette="rose" data-pattern="dots" data-frame="postcard" aria-pressed="false" title="Rose Champagne"><span class="sty-sw sty-sw-rose" aria-hidden="true"></span><span class="sty-name">Rose Champagne</span></button>
+                  <button type="button" class="sty-opt" data-style-id="espresso" data-palette="espresso" data-pattern="grid" data-frame="stub" aria-pressed="false" title="Espresso Latte"><span class="sty-sw sty-sw-espresso" aria-hidden="true"></span><span class="sty-name">Espresso Latte</span></button>
+                  <button type="button" class="sty-opt" data-style-id="terracotta" data-palette="terracotta" data-pattern="arch" data-frame="postcard" aria-pressed="false" title="Terracotta Sunset"><span class="sty-sw sty-sw-terracotta" aria-hidden="true"></span><span class="sty-name">Terracotta Sunset</span></button>
+                  <button type="button" class="sty-opt" data-style-id="porcelain-blue" data-palette="porcelain" data-pattern="plain" data-frame="classic" aria-pressed="false" title="Porcelain Blue"><span class="sty-sw sty-sw-porcelain-blue" aria-hidden="true"></span><span class="sty-name">Porcelain Blue</span></button>
+                  <button type="button" class="sty-opt" data-style-id="ivory-navy" data-palette="ivorynavy" data-pattern="linen" data-frame="classic" aria-pressed="false" title="Ivory Navy-Red"><span class="sty-sw sty-sw-ivory-navy" aria-hidden="true"></span><span class="sty-name">Ivory Navy-Red</span></button>
+                  <button type="button" class="sty-opt" data-style-id="pearl-burgundy" data-palette="pearlburgundy" data-pattern="dots" data-frame="classic" aria-pressed="false" title="Pearl Burgundy"><span class="sty-sw sty-sw-pearl-burgundy" aria-hidden="true"></span><span class="sty-name">Pearl Burgundy</span></button>
+                  <button type="button" class="sty-opt" data-style-id="jade-gold" data-palette="jadegold" data-pattern="arch" data-frame="classic" aria-pressed="false" title="Jade Gold"><span class="sty-sw sty-sw-jade-gold" aria-hidden="true"></span><span class="sty-name">Jade Gold</span></button>
+                  <button type="button" class="sty-opt" data-style-id="indigo-champagne" data-palette="indigo" data-pattern="guilloche" data-frame="classic" aria-pressed="false" title="Indigo Champagne"><span class="sty-sw sty-sw-indigo-champagne" aria-hidden="true"></span><span class="sty-name">Indigo Champagne</span></button>
+              </div>
+            </section>
+
             <section class="form-section" aria-labelledby="sec-style">
-              <div class="section-head"><span class="step-num" aria-hidden="true">01</span><h2 id="sec-style">Pick a card design</h2></div>
+              <div class="section-head"><span class="step-num" aria-hidden="true">02</span><h2 id="sec-style">Card design</h2></div>
               <div class="style-block" style="margin-top:0;padding-top:0;border-top:0">
                 <div class="style-head">
                   <span class="field-legend">Card design preset</span>
@@ -101,19 +137,6 @@
       <button type="button" class="style-chip" data-style="broadway" data-for="concert" aria-pressed="false"><span class="style-swatch style-sw-broadway" aria-hidden="true"></span><span class="style-copy"><b>Broadway Gold</b><small>Playbill frame, gilded</small></span></button>
       <button type="button" class="style-chip" data-style="neon" data-for="concert" aria-pressed="false"><span class="style-swatch style-sw-neon" aria-hidden="true"></span><span class="style-copy"><b>Festival Neon</b><small>Clash colours, glowing type</small></span></button>
                 </div>
-              </div>
-            </section>
-
-            <section class="form-section" aria-labelledby="sec-theme">
-              <div class="section-head"><span class="step-num" aria-hidden="true">02</span><h2 id="sec-theme">Pick a style</h2><span class="style-hint section-hint">7 looks for this template</span></div>
-              <div class="sty-grid" id="style-picker" role="group" aria-label="Card style">
-                  <button type="button" class="sty-opt is-active" data-style-id="midnight" data-palette="midnight" data-pattern="guilloche" data-frame="classic" aria-pressed="true" title="Midnight Ink"><span class="sty-sw sty-sw-midnight" aria-hidden="true"></span><span class="sty-name">Midnight Ink</span></button>
-                  <button type="button" class="sty-opt" data-style-id="ocean" data-palette="ocean" data-pattern="stripes" data-frame="stub" aria-pressed="false" title="Dusk Ocean"><span class="sty-sw sty-sw-ocean" aria-hidden="true"></span><span class="sty-name">Dusk Ocean</span></button>
-                  <button type="button" class="sty-opt" data-style-id="coral" data-palette="coral" data-pattern="confetti" data-frame="editorial" aria-pressed="false" title="Coral Pop"><span class="sty-sw sty-sw-coral" aria-hidden="true"></span><span class="sty-name">Coral Pop</span></button>
-                  <button type="button" class="sty-opt" data-style-id="forest" data-palette="forest" data-pattern="linen" data-frame="classic" aria-pressed="false" title="Velvet Forest"><span class="sty-sw sty-sw-forest" aria-hidden="true"></span><span class="sty-name">Velvet Forest</span></button>
-                  <button type="button" class="sty-opt" data-style-id="rose" data-palette="rose" data-pattern="dots" data-frame="postcard" aria-pressed="false" title="Rose Champagne"><span class="sty-sw sty-sw-rose" aria-hidden="true"></span><span class="sty-name">Rose Champagne</span></button>
-                  <button type="button" class="sty-opt" data-style-id="espresso" data-palette="espresso" data-pattern="grid" data-frame="stub" aria-pressed="false" title="Espresso Latte"><span class="sty-sw sty-sw-espresso" aria-hidden="true"></span><span class="sty-name">Espresso Latte</span></button>
-                  <button type="button" class="sty-opt" data-style-id="terracotta" data-palette="terracotta" data-pattern="arch" data-frame="postcard" aria-pressed="false" title="Terracotta Sunset"><span class="sty-sw sty-sw-terracotta" aria-hidden="true"></span><span class="sty-name">Terracotta Sunset</span></button>
               </div>
             </section>
 
@@ -181,7 +204,7 @@
             </section>
 
             <div class="more-options" id="more-options" hidden>
-              <button type="button" class="more-toggle" id="more-toggle" aria-expanded="false" aria-controls="more-body"><span class="more-title">More options</span><small>Backdrop scene &amp; paper layout</small><span class="more-chev" aria-hidden="true">▾</span></button>
+              <button type="button" class="more-toggle" id="more-toggle" aria-expanded="false" aria-controls="more-body"><span class="more-title">More options</span><small>Card design, backdrop &amp; paper layout</small><span class="more-chev" aria-hidden="true">▾</span></button>
               <div class="more-body" id="more-body" hidden></div>
             </div>
 
@@ -205,10 +228,17 @@
             <p class="editor-foot-link"><a class="editor-back" href="/">← All 13 templates</a></p>
           </form>
         </div>
+        </div>
 
         <div class="mobile-action-bar screen-only" id="mobile-action-bar">
-          <button type="button" class="btn btn-ghost" id="mobile-preview-btn">Preview</button>
-          <button type="button" class="btn btn-primary" id="editor-download-btn">Download</button>
+          <button type="button" class="v5-share-round" id="mobile-share-btn" aria-label="Copy share link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V4M8 7.5 12 3.5l4 4M5 13v6.5h14V13"/></svg>
+          </button>
+          <button type="button" class="btn btn-ghost v5-preview-btn" id="mobile-preview-btn">Preview</button>
+          <button type="button" class="btn btn-primary v5-download-btn" id="editor-download-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.5M7 10.5l5 5 5-5M4.5 20h15"/></svg>
+            Download
+          </button>
         </div>
       </aside>
 
@@ -541,7 +571,7 @@
     </div>
   </div>
 
-  <script src="/app.js?v=20261224v3p"></script>
-  <script src="/consent.js?v=20261224v3p"></script>
+  <script src="/app.js?v=20261224v4"></script>
+  <script src="/consent.js?v=20261224v4"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
    stores the signed restore token in localStorage and cleans the URL. A small toast
    confirms the unlock; template studios pick the stored unlock up on load.
    ========================================================================== */
-import { consumeReturnSession } from '/entitlement.js?v=20261224v3p';
+import { consumeReturnSession } from '/entitlement.js?v=20261224v4';
 
 function showToast(msg, ok) {
   if (!msg) return;

@@ -158,6 +158,38 @@ img, svg { display: block; }
   --th-bg1: #0d0d10; --th-bg2: #131316; --th-bg3: #050506; --th-ink: #f3ead8; --th-accent: #d4af6a; --th-accent-2: #ead7ac;
 }
 
+/* ---------- 5 airline-texture palettes (colour inspiration only — no airline names or logos) ---------- */
+:host([data-palette="porcelain"]) {
+  --t-bg1: #fbfdff; --t-bg2: #edf4fb; --t-bg3: #deecf8; --t-ink: #0f2f5f; --t-ink-soft: rgba(15,47,95,.84); --t-ink-faint: rgba(15,47,95,.68);
+  --t-accent: #1f5fae; --t-accent-2: #3f7fc9; --t-line: rgba(31,95,174,.38); --t-panel: rgba(31,95,174,.07); --t-glow: rgba(110,170,235,.28); --t-on-accent: #ffffff;
+  --env-panel: #f4f9ff; --env-line: #6f9bd4; --env-ink: #12325f; --env-accent: #1f5fae;
+  --th-bg1: #fbfdff; --th-bg2: #edf4fb; --th-bg3: #deecf8; --th-ink: #0f2f5f; --th-accent: #1f5fae; --th-accent-2: #3f7fc9;
+}
+:host([data-palette="ivorynavy"]) {
+  --t-bg1: #fbf6e8; --t-bg2: #f3ebd8; --t-bg3: #e9dec6; --t-ink: #172f52; --t-ink-soft: rgba(23,47,82,.84); --t-ink-faint: rgba(23,47,82,.68);
+  --t-accent: #9f2f2c; --t-accent-2: #b8443c; --t-line: rgba(23,47,82,.30); --t-panel: rgba(23,47,82,.06); --t-glow: rgba(210,170,110,.24); --t-on-accent: #fffaf2;
+  --env-panel: #fbf4e4; --env-line: #a67a44; --env-ink: #22314a; --env-accent: #9f2f2c;
+  --th-bg1: #fbf6e8; --th-bg2: #f3ebd8; --th-bg3: #e9dec6; --th-ink: #172f52; --th-accent: #9f2f2c; --th-accent-2: #b8443c;
+}
+:host([data-palette="pearlburgundy"]) {
+  --t-bg1: #fbf6f3; --t-bg2: #f2e9e4; --t-bg3: #e7dad4; --t-ink: #5a1f34; --t-ink-soft: rgba(90,31,52,.84); --t-ink-faint: rgba(90,31,52,.68);
+  --t-accent: #7d531b; --t-accent-2: #966a2c; --t-line: rgba(90,31,52,.30); --t-panel: rgba(125,83,27,.07); --t-glow: rgba(220,188,150,.30); --t-on-accent: #fffaf5;
+  --env-panel: #fbf1ec; --env-line: #b08a62; --env-ink: #4a2432; --env-accent: #7d531b;
+  --th-bg1: #fbf6f3; --th-bg2: #f2e9e4; --th-bg3: #e7dad4; --th-ink: #5a1f34; --th-accent: #7d531b; --th-accent-2: #966a2c;
+}
+:host([data-palette="jadegold"]) {
+  --t-bg1: #f4f8f4; --t-bg2: #e8f1e9; --t-bg3: #d9e8dc; --t-ink: #0f4438; --t-ink-soft: rgba(15,68,56,.84); --t-ink-faint: rgba(15,68,56,.68);
+  --t-accent: #7d5a16; --t-accent-2: #967026; --t-line: rgba(15,68,56,.28); --t-panel: rgba(125,90,22,.07); --t-glow: rgba(130,185,150,.26); --t-on-accent: #f6fbf7;
+  --env-panel: #f0f7f1; --env-line: #7fa88c; --env-ink: #123b31; --env-accent: #7d5a16;
+  --th-bg1: #f4f8f4; --th-bg2: #e8f1e9; --th-bg3: #d9e8dc; --th-ink: #0f4438; --th-accent: #7d5a16; --th-accent-2: #967026;
+}
+:host([data-palette="indigo"]) {
+  --t-bg1: #101a3a; --t-bg2: #19264f; --t-bg3: #0b122b; --t-ink: #f7f1e3; --t-ink-soft: rgba(247,241,227,.84); --t-ink-faint: rgba(247,241,227,.67);
+  --t-accent: #e3c27f; --t-accent-2: #f1d9a7; --t-line: rgba(227,194,127,.42); --t-panel: rgba(255,255,255,.07); --t-glow: rgba(140,160,240,.26); --t-on-accent: #121426;
+  --env-panel: #eef1f9; --env-line: #6f7fb5; --env-ink: #17224a; --env-accent: #8a6a2d;
+  --th-bg1: #101a3a; --th-bg2: #19264f; --th-bg3: #0b122b; --th-ink: #f7f1e3; --th-accent: #e3c27f; --th-accent-2: #f1d9a7;
+}
+
 /* ---------- Paper sheet + ticket stage ---------- */
 .paper-scaler {
   position: relative; flex: none;
@@ -1163,6 +1195,34 @@ img, svg { display: block; }
    down onto the city line underneath (Playfair 800 has deep ink). */
 .tkc-code { line-height: 1.12; padding-bottom: 2px; }
 .tkc-city { margin-top: 2px; }
+
+/* Airline-texture palettes: fine double rules on the boarding pass + eSIM headers.
+   Pure colour inspiration — no airline names, marks or logos anywhere. */
+:host([data-palette="porcelain"]) .tkc-top,
+:host([data-palette="porcelain"]) .es-top {
+  border-bottom: 3px double color-mix(in srgb, var(--t-accent) 58%, transparent);
+  padding-bottom: 12px;
+}
+:host([data-palette="porcelain"]) .tkc-tear { border-left-color: color-mix(in srgb, var(--t-accent) 48%, transparent); }
+:host([data-palette="ivorynavy"]) .tkc-top,
+:host([data-palette="ivorynavy"]) .es-top {
+  border-bottom: 1px solid var(--t-line);
+  box-shadow: 0 2px 0 -1px color-mix(in srgb, var(--t-accent) 46%, transparent);
+}
+:host([data-palette="pearlburgundy"]) .tkc-top,
+:host([data-palette="pearlburgundy"]) .es-top {
+  border-bottom-color: color-mix(in srgb, var(--t-accent) 58%, transparent);
+}
+:host([data-palette="jadegold"]) .tkc-top,
+:host([data-palette="jadegold"]) .es-top {
+  border-bottom: 3px double color-mix(in srgb, var(--t-accent) 55%, transparent);
+  padding-bottom: 12px;
+}
+:host([data-palette="indigo"]) .tkc-top,
+:host([data-palette="indigo"]) .es-top {
+  border-bottom: 1px solid var(--t-line);
+  box-shadow: 0 2px 0 -1px color-mix(in srgb, var(--t-accent) 30%, transparent);
+}
 
 /* ---- 13th template: Phone Wallpaper (9:16 lock-screen, 720 × 1280) ---- */
 :host([data-template="wallpaper"]) { --ticket-h: 1280px; }
