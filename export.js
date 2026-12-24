@@ -13,9 +13,9 @@
    - If rasterisation fails the caller gets { ok:false } and shows an honest
      "use Print / Save as PDF or take a screenshot" fallback — never a lie.
    ========================================================================== */
-import { canExportClean } from './entitlement.js?v=20261224v4';
+import { canExportClean, verifyBeforeCleanExport } from './entitlement.js?v=20261225v1';
 
-const VERSION = '20261224v4';
+const VERSION = '20261225v1';
 const CARD_H = 440;      // default card height (wallpaper = 1280)
 const CARD_W = 720;
 
@@ -105,8 +105,8 @@ function escAttr(v) {
   return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-function buildSvg(ctx, rawCss, fontCss) {
-  const clean = canExportClean();              // verified $2.99 unlock -> HD, no strip
+function buildSvg(ctx, rawCss, fontCss, clean) {
+  // clean: verified $2.99 unlock (checked with the Worker right before this export) -> HD, no strip
   const cardW = ctx.width || CARD_W;
   const cardH = ctx.height || CARD_H;
   /* free: 1× = the wallpaper's native target width (e.g. 1179 px) or 720 px for cards;
@@ -163,8 +163,27 @@ function nextFrame() {
 export async function runExport(kind, ctx, hooks = {}) {
   const setStatus = typeof hooks.setStatus === 'function' ? hooks.setStatus : () => {};
 
+  // A clean export (3× HD, no strip) is only granted after the Worker confirms the stored
+  // restore code (blocks hand-edited localStorage on the free tier).
+  let clean = canExportClean();
+  let gateMessage = '';
+  if (clean) {
+    const gate = await verifyBeforeCleanExport();
+    if (gate.ok) {
+      clean = true;
+    } else if (gate.fallbackFree) {
+      clean = false;
+      gateMessage = gate.message;
+      setStatus(gate.message, 'is-error');
+    } else {
+      const denied = { ok: false, kind: kind, error: gate.error || 'verify_failed', gateDenied: true, cleared: !!gate.cleared, clean: false, message: gate.message };
+      setStatus(gate.message, 'is-error');
+      window.__gpLastExport = denied;
+      return denied;
+    }
+  }
+
   if (kind === 'print') {
-    const clean = canExportClean();
     const host = document.getElementById('paper-host');
     // Free print/PDF shows the slim brand strip; a verified unlock hides it.
     if (host) host.dataset.brandStrip = clean ? 'off' : 'on';
@@ -190,7 +209,7 @@ export async function runExport(kind, ctx, hooks = {}) {
     }
 
     const [rawCss, fontCss] = await Promise.all([fetchCss(), fetchFontCss()]);
-    const built = buildSvg(ctx, rawCss, fontCss);
+    const built = buildSvg(ctx, rawCss, fontCss, clean);
     const img = await loadSvgImage(built.svg);
 
     const canvas = document.createElement('canvas');
@@ -230,7 +249,7 @@ export async function runExport(kind, ctx, hooks = {}) {
     const result = {
       ok: true, kind: kind, width: canvas.width, height: canvas.height,
       scale: built.scale, clean: built.clean, brandStrip: !built.clean, wrapH: built.wrapH,
-      bytes: blob.size, name: name
+      bytes: blob.size, name: name, gateMessage: gateMessage
     };
     window.__gpLastExport = result;
     return result;

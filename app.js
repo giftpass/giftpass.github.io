@@ -324,7 +324,7 @@
      - export.js (PNG / JPG / Print) is a dynamic import, loaded on click.
      ====================================================================== */
 
-  const VERSION = '20261224v4';
+  const VERSION = '20261225v1';
   const TPL = root.dataset.template || 'boarding';
 
   /* ---------- Sample copy per template ---------- */
@@ -2269,8 +2269,14 @@
       const mod = await loadExport();
       const res = await mod.runExport(kind, buildExportCtx(kind), { setStatus: setStatus });
       if (res && res.ok) {
-        const tag = res.brandStrip ? '1× free · brand strip' : '3× HD · no strip';
-        setStatus(`${kind.toUpperCase()} downloaded · ${res.width} × ${res.height} px · ${tag} · ${Math.max(1, Math.round(res.bytes / 1024))} KB`, 'is-ok');
+        if (res.gateMessage) {
+          setStatus(`${res.gateMessage} Saved the free 1× ${kind.toUpperCase()} with the brand strip instead.`, 'is-error');
+        } else {
+          const tag = res.brandStrip ? '1× free · brand strip' : '3× HD · no strip';
+          setStatus(`${kind.toUpperCase()} downloaded · ${res.width} × ${res.height} px · ${tag} · ${Math.max(1, Math.round(res.bytes / 1024))} KB`, 'is-ok');
+        }
+      } else if (res && res.gateDenied) {
+        setStatus(res.message || 'Clean export needs a quick online check of your unlock — please try again.', 'is-error');
       } else {
         setStatus(fallbackMsg(kind), 'is-error');
       }

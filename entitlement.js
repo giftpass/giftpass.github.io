@@ -127,7 +127,9 @@ async function workerVerify(params, { fetchImpl = (typeof fetch === 'function' ?
   const qs = new URLSearchParams({ ...params, app: APP_ID });
   let res;
   try {
-    res = await fetchImpl(`${VERIFY_ENDPOINT}?${qs.toString()}`, { method: 'GET', headers: { Accept: 'application/json' } });
+    const init = { method: 'GET', headers: { Accept: 'application/json' } };
+    if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') init.signal = AbortSignal.timeout(8000);
+    res = await fetchImpl(`${VERIFY_ENDPOINT}?${qs.toString()}`, init);
   } catch (e) {
     return { ok: false, error: 'network_error' };
   }
@@ -158,6 +160,49 @@ export async function restoreWithCode(code, opts = {}) {
   if (!r.ok) return { ok: false, error: r.error, status: r.status, message: describeError(r.error, r.status) };
   saveEntitlement({ valid: true, token: clean, sid: r.data.sid || null, iat: r.data.iat || null, product: PRODUCT_ID, expiresAt: null, verifiedAt: new Date().toISOString() });
   return { ok: true, sid: r.data.sid || null, iat: r.data.iat || null };
+}
+
+/**
+ * Server-side re-verification before a clean (no-strip / 3× HD) export.
+ * Called right before a clean export when the local record says "unlocked": the stored 'v1.…'
+ * token is re-checked with GET /verify?token=…&app=giftpass&mode=export, so a hand-edited
+ * localStorage value (or a token the Worker did not sign) can never produce a clean export.
+ *   ok:true                          → clean export allowed
+ *   401/403 invalid / tampered token → local record cleared, clean export refused
+ *   429 restore_limit_exceeded       → fallbackFree:true (caller falls back to the free 1× export)
+ *   network / timeout                → refused; ask the buyer to connect once and retry
+ */
+export async function verifyBeforeCleanExport(opts = {}) {
+  const token = getRestoreCode();
+  if (!token) {
+    clearEntitlement();
+    return {
+      ok: false, status: 401, error: 'invalid_token', cleared: true, fallbackFree: false,
+      message: 'Your saved unlock code isn’t valid. Paste a valid restore code under “Already paid? Restore with code” or unlock again.',
+    };
+  }
+  const r = await workerVerify({ token, mode: 'export' }, opts);
+  if (r.ok) return { ok: true, sid: r.data.sid || null, iat: r.data.iat || null };
+  if (r.status === 401 || r.status === 403) {
+    clearEntitlement();
+    return {
+      ok: false, status: r.status, error: r.error, cleared: true, fallbackFree: false,
+      message: `${describeError(r.error, r.status)} The saved unlock code was removed from this browser — paste a valid restore code or unlock again.`,
+    };
+  }
+  if (r.status === 429 || r.error === 'restore_limit_exceeded') {
+    return {
+      ok: false, status: 429, error: 'restore_limit_exceeded', cleared: false, fallbackFree: true,
+      message: 'This restore code reached the device limit. Please email vvotzs@gmail.com with your receipt for help.',
+    };
+  }
+  if (r.error === 'network_error' || r.error === 'not_configured') {
+    return {
+      ok: false, error: r.error, cleared: false, fallbackFree: false,
+      message: 'Please connect to the internet once so we can verify your purchase before exporting the clean HD version, then try again.',
+    };
+  }
+  return { ok: false, status: r.status, error: r.error, cleared: false, fallbackFree: false, message: describeError(r.error, r.status) };
 }
 
 /**
