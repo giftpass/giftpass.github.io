@@ -171,9 +171,9 @@ button { font: inherit; color: inherit; }
 .hero-stats { margin: 0; font-size: 12.5px; line-height: 1.4; color: #9e978a; letter-spacing: .01em; }
 .hero-stats b { color: #e4c07d; font-weight: 600; }
 
-/* Desktop (>= 1024px): two-column hero — copy + CTAs on the left, tilted boarding pass on the right.
-   Mobile (< 1024px) keeps its existing stacked layout untouched. */
-@media (min-width: 1024px) {
+/* Desktop & tablet/Chrome "Desktop site" (>= 768px): two-column hero — copy + CTAs on the left,
+   fanned 3-card stack on the right. Real phones (< 768px) keep the stacked layout untouched. */
+@media (min-width: 768px) {
   .hero { padding: 44px 0 48px; }
   .hero .wrap {
     display: grid;
