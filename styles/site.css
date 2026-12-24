@@ -137,39 +137,34 @@ button { font: inherit; color: inherit; }
   line-height: 1.06; letter-spacing: -.01em; color: #f8f1e2;
 }
 .hero-lead { margin: 0 0 16px; max-width: 730px; font-size: clamp(14px, 1.5vw, 17px); line-height: 1.55; color: #b9b2a2; }
-/* Hero artwork: real boarding-pass WebP tilted on a pure-CSS envelope paper backing.
-   Fixed aspect-ratio + width/height attributes keep the box reserved before paint (CLS 0). */
+/* Hero artwork: transparent fanned 3-card stack (S1) floating directly on the dark hero stage.
+   Fixed aspect-ratio + width/height keep the box reserved before paint (CLS 0). */
 .hero-art {
   position: relative;
-  width: min(90vw, 100%);
-  max-width: 440px;
-  aspect-ratio: 480 / 330;
-  margin: 0 0 16px;
-  isolation: isolate;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 729 / 364;
+  margin: 0 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.hero-envelope {
-  position: absolute; inset: 5% 1.5% 2%;
-  border-radius: 9px;
-  background:
-    linear-gradient(150deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 42%),
-    linear-gradient(160deg, #f4e8cf 0%, #e4d2ad 58%, #cfb886 100%);
-  box-shadow: 0 22px 38px -20px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .6);
-  transform: rotate(1.4deg);
-}
-.hero-envelope::before {
-  content: ""; position: absolute; inset: 0; border-radius: 9px;
-  background: linear-gradient(180deg, rgba(255, 252, 243, .88), rgba(236, 220, 188, .58));
-  clip-path: polygon(0 0, 100% 0, 50% 48%);
-  filter: drop-shadow(0 1px 1px rgba(110, 84, 42, .35));
-}
-.hero-card {
-  position: absolute; left: 5%; top: 10%;
-  width: 90%; height: auto;
-  aspect-ratio: 480 / 293;
-  object-fit: cover;
-  border-radius: 7px;
-  transform: rotate(-2deg);
-  box-shadow: 0 18px 28px -14px rgba(0, 0, 0, .9), 0 0 0 1px rgba(201, 163, 92, .35);
+.hero-card,
+.hero-card.hero-stack {
+  position: relative;
+  left: auto; top: auto;
+  width: 100%; height: auto;
+  aspect-ratio: 729 / 364;
+  object-fit: contain;
+  border-radius: 0;
+  transform: none;
+  box-shadow: none;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
 }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
 .hero-cta .btn { min-height: 52px; height: 52px; }
