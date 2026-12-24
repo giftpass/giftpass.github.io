@@ -1,86 +1,119 @@
-# GiftPass — Surprise Ticket Studio
+# GiftPass v2 — Surprise Print Studio
 
-A 100% browser-only generator for printable **surprise gift tickets**: a vintage gold boarding pass, a live concert / event reveal ticket, and a weekend getaway / hotel voucher. Zero servers, zero uploads, zero dependencies, zero external requests.
+A 100% browser-only studio for printable **surprise gift cards, invitations and local QR cards**. Twelve original templates, four global colour themes, three card-style presets per category (36 looks), a built-in zero-dependency QR encoder, local-only image uploads, and per-template drafts kept in the browser. Zero servers, zero uploads, zero dependencies, zero external requests.
 
-- Target production URL: **https://giftpass.github.io/**
-- Local folder: `/workspace/work/giftpass-mvp/`
-- Status: MVP prototype ready to deploy; checkout is **not** connected yet (see “Payment switch” below).
+- Production target: **https://giftpass.github.io/** (v2 is developed in `/workspace/work/giftpass-v2/`, **not pushed** until reviewed)
+- Baseline: `/workspace/work/giftpass-deploy/` @ `07f8e3c` (v1, 3 templates)
+- Status: v2 locally accepted — **75/75 Playwright checks passed**
 
-## What’s inside
+## Templates (12)
+
+| # | Template | Notes |
+| --- | --- | --- |
+| 1 | Vintage Gold Boarding Pass | passenger, route, date, flight, seat, gate, whisper, `From` |
+| 2 | Live Concert Reveal Ticket | artist, venue, date/time, seat, dedication, `From` |
+| 3 | Weekend Getaway / Hotel Voucher | guest, hotel, dates (auto nights), room, perk chips, note, `From` |
+| 4 | **Folded Birthday Card** | cover greeting, age badge, recipient, cover subtitle, inside message, `From`; dashed `FOLD HERE · SCORE & FOLD` line |
+| 5 | **Dinner Date / Afternoon Tea Voucher** | occasion title, guest, restaurant, cuisine, date + time, "On the menu · gifted" chips, message, `From` |
+| 6 | **Spa Day & Massage Pass** | guest, treatment, duration, location, valid-until date, note, `From` |
+| 7 | **Personal eSIM QR Backup Card** | `DATA-ONLY eSIM` / `DATA + CALLS` badge, Card label, Coverage, Data Plan, Validity, APN / Notes, LPA string or uploaded QR screenshot, optional `From`; prints `PERSONAL ESIM BACKUP CARD · NOT A CARRIER INVOICE` |
+| 8 | **Social Profile QR Card** | platform picker (Instagram / TikTok / YouTube / Threads / X / WhatsApp / LinkedIn / Custom), display name, handle, bio, full `http(s)` profile link → real QR; Wallet / Business Card or **Mini Table Tent** (fold line, mirrored back face) |
+| 9 | **All-Occasion Card** | badge presets Thank You / Congratulations / Happy Anniversary / Just Because / Congrats Grad / Get Well Soon / Welcome Home / With Love, title, message, date, `From`, optional QR link (hidden when empty), folded or flat format |
+| 10 | **Invitation Card** | occasion presets Wedding / Birthday Party / Baby Shower / Dinner Party / Housewarming / Save the Date, title, hosts, date + time, venue + address, dress code / notes, optional RSVP / map QR |
+| 11 | **Digital / Software Gift Card** | type presets Software Gift / Subscription / Game Key / Activation Code, recipient, service name (free text, no brand logos), value, segmented monospace `XXXX-XXXX-…` activation code / license key + peek-proof conceal toggle (empty code still prints), instructions, message, `From`, optional redemption QR; prints `PERSONAL GIFT PRESENTATION CARD · NOT ISSUED BY ANY BRAND` |
+| 12 | **Sticker Pack Gift Card** | recipient, chat platform (free text + LINE / Telegram / WeChat / KakaoTalk / WhatsApp / Custom suggestions, no logos), pack name, optional local preview upload (FileReader data URL, never uploaded), optional claim/store QR, message, `From`; prints `Personal Gift Card · Not Issued by Any Messaging App` |
+
+### `From` (giver) field
+
+All 10 gift templates (boarding pass, concert, hotel, birthday, dinner, spa, eSIM, all-occasion, digital gift, sticker) have a dedicated **From** input saved in that template's draft. The card renders an elegant italic `From: <name>` line (an input like `— Jordan` is normalised to `From: Jordan`); emptying the field hides the line (and the birthday signature rule) completely.
+
+### Card style presets (3 per category, 36 total)
+
+| Category | Presets |
+| --- | --- |
+| Boarding Pass | Retro Airliner · First Class Noir · Pastel Postcard |
+| Concert / Event | Vinyl Night · Broadway Gold · Festival Neon |
+| Hotel / Spa / Dinner | Botanical Linen · Parisian Bistro · Minimal Luxe |
+| Birthday Card | Confetti Joy · Pressed Botanical · Retro Serif |
+| All-Occasion Card | Cream Letterpress · Sage Botanical · Modern Editorial |
+| Invitation Card | Ivory Heirloom · Botanical Arch · Midnight Black-Tie |
+| eSIM QR / Social QR | Clean Swiss · Dark Tech · Passport Stamp |
+| Digital Gift Card | Sleek Dark Metal · Holo Prism · Warm Cream Card |
+| Sticker Pack Card | Kawaii Pastel · Pop Bubble · Minimal Note |
+
+Style presets are **pure CSS** — custom properties + CSS-gradient textures, typography and shape (no images, no base64, no extra JS). The 4 global palettes (Midnight Gold / Ivory Cream / Classic Navy / Rose Champagne) remain in the "Pick a palette" section and tint every preset's accent. Contrast was verified for all 144 template × style × theme combinations (ink ≥ 4.5, accent ≥ 3.0, soft ink ≥ 3.5).
+
+## Local QR codes — zero network
+
+`app.js` contains a compact built-in QR encoder (byte mode, ECC level M, versions 1–16, Reed–Solomon over GF(256), all 8 masks with penalty scoring). Every QR on the page is generated from it as an inline `<svg>` (vector, sharp in PDF):
+
+- **eSIM**: the `LPA:1$…` string → QR (or an uploaded QR screenshot shown instead).
+- **Social profile**: validated `http://` / `https://` URL → QR. Only safe http(s) links become a QR (checked with `new URL`); anything else (`javascript:`, `data:`, bare domains) shows a placeholder + hint and never renders a QR.
+- **Occasion / Invitation / Gift card / Sticker**: optional links; the QR block is hidden whenever the field is empty.
+- All tested QR images were decoded back with OpenCV `QRCodeDetector`.
+
+**No network request is ever made** for QR generation, uploads (`FileReader.readAsDataURL`) or fonts.
+
+## Privacy & drafts
+
+- Header badge remains `100% Private · Zero uploads · Works offline`.
+- Per-template drafts: `localStorage` key `giftpass.v2.draft.<template>` stores that template's fields + chosen style (independent per template, survives reload). Global theme / paper size / layout are stored in `giftpass.v2.settings`.
+- Uploaded images (eSIM screenshot, sticker preview) stay **in memory only** and are never written to storage or sent anywhere.
+- "Clear saved drafts" link in the sidebar wipes all `giftpass.v2.*` keys and restores defaults.
+- FAQ (visible + JSON-LD, 6 Q&As verbatim) explains local storage drafts, eSIM card limits, local QR generation and printing.
+
+## SEO
+
+- `<title>` 59 chars: `GiftPass — Printable Gift Passes, Birthday Cards & QR Cards`
+- Meta description 152 chars, covering gift passes, birthday cards, invitations, dinner & spa vouchers, eSIM, social and gift-card QR cards.
+- H1: `Printable Surprise Gift Passes, Birthday Cards, Invitations & QR Cards`
+- `WebApplication` + `FAQPage` JSON-LD updated (12 templates, 36 style presets, local QR, per-template drafts).
+- Self-hosted woFF2 fonts kept unchanged: `styles/fonts.css` 1.3 KB with `font-display: swap`, 4 preloaded `assets/fonts/*.woff2`, no base64 fonts.
+
+## Files
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Single-page app: form, live preview, printable sheet, modal, visible FAQ, meta + JSON-LD |
-| `styles/app.css` | Design system, 4 ticket themes, 3 ticket layouts, envelope SVG styling, responsive + `@media print` |
-| `styles/fonts.css` | Clean `@font-face` rules (1.6 KB) pointing at `assets/fonts/*.woff2` with `font-display: swap` (Playfair Display, Jost, Cormorant Garamond, Special Elite — all SIL OFL); first-screen fonts preloaded in `index.html` |
-| `app.js` | Vanilla JS: live binding, date formatting, deterministic decorative QR/barcode, theme/template/paper/layout switching, watermark toggle, modal, print, sheet fitting |
-| `assets/fonts/` | Original `.woff2` files + OFL licence texts |
-| `assets/favicon.svg`, `assets/og-card.png` | Favicon + 1200×630 social card |
-| `robots.txt`, `sitemap.xml` | Basic SEO files for `giftpass.github.io` |
-| `tests/qa.py` | Local Playwright acceptance test (desktop 1440×900, mobile 390×844, 12 template/theme combos, print media, 12 PDFs) |
-| `tests/review_shots.py` | Screenshot sweep used during visual review |
+| `index.html` | App shell, 12 template forms, style chip container, live preview sheets, modal, FAQ |
+| `app.js` | QR encoder, state, per-template drafts, styles, uploads, rendering, print fitting |
+| `styles/app.css` | v1 design system + legacy templates (unchanged baseline) |
+| `styles/v2.css` | v2 additions: 9 new templates, 36 style presets, editor UI widgets |
+| `assets/fonts/` | Original `.woff2` files + OFL licences (unchanged) |
+| `tests/qa.py` | Full local Playwright acceptance (75 checks) |
+| `tests/smoke.py`, `tests/probe_*.py`, `tests/style_shots.py` | Dev probes / review screenshots |
 
-## Features
-
-- **Three original templates** (switch instantly, each keeps its own copy):
-  1. **Vintage Gold Boarding Pass** — passenger, from/to airport codes + cities, date, flight/keepsake no., seat, gate, whisper, perforated tear line with punched notches, decorative QR (explicitly marked *not scannable*), barcode, `← TEAR →`.
-  2. **Live Concert / Event Reveal Ticket** — artist/event, venue, city, date & time, seat, dedication; serrated die-cut top/bottom edges, starburst “SURPRISE!” seal, vertical stub.
-  3. **Weekend Getaway / Hotel Voucher** — guest, hotel, location, check-in/out (auto night count + cross-year date formatting), room, perk chips, note, embossed “GIFT VOUCHER · WITH LOVE” seal.
-- **Legal guardrail on every ticket:** `SURPRISE GIFT VOUCHER · NOT FOR TRAVEL / ENTRY` is printed in a bordered micro-badge on all three designs, and the stub code is captioned `DECORATIVE CODE · NOT SCANNABLE`.
-- **Four themes:** Midnight Gold, Ivory Cream, Classic Navy, Rose Champagne (ticket + envelope palette both switch).
-- **Live preview:** every keystroke updates the ticket; date inputs produce formatted copy (weekday, 12-hour time, night count, serial numbers).
-- **Print layouts:** US Letter & A4; *Single large ticket* (with crop marks) or *Envelope sheet* (ticket + foldable envelope template with dashed cut outline and dotted score lines, sized so the 504 px ticket fits the 510 px centre panel).
-- **Privacy promise:** `100% Private · Zero uploads · Works offline` badge in the header; fonts self-hosted; no analytics, no accounts, no storage.
-- **Watermark & unlock:** preview shows a restrained diagonal `PREVIEW · GIFTPASS` watermark; `Demo: Toggle Watermark` switch previews the clean version; `Unlock Clean HD PDF — $7.99 One-Time` opens an honest MVP modal (explains that the live store will use Stripe / Lemon Squeezy; no payment is taken now).
-- **Print output:** `Print / Save as PDF` yields exactly one page, sharp and **watermark-free** in this prototype (form, top bar, footer, modal and watermark are all excluded in `@media print`).
-- **SEO:** `<title>` 59 chars, meta description 129 chars, canonical, OG/Twitter tags, `WebApplication` + `FAQPage` JSON-LD, 4 visible FAQ items matching the JSON-LD verbatim, one `h1`, sitemap + robots.
-
-## Run locally
+## Run & test
 
 ```bash
-cd /workspace/work/giftpass-mvp
-python3 -m http.server 8080      # then open http://localhost:8080/
-```
-
-Serve over `http://` (not `file://`) when checking the console: the `<link rel=preload crossorigin>` font hints are CORS fetches, which Chromium blocks on `file://` (the CSS `@font-face` files still load there, but the preload logs a console error). On the live `https://giftpass.github.io/` they load cleanly.
-
-## Acceptance test
-
-```bash
-# In this sandbox headless Chromium needs the bundled libraries on LD_LIBRARY_PATH:
 export LD_LIBRARY_PATH=/workspace/playwright-libs/usr/lib/x86_64-linux-gnu:/workspace/playwright-libs/lib/x86_64-linux-gnu
-# run against a local http server so the font preload behaves like production:
-python3 -m http.server 8765 --bind 127.0.0.1 &
-GP_URL=http://127.0.0.1:8765/index.html python3 tests/qa.py
+cd /workspace/work/giftpass-v2
+python3 tests/qa.py          # starts its own local http server; 75/75 checks
 ```
 
-Latest run: **58/58 checks passed** — covering:
+`tests/qa.py` covers (75 checks, 75/75 pass):
 
-- Self-hosted fonts: `styles/fonts.css` is 1.6 KB (was 357 KB base64), `@font-face` → `assets/fonts/*.woff2` with `font-display: swap`, 4 first-screen fonts preloaded in `index.html`, no `data:font` in any stylesheet, all 4 first-screen faces `loaded` in `document.fonts`.
+- SEO/meta/h1/JSON-LD/FAQ parity, privacy badge, fonts (lean `fonts.css`, `swap`, 4 preloads, faces loaded).
+- 12 templates × 4 themes (48 combos) and 36 style presets: legal strip, fields, distinct look, no overflow / clipped text.
+- Contrast across 144 template × style × theme combos.
+- `From` input on all 10 gift templates: label, `From: <name>` output, hidden when empty, draft persistence.
+- Live editing all 12 templates (date/time formatting, chips, conceal toggle, QR visibility).
+- Unsafe / incomplete links never produce a QR; all QR types decoded with OpenCV to the exact payload.
+- eSIM & sticker local uploads (data URL, no request), clear upload restores fallback.
+- Draft independence per template, reload persistence, clear-drafts, restore sample (fields + style).
+- Watermark toggle, envelope layout, A4, unlock modal.
+- Max-length stress copy in every field of all 12 templates.
+- Print media: 12 templates × 2 layouts × 2 paper sizes (48 combos) fit one page with controls + watermark hidden.
+- PDF export: 12 templates single Letter + 12 templates envelope A4 → 24 PDFs, each 1 page, correct page box, vector text, legal line present, no watermark, nothing off-page.
+- Desktop 1440×900 and mobile 390×844: 0 console errors/warnings, 0 page errors, 0 external requests; mobile 144 combos (12 × 3 styles × 4 themes) fit.
 
-- 1440×900 & 390×844: 0 console errors/warnings, 0 page errors, 0 external network requests, 0 horizontal overflow.
-- All 12 template × theme combinations (desktop + mobile): correct legal line, correct fields shown, ticket content fits (`scrollHeight`/`bounding boxes`), no clipped bound text.
-- Live editing on all three templates (incl. cross-year hotel date math), sample-text restore, watermark toggle both ways, US Letter ↔ A4, single ↔ envelope layout, unlock modal (open, Escape, CTA turns watermark off).
-- Max-length stress copy in every field of every template — still fits, nothing clipped.
-- Print-media emulation for all 12 template × layout × paper combinations: controls hidden, watermark hidden, exactly one page, all content inside the sheet.
-- PDF export of all 12 combinations + the sample: 1 page, correct page box (612×792 pt Letter / ~595×842 pt A4), legal text recoverable as vector text, no watermark text, no text blocks outside the page.
-- Deliverables (real screenshots + real PDF):
-  - `/workspace/downloads/giftpass-mvp-1440.png` (2880×1800 @2x)
-  - `/workspace/downloads/giftpass-mvp-390.png` (780×1688 @2x)
-  - `/workspace/downloads/giftpass-sample-boarding-pass.pdf` (US Letter, 1 page, vector text)
+Deliverable screenshots:
 
-## Deploy to giftpass.github.io
+- `/workspace/downloads/giftpass-v2-1440.png` (default view: Boarding Pass · Midnight Gold · Retro Airliner)
+- `/workspace/downloads/giftpass-v2-birthday-card-1440.png`
+- `/workspace/downloads/giftpass-v2-esim-card-1440.png`
+- `/workspace/downloads/giftpass-v2-social-card-1440.png`
+- `/workspace/downloads/giftpass-v2-390.png`
 
-1. Create repository **`giftpass/giftpass.github.io`** (org `giftpass`, branch `main`) and push everything in this folder (no build step; `.build/` is not needed).
-2. Repo **Settings → Pages**: Source “Deploy from a branch” → `main` → `/ (root)`.
-3. Verify `https://giftpass.github.io/` loads with zero console errors; check `/robots.txt`, `/sitemap.xml`, `/assets/og-card.png`.
-4. Submit `https://giftpass.github.io/sitemap.xml` in Google Search Console & Bing Webmaster Tools; request indexing for `/`; optionally test with the Rich Results Test (`WebApplication` + `FAQPage`).
+## Deploy (when approved)
 
-## Payment switch (when going live)
-
-This prototype is deliberately honest: no fake checkout, no fake receipt. In the live version:
-
-1. Wire `.js-unlock` buttons (`#unlock-top`, `#unlock-float`, `#unlock-side`) to a Stripe Payment Link / Lemon Squeezy checkout for **$7.99 one-time** instead of `openModal()`.
-2. After purchase/receipt, set a local flag and call `setWatermark(false)` so the clean output is unlocked; flip the prototype note in the modal.
-3. To gate printing instead of giving clean print away: in `@media print`, change `.ticket-watermark { display: none !important; }` so it respects `html[data-watermark="on"]` again (mirror the on-screen rule).
-4. Update the FAQ + `FAQPage` JSON-LD answer about the $7.99 unlock once real checkout details are known.
+No build step. Push this folder to `giftpass/giftpass.github.io` (replacing v1), then verify on the live origin: 0 console errors, `/robots.txt`, `/sitemap.xml`, `/assets/og-card.png` (unchanged), and a quick Rich Results check for `WebApplication` + `FAQPage`.
