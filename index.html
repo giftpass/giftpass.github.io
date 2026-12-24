@@ -25,8 +25,8 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/PlayfairDisplay-700-sub.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Jost-400-sub.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles/fonts.css?v=20261224v3">
-  <link rel="stylesheet" href="/styles/site.css?v=20261224v3">
+  <link rel="stylesheet" href="/styles/fonts.css?v=20261224v3m">
+  <link rel="stylesheet" href="/styles/site.css?v=20261224v3m">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebSite","name":"GiftPass","url":"https://giftpass.github.io/","inLanguage":"en"}
   {"@context":"https://schema.org","@type":"WebApplication","name":"GiftPass","url":"https://giftpass.github.io/","applicationCategory":"DesignApplication","operatingSystem":"Any modern browser","browserRequirements":"Requires JavaScript. Works offline after the first load.","description":"A private, browser-only studio for thirteen templates: twelve printable surprise gift cards and keepsake cards (vintage boarding pass, concert reveal ticket, getaway, dinner and spa vouchers, folded birthday card, all-occasion card, invitation, personal eSIM backup QR card, social profile QR card, software gift card, sticker-pack gift card) plus a 9:16 phone wallpaper maker. Every template has its own studio page with live preview, three card styles and four palettes; print a one-page vector PDF, export PNG or JPG, or share a private link. The preview is clean and free: ad-supported exports are 1× with a slim “Made with GiftPass” brand strip at the bottom, and a planned one-time $2.99 unlock removes the strip for 3× HD PNG and vector PDF export (checkout is not connected yet).","featureList":["Thirteen independent template studio pages — one dedicated page per template","Three card-style presets per template — 39 design presets in total","Four colour themes: Midnight Gold, Ivory Cream, Classic Navy, Rose Champagne","Local QR code generation — offline, zero uploads","US Letter and A4 print layouts, single card or folding envelope sheet","PNG and JPG export rendered in the browser on demand","Private #hash share links that exclude codes and uploaded images","100% in-browser — no account, no uploads, works offline"]}
@@ -75,19 +75,17 @@
   <main>
     <section class="hero" data-contrast-bg="#0c1018">
       <div class="wrap">
-        <p class="kicker">100% IN-BROWSER · NO ACCOUNT · NO UPLOADS</p>
-        <h1>Printable Surprise Gift Passes, Birthday Cards, Invitations &amp; QR Cards</h1>
-        <p class="hero-lead">Give the news before the gift. GiftPass turns a hidden trip, a birthday, a long dinner, a party invitation or a digital subscription into a printed keepsake card they can hold, unfold and keep — all made in your browser.</p>
+        <h1>Printable surprise gift passes &amp; cards</h1>
+        <p class="hero-lead">Turn a trip, birthday or dinner into a keepsake card — made in your browser.</p>
+        <figure class="hero-art">
+          <span class="hero-envelope" aria-hidden="true"></span>
+          <img class="hero-card" src="/thumbs/boarding-pass-480.webp" width="480" height="293" fetchpriority="high" decoding="async" alt="Vintage boarding pass gift card example, tilted on a cream envelope">
+        </figure>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="/boarding-pass/">Open the boarding pass studio</a>
-          <a class="btn btn-ghost" href="#templates">Browse 13 templates</a>
+          <a class="btn btn-primary" href="/boarding-pass/">Make a gift pass — free</a>
+          <a class="btn btn-ghost" href="#templates">Browse templates</a>
         </div>
-        <ul class="hero-stats">
-          <li><b>13</b> dedicated template studios</li>
-          <li><b>39</b> card design presets</li>
-          <li><b>12</b> one-click styles</li>
-          <li><b>0</b> uploads · works offline</li>
-        </ul>
+        <p class="hero-stats">13 templates · 39 designs · works offline</p>
       </div>
     </section>
 
@@ -283,10 +281,10 @@
   </footer>
 
   <div class="consent-bar" id="consent-bar" role="region" aria-label="Privacy preferences" hidden>
-    <p>GiftPass counts anonymous aggregate page views to see which templates are used — no account, no uploads. In the EEA, UK and Switzerland analytics stay off until you accept. <a href="/privacy/">Privacy policy</a></p>
+    <p>We count anonymous page views. <a href="/privacy/">Privacy policy</a></p>
     <div class="consent-actions">
       <button type="button" class="btn btn-ghost" id="consent-decline">Decline</button>
-      <button type="button" class="btn btn-primary" id="consent-accept">Accept analytics</button>
+      <button type="button" class="btn btn-primary" id="consent-accept">Accept</button>
     </div>
   </div>
 
@@ -305,6 +303,6 @@
     chips.forEach(function (c) { c.addEventListener('click', function () { apply(c.dataset.filter); }); });
   })();
   </script>
-  <script src="/consent.js?v=20261224v3"></script>
+  <script src="/consent.js?v=20261224v3m"></script>
 </body>
 </html>

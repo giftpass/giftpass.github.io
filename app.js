@@ -323,7 +323,7 @@
      - export.js (PNG / JPG / Print) is a dynamic import, loaded on click.
      ====================================================================== */
 
-  const VERSION = '20261224v3';
+  const VERSION = '20261224v3m';
   const TPL = root.dataset.template || 'boarding';
 
   /* ---------- Sample copy per template ---------- */
@@ -442,7 +442,9 @@
       title: 'Enjoy Every Mile',
       subtitle: 'Good things take time',
       meta: '',
-      contact: ''
+      contact: '',
+      link: '',
+      noText: false
     }
   };
 
@@ -711,6 +713,7 @@
     } else {
       paperHost.style.removeProperty('--scene-img');
     }
+    queueMiniSync();
   }
 
   function mountCard() {
@@ -734,6 +737,278 @@
     link.addEventListener('load', attach);
     link.addEventListener('error', attach);
     cardRoot.appendChild(link);
+  }
+
+  /* ---------- Mobile sticky mini preview (live mirror of the card) ---------- */
+  const miniHost = document.getElementById('mini-host');
+  const miniStage = document.getElementById('mini-stage');
+  const miniPreview = document.getElementById('mini-preview');
+  let miniRoot = null, miniReady = false, miniBody = null, miniFrame = 0;
+  function mobileView() { return window.matchMedia('(max-width: 1023px)').matches; }
+  function initMiniPreview() {
+    if (!miniHost || miniHost.shadowRoot) return;
+    miniRoot = miniHost.attachShadow({ mode: 'open' });
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = '/styles/card.css?v=' + VERSION;
+    miniBody = document.createElement('div');
+    miniBody.className = 'mini-body';
+    const attach = () => { miniReady = true; queueMiniSync(); };
+    link.addEventListener('load', attach);
+    link.addEventListener('error', attach);
+    miniRoot.appendChild(link);
+    miniRoot.appendChild(miniBody);
+  }
+  function miniScale() {
+    if (!miniStage) return 0.3;
+    const r = miniStage.getBoundingClientRect();
+    const availW = Math.max(120, r.width - 24);
+    const availH = Math.max(90, r.height - 12);
+    return Math.max(0.12, Math.min(availW / 720, availH / cardHeight(), 1));
+  }
+  function queueMiniSync() {
+    if (miniFrame) return;
+    miniFrame = window.requestAnimationFrame(() => { miniFrame = 0; syncMiniPreview(); });
+  }
+  function syncMiniPreview() {
+    if (!miniReady || !miniHost || !miniBody || !cardRoot) return;
+    if (!mobileView()) return;
+    if (root.dataset.mobileTab !== 'edit') return;
+    if (miniPreview && miniPreview.classList.contains('is-collapsed')) return;
+    const src = cardRoot.querySelector('.paper-scaler');
+    if (!src) return;
+    ['template', 'palette', 'pattern', 'frame', 'scene', 'style', 'socialFormat', 'occasionFormat', 'mystery', 'brandStrip'].forEach(k => {
+      if (paperHost.dataset[k] !== undefined) miniHost.dataset[k] = paperHost.dataset[k];
+    });
+    miniHost.dataset.view = 'card';
+    miniHost.dataset.layout = 'single';
+    miniHost.dataset.page = 'letter';
+    const scale = miniScale();
+    miniHost.style.setProperty('--scale', scale.toFixed(4));
+    miniHost.style.setProperty('--ticket-h', cardHeight() + 'px');
+    if (isWallpaper()) miniHost.style.setProperty('--wp-k', wpK().toFixed(3));
+    const sceneImg = paperHost.style.getPropertyValue('--scene-img');
+    if (sceneImg) miniHost.style.setProperty('--scene-img', sceneImg);
+    else miniHost.style.removeProperty('--scene-img');
+    miniHost.style.width = Math.round(720 * scale) + 'px';
+    miniHost.style.height = Math.round(cardHeight() * scale) + 'px';
+    miniBody.replaceChildren(src.cloneNode(true));
+  }
+
+  /* ---------- Full-screen / landscape card zoom viewer (tap the card on phones) ---------- */
+  const zoomOverlay = document.getElementById('card-zoom');
+  const zoomStage = document.getElementById('zoom-stage');
+  const zoomHost = document.getElementById('zoom-host');
+  let zoomRoot = null, zoomReady = false, zoomBody = null, zoomOpen = false;
+  function initZoomViewer() {
+    if (!zoomOverlay || !zoomHost) return;
+    zoomRoot = zoomHost.attachShadow({ mode: 'open' });
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = '/styles/card.css?v=' + VERSION;
+    zoomBody = document.createElement('div');
+    zoomBody.className = 'zoom-body';
+    const attach = () => { zoomReady = true; if (zoomOpen) syncZoomViewer(); };
+    link.addEventListener('load', attach);
+    link.addEventListener('error', attach);
+    zoomRoot.appendChild(link);
+    zoomRoot.appendChild(zoomBody);
+
+    const closeBtn = document.getElementById('zoom-close');
+    if (closeBtn) closeBtn.addEventListener('click', closeZoomViewer);
+    zoomOverlay.addEventListener('click', (e) => { if (e.target === zoomOverlay || e.target === zoomStage) closeZoomViewer(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && zoomOpen) { e.preventDefault(); closeZoomViewer(); } });
+    if (paperHost) {
+      paperHost.addEventListener('click', () => { if (mobileView() && !zoomOpen) openZoomViewer(); });
+      paperHost.addEventListener('keydown', (e) => {
+        if (!mobileView() || zoomOpen) return;
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openZoomViewer(); }
+      });
+    }
+    window.addEventListener('resize', () => { if (zoomOpen) syncZoomViewer(); });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { if (zoomOpen) syncZoomViewer(); });
+  }
+  function syncZoomViewer() {
+    if (!zoomHost || !zoomReady || !cardRoot || !zoomStage) return;
+    const src = cardRoot.querySelector('.paper-scaler');
+    if (!src) return;
+    ['template', 'palette', 'pattern', 'frame', 'scene', 'style', 'socialFormat', 'occasionFormat', 'mystery', 'brandStrip'].forEach(k => {
+      if (paperHost.dataset[k] !== undefined) zoomHost.dataset[k] = paperHost.dataset[k];
+    });
+    zoomHost.dataset.view = 'card';
+    zoomHost.dataset.layout = 'single';
+    zoomHost.dataset.page = 'letter';
+    const sceneImg = paperHost.style.getPropertyValue('--scene-img');
+    if (sceneImg) zoomHost.style.setProperty('--scene-img', sceneImg); else zoomHost.style.removeProperty('--scene-img');
+    const ch = cardHeight();
+    const r = zoomStage.getBoundingClientRect();
+    const availW = Math.max(120, r.width - 24);
+    const availH = Math.max(120, r.height - 24);
+    const portrait = window.innerHeight >= window.innerWidth;
+    zoomHost.classList.toggle('is-rotated', portrait);
+    let scale;
+    if (portrait) scale = Math.min(availW / ch, availH / 720);
+    else scale = Math.min(availW / 720, availH / ch);
+    scale = Math.max(0.15, Math.min(scale, 1.6));
+    zoomHost.style.setProperty('--scale', scale.toFixed(4));
+    zoomHost.style.setProperty('--ticket-h', ch + 'px');
+    if (isWallpaper()) zoomHost.style.setProperty('--wp-k', wpK().toFixed(3));
+    zoomHost.style.width = Math.round(720 * scale) + 'px';
+    zoomHost.style.height = Math.round(ch * scale) + 'px';
+    zoomBody.replaceChildren(src.cloneNode(true));
+  }
+  function openZoomViewer() {
+    if (!zoomOverlay) return;
+    zoomOpen = true;
+    zoomOverlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    window.requestAnimationFrame(() => {
+      syncZoomViewer();
+      const closeBtn = document.getElementById('zoom-close');
+      if (closeBtn) closeBtn.focus();
+    });
+    window.__gpZoomOpen = true;
+  }
+  function closeZoomViewer() {
+    if (!zoomOverlay || !zoomOpen) return;
+    zoomOpen = false;
+    zoomOverlay.hidden = true;
+    document.body.style.overflow = '';
+    window.__gpZoomOpen = false;
+    if (paperHost && typeof paperHost.focus === 'function') paperHost.focus();
+  }
+
+  /* ---------- Mobile editor extras: More options, style strip, Download sheet ---------- */
+  function setupMobileEditorExtras() {
+    const mq = window.matchMedia('(max-width: 1023px)');
+    const more = $('#more-options'), moreToggle = $('#more-toggle'), moreBody = $('#more-body');
+    const secDetails = $('#sec-details') ? $('#sec-details').closest('section.form-section') : null;
+    const secScene = $('#sec-scene') ? $('#sec-scene').closest('section.form-section') : null;
+    const secPaper = $('#sec-paper') ? $('#sec-paper').closest('section.form-section') : null;
+    if (more && moreToggle && moreBody && secDetails && secScene && secPaper) {
+      const applyLayout = () => {
+        if (mq.matches) {
+          more.hidden = false;
+          if (secScene.parentNode !== moreBody) {
+            moreBody.appendChild(secScene);
+            moreBody.appendChild(secPaper);
+          }
+        } else {
+          more.hidden = true;
+          moreBody.hidden = true;
+          more.classList.remove('is-open');
+          moreToggle.setAttribute('aria-expanded', 'false');
+          if (secScene.parentNode === moreBody) {
+            secDetails.parentNode.insertBefore(secScene, secDetails);
+            secDetails.parentNode.insertBefore(secPaper, secDetails.nextSibling);
+          }
+        }
+      };
+      moreToggle.addEventListener('click', () => {
+        const open = moreBody.hidden;
+        moreBody.hidden = !open;
+        more.classList.toggle('is-open', open);
+        moreToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        requestFit();
+      });
+      applyLayout();
+      if (mq.addEventListener) mq.addEventListener('change', applyLayout);
+      else if (mq.addListener) mq.addListener(applyLayout);
+    }
+
+    /* “Change style” horizontal strip on the mobile preview page */
+    const track = $('#mobile-strip-track');
+    if (track) {
+      track.innerHTML = '';
+      $$('.sty-opt').forEach(src => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'mstyle-opt'; b.dataset.styleId = src.dataset.styleId || '';
+        b.setAttribute('aria-pressed', src.getAttribute('aria-pressed') || 'false');
+        const sw = document.createElement('span');
+        sw.className = 'sty-sw sty-sw-' + (src.dataset.styleId || '');
+        sw.setAttribute('aria-hidden', 'true');
+        const nm = document.createElement('span');
+        nm.className = 'mstyle-name';
+        const nameEl = src.querySelector('.sty-name');
+        nm.textContent = nameEl ? nameEl.textContent : (src.title || '');
+        b.appendChild(sw); b.appendChild(nm);
+        b.addEventListener('click', () => chooseStyleId(b.dataset.styleId));
+        track.appendChild(b);
+      });
+    }
+
+    /* Download bottom sheet (mobile): PNG / JPG / Print PDF + the existing unlock entry */
+    const sheet = $('#download-sheet');
+    if (sheet) {
+      const closeSheet = () => { if (!sheet.hidden) { sheet.hidden = true; document.body.style.overflow = ''; } };
+      const openSheet = () => { sheet.hidden = false; document.body.style.overflow = 'hidden'; };
+      const sheetPng = $('#sheet-png'), sheetJpg = $('#sheet-jpg'), sheetPrint = $('#sheet-print'), sheetUnlock = $('#sheet-unlock-btn');
+      if (sheetPng) sheetPng.addEventListener('click', () => { closeSheet(); imageExport('png'); });
+      if (sheetJpg) sheetJpg.addEventListener('click', () => { closeSheet(); imageExport('jpg'); });
+      if (sheetPrint) sheetPrint.addEventListener('click', () => { closeSheet(); const pb = $('#print-btn'); if (pb) pb.click(); });
+      if (sheetUnlock) sheetUnlock.addEventListener('click', () => { closeSheet(); const ub = $('#unlock-btn'); if (ub) ub.click(); });
+      const sx = $('#sheet-close');
+      if (sx) sx.addEventListener('click', closeSheet);
+      sheet.addEventListener('click', (e) => { if (e.target === sheet) closeSheet(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) { e.preventDefault(); closeSheet(); } });
+      const dl = $('#mobile-download-btn'), dl2 = $('#editor-download-btn');
+      if (dl) dl.addEventListener('click', openSheet);
+      if (dl2) dl2.addEventListener('click', openSheet);
+      window.__gpDownloadSheet = { open: openSheet, close: closeSheet };
+    }
+
+    const shareMobile = $('#share-copy-mobile');
+    if (shareMobile) shareMobile.addEventListener('click', () => { copyShareLink(); });
+    const previewBtn = $('#mobile-preview-btn');
+    if (previewBtn) previewBtn.addEventListener('click', () => setMobileTab('preview'));
+
+    const miniToggle = $('#mini-toggle');
+    if (miniToggle && miniPreview) {
+      miniToggle.addEventListener('click', () => {
+        const collapsed = miniPreview.classList.toggle('is-collapsed');
+        miniToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        const lab = miniToggle.querySelector('.mini-toggle-label');
+        if (lab) lab.textContent = collapsed ? 'Show preview' : 'Hide preview';
+        if (!collapsed) window.requestAnimationFrame(() => { syncMiniPreview(); });
+        requestFit();
+      });
+    }
+    if (miniStage && typeof ResizeObserver === 'function') {
+      try { new ResizeObserver(() => { if (miniReady) queueMiniSync(); }).observe(miniStage); } catch (e) { /* ignore */ }
+    }
+
+    /* Keep the focused field clear of the sticky mini preview + bottom bar (visualViewport aware) */
+    const form = $('#editor-form');
+    function ensureFocusVisible(el) {
+      if (!el || !mq.matches || root.dataset.mobileTab !== 'edit') return;
+      if (!form || !form.contains(el)) return;
+      let top = 0;
+      [$('.mobile-tabs'), miniPreview].forEach(node => {
+        if (!node) return;
+        const r = node.getBoundingClientRect();
+        if (r.height > 0 && r.top < window.innerHeight * 0.6) top = Math.max(top, r.bottom);
+      });
+      const bar = $('#mobile-action-bar');
+      const barRect = bar ? bar.getBoundingClientRect() : null;
+      const bottomH = (barRect && barRect.height > 0) ? barRect.height : 0;
+      const vv = window.visualViewport;
+      const vh = vv ? vv.height : window.innerHeight;
+      const r = el.getBoundingClientRect();
+      const margin = 12;
+      if (r.top < top + margin) window.scrollTo({ top: Math.max(0, window.scrollY + r.top - top - margin), behavior: 'instant' });
+      else if (r.bottom > vh - bottomH - margin) window.scrollTo({ top: window.scrollY + r.bottom - (vh - bottomH - margin), behavior: 'instant' });
+    }
+    if (form) form.addEventListener('focusin', (e) => {
+      const t = e.target;
+      if (!t || !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+      window.setTimeout(() => ensureFocusVisible(t), 260);
+    });
+    const onVp = () => { const a = document.activeElement; if (a) ensureFocusVisible(a); };
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', onVp);
+      window.visualViewport.addEventListener('scroll', onVp);
+    }
+    window.addEventListener('resize', () => { if (miniReady) queueMiniSync(); });
   }
 
   /* ---------- Date / text helpers (no timezone drift) ---------- */
@@ -1101,6 +1376,12 @@
       else { if (stImg.dataset.src) { stImg.removeAttribute('src'); stImg.dataset.src = ''; } }
     }
 
+    /* Wallpaper optional small QR link */
+    const wpLink = safeHttpUrl(state.wallpaper.link);
+    card$$('.js-wp-qr-wrap').forEach(w => { if (w.hidden !== !wpLink) w.hidden = !wpLink; });
+    if (wpLink) card$$('.js-wp-qr').forEach(el => drawQRIfChanged(el, wpLink));
+    else card$$('.js-wp-qr').forEach(clearQR);
+
     /* URL hints */
     updateUrlHint('#so-url-hint', state.social.url, 'That doesn’t look like a full http:// or https:// link — the QR stays hidden.');
     updateUrlHint('#oc-link-hint', state.occasion.link, 'Only a full http:// or https:// link becomes a QR code — this one is ignored, so no QR is shown.');
@@ -1237,10 +1518,13 @@
     if (wpMeta) { const mv = String(state.wallpaper.meta || '').trim(); if (wpMeta.hidden !== !mv) wpMeta.hidden = !mv; }
     const wpLost = card$('.js-wp-lost');
     if (wpLost) { const cv = String(state.wallpaper.contact || '').trim(); if (wpLost.hidden !== !cv) wpLost.hidden = !cv; }
+    const wpTicket = card$('.ticket-wallpaper');
+    if (wpTicket) wpTicket.classList.toggle('wp-notext', !!state.wallpaper.noText);
 
     renderDynamicQR();
     updatePresetChips();
     updateChrome();
+    queueMiniSync();
   }
 
   function renderGiftCode(el, text) {
@@ -1380,7 +1664,7 @@
   function fitPreview() {
     const stage = $('#preview');
     if (!stage || !paperHost) return;
-    const isMobile = window.matchMedia('(max-width: 980px)').matches;
+    const isMobile = window.matchMedia('(max-width: 1023px)').matches;
     if (isMobile && root.dataset.mobileTab !== 'preview') return;   // pane hidden
     if (stage.clientWidth === 0) return;
     const cs = getComputedStyle(stage);
@@ -1394,14 +1678,23 @@
 
     const topbar = $('#topbar'), tabs = $('.mobile-tabs'), head = $('.stage-head'), bar = $('.export-bar'),
       note = $('.planned-note'), status = $('.export-status'), tip = $('.stage-tip'),
-      banner = $('#share-banner'), shareBox = $('#share-box');
-    const topChrome = isMobile ? (tabs ? tabs.offsetHeight : 0) : (topbar ? topbar.offsetHeight : 0);
-    const stageChrome = padY + (head ? head.offsetHeight + 8 : 38) + (bar ? bar.offsetHeight + 8 : 46) +
-      (note ? note.offsetHeight + 4 : 0) + (status ? status.offsetHeight + 4 : 16) +
-      (tip ? tip.offsetHeight + 12 : 26) +
-      (banner && !banner.hidden ? banner.offsetHeight + 8 : 0) +
-      (shareBox && !shareBox.hidden ? shareBox.offsetHeight + 8 : 0);
-    const availH = Math.max(160, window.innerHeight - topChrome - stageChrome - 8);
+      banner = $('#share-banner'), shareBox = $('#share-box'), actions = $('.mobile-preview-actions');
+    let availH;
+    if (isMobile) {
+      /* Card first + Download below: reserve the real on-screen chrome so the whole card
+         and the primary Download button fit in the first screen without scrolling. */
+      const chrome = (topbar ? topbar.offsetHeight : 0) + (tabs ? tabs.offsetHeight : 0) +
+        padY + (head ? head.offsetHeight + 8 : 0) + (actions ? actions.offsetHeight + 10 : 0) + 48;
+      availH = Math.max(160, window.innerHeight - chrome);
+    } else {
+      const topChrome = topbar ? topbar.offsetHeight : 0;
+      const stageChrome = padY + (head ? head.offsetHeight + 8 : 38) + (bar ? bar.offsetHeight + 8 : 46) +
+        (note ? note.offsetHeight + 4 : 0) + (status ? status.offsetHeight + 4 : 16) +
+        (tip ? tip.offsetHeight + 12 : 26) +
+        (banner && !banner.hidden ? banner.offsetHeight + 8 : 0) +
+        (shareBox && !shareBox.hidden ? shareBox.offsetHeight + 8 : 0);
+      availH = Math.max(160, window.innerHeight - topChrome - stageChrome - 8);
+    }
 
     let scale;
     if (view === 'card') {
@@ -1503,6 +1796,11 @@
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    $$('.mstyle-opt').forEach(b => {
+      const on = b.dataset.styleId === styleId;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
   }
 
   function updateSceneUI() {
@@ -1527,7 +1825,7 @@
     if (cw && document.activeElement !== cw) cw.value = String(screenW);
     if (ch && document.activeElement !== ch) ch.value = String(screenH);
     const reading = $('#size-reading');
-    if (reading) setText(reading, `${screenW} × ${screenH} px · landscape/portrait ${screenW < screenH ? 'portrait ✓' : '— tap Swap W ↔ H'}`);
+    if (reading) setText(reading, `${screenW} × ${screenH} · ${screenW < screenH ? 'Portrait' : 'Landscape'}`);
     const hint = $('#portrait-hint');
     if (hint) hint.hidden = screenW <= screenH;
     const ratio = Math.min(3.2, Math.max(0.6, screenH / screenW));
@@ -1603,6 +1901,7 @@
       window.setTimeout(fitPreview, 80);
     } else {
       window.scrollTo(0, 0);
+      window.requestAnimationFrame(() => { queueMiniSync(); });
     }
   }
 
@@ -1857,6 +2156,9 @@
   /* ---------- Init ---------- */
   function init() {
     mountCard();
+    initMiniPreview();
+    setupMobileEditorExtras();
+    initZoomViewer();
 
     const sceneSlot = $('#scene-block');
     if (sceneSlot && sceneSlot.dataset.sceneSrc) presetSceneSrc = sceneSlot.dataset.sceneSrc;
@@ -1960,6 +2262,14 @@
       setScreenCustom(+b.dataset.w, +b.dataset.h, `Aspect ${b.dataset.ratio} — set to ${b.dataset.w} × ${b.dataset.h} px.`);
     }));
     const swapBtn = $('#swap-wh');
+    const customToggle = $('#custom-toggle'), customPanel = $('#custom-size');
+    if (customToggle && customPanel) {
+      customToggle.addEventListener('click', () => {
+        const open = !customPanel.classList.contains('is-open');
+        customPanel.classList.toggle('is-open', open);
+        customToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
     if (swapBtn) swapBtn.addEventListener('click', () => {
       if (!isWallpaper()) return;
       const w = screenW; screenW = screenH; screenH = w;

@@ -25,8 +25,8 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/PlayfairDisplay-700-sub.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Jost-400-sub.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles/fonts.css?v=20261224v3">
-  <link rel="stylesheet" href="/styles/site.css?v=20261224v3">
+  <link rel="stylesheet" href="/styles/fonts.css?v=20261224v3m">
+  <link rel="stylesheet" href="/styles/site.css?v=20261224v3m">
 
   <!-- GA4 + Advanced Consent Mode v2 (production hostname only — no external requests on localhost/file://) -->
   <script>
@@ -83,7 +83,7 @@
 <h2>Share links</h2>
 <p>The <em>Copy Share Link</em> button encodes the card's non-secret fields in the part of the URL after the <code>#</code> (the fragment). Browsers do not send the fragment to a web server. Opening a share link renders the card on the recipient's device and does not write to their saved drafts until they edit. For your privacy, codes &amp; images are not included in share links: eSIM activation strings, gift-card activation codes and uploaded images are deliberately left out.</p>
 <h2>Anonymous aggregate analytics (GA4 + Consent Mode v2)</h2>
-<p>On the production domain we measure anonymous aggregate page views with Google Analytics 4 (measurement ID <code>G-ZWNTJYQL5G</code>) to understand which templates are used. Google Analytics is loaded with <strong>Advanced Consent Mode v2</strong>: in the EEA, the United Kingdom, Switzerland and the other regions we list (35 countries) analytics storage defaults to <strong>denied</strong> until you press <em>Accept analytics</em> in the privacy bar. Without consent, only cookieless aggregate pings are sent. Elsewhere analytics runs with your consent by default and you can decline from the same bar at any time. Analytics storage is never used for ads, and we never enable ad storage, ad user data or ad personalisation without consent.</p>
+<p>On the production domain we measure anonymous aggregate page views with Google Analytics 4 (measurement ID <code>G-ZWNTJYQL5G</code>) to understand which templates are used. Google Analytics is loaded with <strong>Advanced Consent Mode v2</strong>: in the EEA, the United Kingdom, Switzerland and the other regions we list (35 countries) analytics storage defaults to <strong>denied</strong> until you press <em>Accept</em> in the privacy bar. Without consent, only cookieless aggregate pings are sent. Elsewhere analytics runs with your consent by default and you can decline from the same bar at any time. Analytics storage is never used for ads, and we never enable ad storage, ad user data or ad personalisation without consent.</p>
 <h2>Cookies and advertising</h2>
 <p>GiftPass does not set advertising cookies and no ad network is connected today. The site includes empty, fixed-height ad slot containers so that if Google AdSense is enabled after approval there is no layout shift; the <code>ads.txt</code> file currently contains only a comment placeholder. Before any ad code is ever added, this policy will be updated and the same privacy bar will ask for your consent in the regions that require it. You can manage Google's own ad settings at <a href="https://adssettings.google.com" rel="nofollow noopener" target="_blank">adssettings.google.com</a> and learn more at <a href="https://www.aboutads.info" rel="nofollow noopener" target="_blank">aboutads.info</a>.</p>
 <h2>Hosting</h2>
@@ -106,13 +106,13 @@
   </footer>
 
   <div class="consent-bar" id="consent-bar" role="region" aria-label="Privacy preferences" hidden>
-    <p>GiftPass counts anonymous aggregate page views to see which templates are used — no account, no uploads. In the EEA, UK and Switzerland analytics stay off until you accept. <a href="/privacy/">Privacy policy</a></p>
+    <p>We count anonymous page views. <a href="/privacy/">Privacy policy</a></p>
     <div class="consent-actions">
       <button type="button" class="btn btn-ghost" id="consent-decline">Decline</button>
-      <button type="button" class="btn btn-primary" id="consent-accept">Accept analytics</button>
+      <button type="button" class="btn btn-primary" id="consent-accept">Accept</button>
     </div>
   </div>
 
-  <script src="/consent.js?v=20261224v3"></script>
+  <script src="/consent.js?v=20261224v3m"></script>
 </body>
 </html>

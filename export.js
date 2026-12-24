@@ -13,11 +13,36 @@
    - If rasterisation fails the caller gets { ok:false } and shows an honest
      "use Print / Save as PDF or take a screenshot" fallback — never a lie.
    ========================================================================== */
-import { canExportClean } from './entitlement.js?v=20261224v3';
+import { canExportClean } from './entitlement.js?v=20261224v3m';
 
-const VERSION = '20261224v3';
+const VERSION = '20261224v3m';
 const CARD_H = 440;      // default card height (wallpaper = 1280)
 const CARD_W = 720;
+
+/* Phone wallpaper: palette (style) → real 9:16 art file (same mapping as card.css) */
+const WALLPAPER_ART = {
+  midnight: '07-cyber-rain.webp', ivory: '17-morning-latte.webp', rose: '03-kyoto-sakura.webp',
+  gold: '19-santorini-arch.webp', sage: '06-botanical-mist.webp', ocean: '09-coastal-lighthouse.webp',
+  lavender: '15-cloud-horizon.webp', terracotta: '04-terracotta-arches.webp', forest: '12-nordic-cabin.webp',
+  espresso: '14-autumn-path.webp', coral: '10-pastel-balloons.webp', slate: '18-deep-jellyfish.webp',
+  aurora: '01-aurora-peaks.webp', dune: '05-starry-dunes.webp', mono: '16-retro-astronaut.webp',
+  gridnotes: '08-cozy-cat-window.webp', sunset: '02-sunset-waves.webp', mint: '11-monet-lilies.webp',
+  film: '20-sky-whale.webp', obsidian: '13-obsidian-gold.webp'
+};
+const wpArtCache = {};
+async function wallpaperArtDataUrl(palette) {
+  const file = WALLPAPER_ART[palette];
+  if (!file) return '';
+  if (wpArtCache[file]) return wpArtCache[file];
+  const res = await fetch('/wallpapers/' + file);
+  if (!res.ok) throw new Error('wallpaper art HTTP ' + res.status);
+  const buf = new Uint8Array(await res.arrayBuffer());
+  let bin = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < buf.length; i += chunk) bin += String.fromCharCode.apply(null, buf.subarray(i, i + chunk));
+  wpArtCache[file] = 'data:image/webp;base64,' + btoa(bin);
+  return wpArtCache[file];
+}
 
 const FONTS = [
   ['Playfair Display', 'normal', '400 900', 'PlayfairDisplay-700-sub.woff2'],
@@ -91,6 +116,7 @@ function buildSvg(ctx, rawCss, fontCss) {
   const stripFont = Math.max(8, Math.round((stripH || 22) * 0.34));
   const wrapH = clean ? cardH : cardH + stripH;
   const h = ctx.hostData || {};
+  const isWallpaper = h.template === 'wallpaper';
   const attrs = [
     'data-palette="' + escAttr(h.palette || 'midnight') + '"',
     'data-pattern="' + escAttr(h.pattern || 'guilloche') + '"',
@@ -102,12 +128,18 @@ function buildSvg(ctx, rawCss, fontCss) {
     'data-occasion-format="' + escAttr(h.occasionFormat || 'fold') + '"',
     'data-layout="single"',
     'data-page="letter"',
-    'data-view="sheet"',
+    'data-view="' + (isWallpaper ? 'card' : 'sheet') + '"',
     'data-brand-strip="' + (clean ? 'off' : 'on') + '"'
   ].join(' ');
   const strip = clean ? '' : '<div class="gp-strip" aria-hidden="true">Made with GiftPass · giftpass.github.io</div>';
   const sceneCss = (h.scene === 'image' && h.sceneImage && /^url\(["']?data:/.test(h.sceneImage)) ? '.gp-x{--scene-img:' + h.sceneImage + ';}' : '';
-  const allCss = fontCss + '\n' + transformCss(rawCss, cardW, wrapH, stripH, stripFont) + sceneCss;
+  const artCss = (isWallpaper && h.wallpaperArt)
+    ? '.gp-x[data-template="wallpaper"] .tk-bg{background:url(' + JSON.stringify(h.wallpaperArt) + ') center/cover no-repeat !important;}'
+    : '';
+  /* Wallpaper: render the card itself at 1:1 (720 × cardH) in card view so the 9:16 art
+     fills the export canvas; --wp-k mirrors the live preview typography scale. */
+  const wpCss = isWallpaper ? '.gp-x[data-template="wallpaper"]{--scale:1;--ticket-h:' + cardH + 'px;--wp-k:' + Math.min(1.35, Math.max(0.72, cardH / 1280)).toFixed(3) + ';}' : '';
+  const allCss = fontCss + '\n' + transformCss(rawCss, cardW, wrapH, stripH, stripFont) + sceneCss + artCss + wpCss;
   const xhtml = '<div xmlns="http://www.w3.org/1999/xhtml" class="gp-x" ' + attrs + '><style><![CDATA[\n' + allCss + '\n]]></style>' + ctx.cardXML + strip + '</div>';
   const outW = Math.round(cardW * scale), outH = Math.round(wrapH * scale);
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + outW + '" height="' + outH +
@@ -153,6 +185,9 @@ export async function runExport(kind, ctx, hooks = {}) {
     await nextFrame();                       // let the status text paint first
     if (!ctx || !ctx.cardXML) throw new Error('missing card markup');
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    if (ctx.hostData && ctx.hostData.template === 'wallpaper' && !ctx.hostData.wallpaperArt) {
+      try { ctx.hostData.wallpaperArt = await wallpaperArtDataUrl(ctx.hostData.palette); } catch (e) { /* palette fallback */ }
+    }
 
     const [rawCss, fontCss] = await Promise.all([fetchCss(), fetchFontCss()]);
     const built = buildSvg(ctx, rawCss, fontCss);

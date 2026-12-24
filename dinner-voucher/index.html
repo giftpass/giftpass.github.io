@@ -25,9 +25,9 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/PlayfairDisplay-700-sub.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Jost-400-sub.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles/fonts.css?v=20261224v3">
-  <link rel="stylesheet" href="/styles/ui.css?v=20261224v3">
-  <link rel="stylesheet" href="/styles/v3.css?v=20261224v3">
+  <link rel="stylesheet" href="/styles/fonts.css?v=20261224v3m">
+  <link rel="stylesheet" href="/styles/ui.css?v=20261224v3m">
+  <link rel="stylesheet" href="/styles/v3.css?v=20261224v3m">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebApplication","name":"GiftPass Dinner Voucher Studio","url":"https://giftpass.github.io/dinner-voucher/","applicationCategory":"DesignApplication","operatingSystem":"Any modern browser","browserRequirements":"Requires JavaScript. Works offline after the first load.","description":"Clear the evening. Fill in the restaurant, date and what's on the menu and print a keepsake dinner voucher that does the inviting for you. The on-screen preview is clean and free, ad-supported exports are 1× with a slim “Made with GiftPass” brand strip at the bottom; a planned one-time $2.99 unlock removes the strip and adds 3× HD PNG and vector PDF export (checkout is not connected yet). No account, no uploads — anonymous aggregate analytics only.","isPartOf":{"@type":"WebApplication","name":"GiftPass","url":"https://giftpass.github.io/"},"featureList":["Dedicated Dinner Date / Afternoon Tea template with live preview in an isolated Shadow DOM","Three card-style presets and four colour palettes for this template","Local QR code generation — offline, zero uploads","US Letter and A4 single-page print layouts, single card or folding envelope sheet","PNG and JPG export rendered in the browser on demand","Private #hash share links that exclude codes and uploaded images","Per-template draft saved only in this browser (localStorage)"]}
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this a restaurant reservation or paid booking?","acceptedAnswer":{"@type":"Answer","text":"No. It is a keepable gift voucher, not a reservation and not a paid booking — the card prints “SURPRISE GIFT VOUCHER · NOT A PAID BOOKING”. Book the table with the restaurant yourself and use the voucher to present the plan."}},{"@type":"Question","name":"Can I list several dishes or treats on the voucher?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type the menu items separated by commas and GiftPass turns them into small chips on the card, up to six items."}},{"@type":"Question","name":"Is my information private?","acceptedAnswer":{"@type":"Answer","text":"Yes. The voucher is generated in your browser: no account, no uploads — anonymous aggregate analytics only, counted without advertising cookies. Drafts are kept in this browser's local storage and can be cleared any time."}},{"@type":"Question","name":"Can I send the voucher as a link?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose Copy Share Link and the non-secret fields are stored after the # in the URL, never sent to a server. The link reopens the same voucher on the recipient's device."}}]}
@@ -56,7 +56,7 @@
     })();
   </script>
 <script>
-(function(){try{var r=document.documentElement,h=+r.getAttribute('data-ticket-h')||440,mob=innerWidth<=980;if(mob&&r.dataset.mobileTab!=='preview')return;var stageW=mob?innerWidth:(innerWidth-404);var availW=Math.max(160,stageW-44);var availH=Math.max(160,innerHeight-(mob?412:355)-8);var scale=Math.max(.2,Math.min(availW/720,availH/h,1.15));r.style.setProperty('--gp-host-h',Math.round(h*scale)+'px');}catch(e){}})();
+(function(){try{var r=document.documentElement,h=+r.getAttribute('data-ticket-h')||440,mob=innerWidth<=1023;if(mob&&r.dataset.mobileTab!=='preview')return;var stageW=mob?innerWidth:(innerWidth-404);var availW=Math.max(160,stageW-(mob?20:44));var availH=Math.max(160,innerHeight-(mob?300:355)-8);var scale=Math.max(.2,Math.min(availW/720,availH/h,1.15));r.style.setProperty('--gp-host-h',Math.round(h*scale)+'px');}catch(e){}})();
 </script>
 </head>
 <body>
@@ -76,6 +76,11 @@
 
     <div class="workspace">
       <aside class="editor-panel" id="editor-panel" aria-label="Customize your Dinner Date Voucher">
+        <div class="mini-preview" id="mini-preview">
+          <div class="mini-stage" id="mini-stage" aria-hidden="true"><div class="mini-host" id="mini-host"></div></div>
+          <button type="button" class="mini-toggle" id="mini-toggle" aria-expanded="true" aria-controls="mini-stage"><span class="mini-toggle-label">Hide preview</span><span class="mini-chev" aria-hidden="true">▴</span></button>
+        </div>
+
         <div class="editor-head">
           <span class="editor-head-title">Customize your card</span>
           <span class="editor-summary" id="editor-summary">Dinner Date / Afternoon Tea · Midnight Ink · Botanical Linen</span>
@@ -83,9 +88,6 @@
 
         <div class="editor-body" id="editor-body">
           <form id="editor-form" novalidate autocomplete="off">
-            <section class="form-section form-section-intro">
-              <p class="side-intro"><b>The reveal they'll never forget.</b> Make it theirs, print it at home — nothing leaves this browser.</p>
-            </section>
 
             <section class="form-section" aria-labelledby="sec-style">
               <div class="section-head"><span class="step-num" aria-hidden="true">01</span><h2 id="sec-style">Pick a card design</h2></div>
@@ -182,6 +184,11 @@
               <button type="button" class="link-btn reset-link" id="reset-sample">Restore this template's sample text</button>
             </section>
 
+            <div class="more-options" id="more-options" hidden>
+              <button type="button" class="more-toggle" id="more-toggle" aria-expanded="false" aria-controls="more-body"><span class="more-title">More options</span><small>Backdrop scene &amp; paper layout</small><span class="more-chev" aria-hidden="true">▾</span></button>
+              <div class="more-body" id="more-body" hidden></div>
+            </div>
+
             <section class="form-section" aria-labelledby="sec-paper">
               <div class="section-head"><span class="step-num" aria-hidden="true">05</span><h2 id="sec-paper">Paper &amp; layout</h2></div>
               <fieldset class="field plain-fieldset">
@@ -202,6 +209,11 @@
             <p class="editor-foot-link"><a class="editor-back" href="/">← All 13 templates</a></p>
           </form>
         </div>
+
+        <div class="mobile-action-bar screen-only" id="mobile-action-bar">
+          <button type="button" class="btn btn-ghost" id="mobile-preview-btn">Preview</button>
+          <button type="button" class="btn btn-primary" id="editor-download-btn">Download</button>
+        </div>
       </aside>
 
       <main class="preview-stage" id="preview" data-contrast-bg="#0a0d15">
@@ -212,7 +224,6 @@
             <button type="button" class="view-btn is-active" id="view-card" data-view="card" aria-pressed="true">Card view</button>
             <button type="button" class="view-btn" id="view-sheet" data-view="sheet" aria-pressed="false">Print sheet</button>
           </div>
-          <span class="stage-state" id="stage-state" aria-live="polite">LIVE PREVIEW · CLEAN</span>
         </div>
 
         <p class="share-banner screen-only" id="share-banner" hidden>Shared card loaded from this link — edit anything to make it yours.</p>
@@ -235,7 +246,17 @@
         </div>
 
         <div class="paper-frame" id="paper-frame">
-          <div id="paper-host" class="paper-host" role="img" aria-label="Printable Dinner Date Voucher preview"></div>
+          <div id="paper-host" class="paper-host" role="img" tabindex="0" aria-label="Printable Dinner Date Voucher preview — tap to enlarge"></div>
+        </div>
+
+        <div class="mobile-preview-actions screen-only">
+          <button type="button" class="btn btn-primary" id="mobile-download-btn">Download</button>
+          <button type="button" class="btn btn-ghost" id="share-copy-mobile">Copy share link</button>
+        </div>
+        <p class="mobile-share-note screen-only">Free export adds a small GiftPass strip at the bottom.</p>
+        <div class="mobile-style-strip screen-only" id="mobile-style-strip">
+          <span class="mobile-strip-title">Change style</span>
+          <div class="mobile-strip-track" id="mobile-strip-track" role="group" aria-label="Change style"></div>
         </div>
 
         <p class="stage-tip screen-only">
@@ -418,10 +439,10 @@
   </noscript>
 
   <div class="consent-bar" id="consent-bar" role="region" aria-label="Privacy preferences" hidden>
-    <p>GiftPass counts anonymous aggregate page views to see which templates are used — no account, no uploads. In the EEA, UK and Switzerland analytics stay off until you accept. <a href="/privacy/">Privacy policy</a></p>
+    <p>We count anonymous page views. <a href="/privacy/">Privacy policy</a></p>
     <div class="consent-actions">
       <button type="button" class="btn btn-ghost" id="consent-decline">Decline</button>
-      <button type="button" class="btn btn-primary" id="consent-accept">Accept analytics</button>
+      <button type="button" class="btn btn-primary" id="consent-accept">Accept</button>
     </div>
   </div>
 
@@ -450,6 +471,36 @@
     </div>
   </div>
 
+  <!-- Full-screen / landscape zoom viewer for the card (opened by tapping the card on phones) -->
+  <div class="card-zoom" id="card-zoom" hidden>
+    <div class="zoom-bar">
+      <span class="zoom-title">Card preview</span>
+      <button type="button" class="zoom-close" id="zoom-close" aria-label="Close full-screen preview">× Close</button>
+    </div>
+    <div class="zoom-stage" id="zoom-stage"><div class="zoom-host" id="zoom-host" aria-hidden="true"></div></div>
+    <p class="zoom-hint">Tap Close or press Esc to return</p>
+  </div>
+
+  <!-- Mobile download bottom sheet: one primary Download button opens PNG / JPG / Print PDF -->
+  <div class="sheet-backdrop" id="download-sheet" hidden>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <span class="sheet-grab" aria-hidden="true"></span>
+      <div class="sheet-head">
+        <h2 id="sheet-title">Download card</h2>
+        <button type="button" class="sheet-x" id="sheet-close" aria-label="Close">×</button>
+      </div>
+      <div class="sheet-opts">
+        <div class="sheet-row">
+          <button type="button" class="btn btn-gold sheet-opt" id="sheet-png">PNG</button>
+          <button type="button" class="btn btn-soft sheet-unlock" id="sheet-unlock-btn">Remove watermark · $2.99 one-time</button>
+        </div>
+        <button type="button" class="btn btn-soft sheet-opt" id="sheet-jpg">JPG</button>
+        <button type="button" class="btn btn-soft sheet-opt" id="sheet-print">Print / PDF</button>
+      </div>
+      <p class="sheet-note">Free export adds a small GiftPass strip at the bottom.</p>
+    </div>
+  </div>
+
   <!-- Honest launch-soon dialog shown by entitlement.js — no payment is taken -->
   <div class="modal-backdrop" id="pay-modal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pay-title" aria-describedby="pay-desc">
@@ -468,7 +519,7 @@
     </div>
   </div>
 
-  <script src="/app.js?v=20261224v3"></script>
-  <script src="/consent.js?v=20261224v3"></script>
+  <script src="/app.js?v=20261224v3m"></script>
+  <script src="/consent.js?v=20261224v3m"></script>
 </body>
 </html>

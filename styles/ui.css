@@ -39,16 +39,17 @@
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
 body {
   margin: 0;
+  max-width: 100%;
+  overflow-x: clip;
   font-family: var(--font-ui);
   font-weight: 400;
   background: var(--desk);
   color: var(--ui-ink);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
 }
 [hidden] { display: none !important; }
 img, svg { display: block; }
@@ -309,7 +310,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
    Preview stage
    ========================================================================== */
 .preview-stage {
-  flex: 1 1 auto; min-width: 0;
+  flex: 1 1 auto; min-width: 0; max-width: 100%;
   min-height: calc(100vh - var(--topbar-h));
   display: flex; flex-direction: column; align-items: center;
   padding: 16px 28px 30px;
@@ -336,7 +337,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 html[data-watermark="off"] .stage-state { border-color: rgba(120, 200, 150, .4); color: #bce8ca; background: rgba(120, 200, 150, .08); }
 
-.paper-frame { display: flex; justify-content: center; margin: 2px auto 0; }
+.paper-frame { display: flex; justify-content: center; margin: 2px auto 0; min-width: 0; max-width: 100%; overflow-x: clip; }
 
 .stage-tip {
   display: flex; align-items: center; justify-content: center; gap: 8px;
