@@ -292,7 +292,9 @@
     const qr = QR.encode(text);
     if (!qr) { el.innerHTML = ''; return false; }
     const quiet = 2, total = qr.size + quiet * 2;
-    let rects = '';
+    /* one <path> (run-length merged rows) instead of hundreds of <rect> nodes:
+       keeps the DOM tiny and rasterises fast */
+    let d = '';
     for (let r = 0; r < qr.size; r++) {
       const row = qr.modules[r];
       let c = 0;
@@ -300,14 +302,29 @@
         if (row[c]) {
           let w = 1;
           while (c + w < qr.size && row[c + w]) w++;
-          rects += `<rect x="${c + quiet}" y="${r + quiet}" width="${w}" height="1"/>`;
+          d += `M${c + quiet} ${r + quiet}h${w}v1h-${w}z`;
           c += w;
         } else c++;
       }
     }
-    el.innerHTML = `<svg viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true" data-qr-version="${qr.version}">${rects}</svg>`;
+    el.innerHTML = `<svg viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true" data-qr-version="${qr.version}"><path d="${d}"/></svg>`;
     return true;
   }
+
+  /* ======================================================================
+     GiftPass v3 runtime
+     - One template per page: only that template's DOM is mounted.
+     - The card + paper sheet render inside a Shadow DOM host (#paper-host)
+       with styles/card.css, so theme variables never touch the editor UI.
+     - Typing: one `input` listener, state updated per field, one
+       requestAnimationFrame-coalesced render, text nodes only written when
+       their value changed; QR codes/barcodes rebuild only when their own
+       payload string changes; localStorage drafts debounced 400 ms.
+     - export.js (PNG / JPG / Print) is a dynamic import, loaded on click.
+     ====================================================================== */
+
+  const VERSION = '20261224v3';
+  const TPL = root.dataset.template || 'boarding';
 
   /* ---------- Sample copy per template ---------- */
   const DEFAULTS = {
@@ -323,7 +340,7 @@
     },
     concert: {
       artist: 'The Midnight Hours',
-      venue: 'Beacon Theatre', city: 'New York, NY',
+      venue: 'The Starlight Pavilion', city: 'New York, NY',
       eventDate: '2026-08-22', eventTime: '20:00',
       seat: 'Orch C · Row 4 · Seat 12',
       message: 'Clear your calendar — you are going to see them live.',
@@ -420,6 +437,12 @@
       message: 'A little pack of silly faces for every mood — enjoy!',
       from: 'Alex',
       link: 'https://example.com/sticker-pack'
+    },
+    wallpaper: {
+      title: 'Enjoy Every Mile',
+      subtitle: 'Good things take time',
+      meta: '',
+      contact: ''
     }
   };
 
@@ -435,14 +458,85 @@
     esim: { name: 'Personal eSIM QR Backup Card', short: 'eSIM Backup Card' },
     social: { name: 'Social Profile QR Card', short: 'Social QR Card' },
     giftcard: { name: 'Digital / Software Gift Card', short: 'Digital Gift Card' },
-    sticker: { name: 'Sticker Pack Gift Card', short: 'Sticker Gift Card' }
+    sticker: { name: 'Sticker Pack Gift Card', short: 'Sticker Gift Card' },
+    wallpaper: { name: 'Phone Wallpaper Card', short: 'Phone Wallpaper' }
   };
-  const THEME_META = {
-    midnight: 'Midnight Gold',
-    ivory: 'Ivory Cream',
-    navy: 'Classic Navy',
-    rose: 'Rose Champagne'
+  /* 12 one-click Style presets: palette + pattern + frame (all inside Shadow DOM) */
+  const STYLE_COMBOS = {
+    midnight:   { name: 'Midnight Ink',      palette: 'midnight',   pattern: 'guilloche', frame: 'classic' },
+    ivory:      { name: 'Ivory Classic',     palette: 'ivory',      pattern: 'linen',     frame: 'classic' },
+    rose:       { name: 'Rose Champagne',    palette: 'rose',       pattern: 'dots',      frame: 'postcard' },
+    gold:       { name: 'Gilded Cream',      palette: 'gold',       pattern: 'stripes',   frame: 'classic' },
+    sage:       { name: 'Sage Garden',       palette: 'sage',       pattern: 'arch',      frame: 'classic' },
+    ocean:      { name: 'Dusk Ocean',        palette: 'ocean',      pattern: 'stripes',   frame: 'stub' },
+    lavender:   { name: 'Soft Lavender',     palette: 'lavender',   pattern: 'dots',      frame: 'postcard' },
+    terracotta: { name: 'Terracotta Sunset', palette: 'terracotta', pattern: 'arch',      frame: 'postcard' },
+    forest:     { name: 'Velvet Forest',     palette: 'forest',     pattern: 'linen',     frame: 'classic' },
+    espresso:   { name: 'Espresso Latte',    palette: 'espresso',   pattern: 'grid',      frame: 'stub' },
+    coral:      { name: 'Coral Pop',         palette: 'coral',      pattern: 'confetti',  frame: 'editorial' },
+    slate:      { name: 'Cool Slate',        palette: 'slate',      pattern: 'grid',      frame: 'editorial' }
   };
+  /* 8 lock-screen styles exclusive to /phone-wallpaper/ (20 styles there in total) */
+  const WALLPAPER_EXTRA = {
+    aurora:           { name: 'Aurora',           palette: 'aurora',   pattern: 'plain', frame: 'none' },
+    dune:             { name: 'Dune',             palette: 'dune',     pattern: 'arch',  frame: 'none' },
+    'mono-editorial': { name: 'Mono Editorial',   palette: 'mono',     pattern: 'plain', frame: 'none' },
+    'grid-notes':     { name: 'Grid Notes',       palette: 'gridnotes', pattern: 'grid', frame: 'none' },
+    'sunset-glow':    { name: 'Sunset Glow',      palette: 'sunset',   pattern: 'confetti', frame: 'none' },
+    'mint-glass':     { name: 'Mint Glass',       palette: 'mint',     pattern: 'dots',  frame: 'none' },
+    'film-frame':     { name: 'Film Frame',       palette: 'film',     pattern: 'plain', frame: 'film' },
+    'obsidian-gold':  { name: 'Obsidian Gold',    palette: 'obsidian', pattern: 'plain', frame: 'classic' }
+  };
+  Object.keys(WALLPAPER_EXTRA).forEach(k => { STYLE_COMBOS[k] = WALLPAPER_EXTRA[k]; });
+  const STYLE_IDS = Object.keys(STYLE_COMBOS);
+  /* 7 curated styles per normal card template (84 picks); wallpaper keeps all 20 */
+  const STYLE_PICKS = {
+    boarding:   ['midnight', 'gold', 'ivory', 'ocean', 'forest', 'terracotta', 'sage'],
+    concert:    ['midnight', 'ocean', 'coral', 'forest', 'rose', 'espresso', 'terracotta'],
+    hotel:      ['ivory', 'sage', 'ocean', 'gold', 'forest', 'lavender', 'slate'],
+    birthday:   ['coral', 'gold', 'rose', 'terracotta', 'lavender', 'ocean', 'ivory'],
+    dinner:     ['midnight', 'gold', 'rose', 'forest', 'terracotta', 'espresso', 'ivory'],
+    spa:        ['sage', 'ivory', 'lavender', 'rose', 'gold', 'ocean', 'slate'],
+    esim:       ['midnight', 'ocean', 'slate', 'forest', 'gold', 'ivory', 'sage'],
+    social:     ['coral', 'midnight', 'lavender', 'ocean', 'gold', 'rose', 'slate'],
+    occasion:   ['ivory', 'sage', 'gold', 'rose', 'terracotta', 'slate', 'midnight'],
+    invitation: ['ivory', 'gold', 'sage', 'midnight', 'rose', 'slate', 'lavender'],
+    giftcard:   ['midnight', 'gold', 'slate', 'forest', 'espresso', 'ocean', 'ivory'],
+    sticker:    ['coral', 'lavender', 'rose', 'gold', 'sage', 'terracotta', 'ocean']
+  };
+  function stylePicksForTpl(tpl) {
+    return tpl === 'wallpaper' ? STYLE_IDS.slice() : (STYLE_PICKS[tpl] || STYLE_IDS.slice());
+  }
+
+  /* Phone wallpaper screen sizes (portrait Width × Height) */
+  const SCREEN_SIZES = {
+    'iphone-pro':     { name: 'iPhone Pro',     w: 1179, h: 2556 },
+    'iphone-pro-max': { name: 'iPhone Pro Max', w: 1320, h: 2868 },
+    'android-fhd':    { name: 'Android FHD+',   w: 1080, h: 2400 },
+    'android-qhd':    { name: 'Android QHD+',   w: 1440, h: 3120 },
+    'classic-9-16':   { name: 'Classic 9:16',   w: 1080, h: 1920 },
+    'ipad-tablet':    { name: 'iPad / Tablet',  w: 2048, h: 2732 }
+  };
+  const SCREEN_MIN = 320, SCREEN_MAX = 4096;
+
+  /* Mystery Mode: the 4 surprise-ticket templates that can hide their reveal */
+  const MYSTERY_TPLS = ['boarding', 'concert', 'hotel', 'dinner'];
+  const MYSTERY_MASK = {
+    boarding: { toCode: '???', toCity: '???' },
+    concert:  { artist: '???', venue: '???', city: '???' },
+    hotel:    { hotel: '???', location: '???' },
+    dinner:   { venue: '???', cuisine: '???' }
+  };
+  /* short keys keep the #reveal= payload compact enough for a single QR code */
+  const REVEAL_FIELDS = {
+    boarding: { p: 'passenger', fc: 'fromCode', fy: 'fromCity', tc: 'toCode', ty: 'toCity', d: 'depDate', fl: 'flightNo', s: 'seat', g: 'gate', w: 'whisper', f: 'from' },
+    concert:  { a: 'artist', v: 'venue', c: 'city', d: 'eventDate', t: 'eventTime', s: 'seat', m: 'message', f: 'from' },
+    hotel:    { g: 'guest', h: 'hotel', l: 'location', ci: 'checkin', co: 'checkout', r: 'room', p: 'perks', m: 'message', f: 'from' },
+    dinner:   { o: 'occasion', g: 'guest', v: 'venue', c: 'cuisine', d: 'date', t: 'time', tr: 'treats', m: 'message', f: 'from' }
+  };
+
+  const SCENES = ['auto', 'solid', 'gradient', 'paper', 'image'];
+  const SCENE_NAMES = { auto: 'Auto (style)', solid: 'Solid', gradient: 'Gradient', paper: 'Paper', image: 'Image' };
 
   const STYLE_SETS = {
     boarding: ['retro', 'noir', 'pastel'],
@@ -456,7 +550,8 @@
     esim: ['swiss', 'tech', 'passport'],
     social: ['swiss', 'tech', 'passport'],
     giftcard: ['metal', 'holo', 'cream'],
-    sticker: ['kawaii', 'pop', 'note']
+    sticker: ['kawaii', 'pop', 'note'],
+    wallpaper: ['minimal', 'poster', 'script']
   };
   const STYLE_META = {
     retro: { name: 'Retro Airliner', note: 'Vintage ticket, warm stripes' },
@@ -485,7 +580,10 @@
     cream: { name: 'Warm Cream Card', note: 'Soft paper, simple type' },
     kawaii: { name: 'Kawaii Pastel', note: 'Bubblegum & sparkles' },
     pop: { name: 'Pop Bubble', note: 'Comic dots, bold pop' },
-    note: { name: 'Minimal Note', note: 'Quiet note, ruled lines' }
+    note: { name: 'Minimal Note', note: 'Quiet note, ruled lines' },
+    minimal: { name: 'Quiet Minimal', note: 'Clean sans, airy spacing' },
+    poster: { name: 'Poster Serif', note: 'Bold editorial headline' },
+    script: { name: 'Soft Script', note: 'Italic serif, gentle tone' }
   };
   const STYLE_DEFAULT = {};
   Object.keys(STYLE_SETS).forEach(t => { STYLE_DEFAULT[t] = STYLE_SETS[t][0]; });
@@ -500,14 +598,15 @@
   const DAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
   /* ---------- Draft storage (localStorage only, per template) ---------- */
-  const LS = 'giftpass.v2.';
+  const LS = 'giftpass.v3.';
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } }
   function lsRemove(k) { try { window.localStorage.removeItem(k); } catch (e) { /* storage unavailable */ } }
 
   const state = {};
+  const draftMystery = {};
   const styles = {};
-  const uploads = { esim: null, sticker: null };
+  const uploads = { esim: null, sticker: null, scene: null };
 
   Object.keys(DEFAULTS).forEach(tpl => {
     state[tpl] = JSON.parse(JSON.stringify(DEFAULTS[tpl]));
@@ -523,18 +622,118 @@
             });
           }
           if (d.style && STYLE_SETS[tpl].indexOf(d.style) !== -1) styles[tpl] = d.style;
+          if (d.mystery && MYSTERY_TPLS.indexOf(tpl) !== -1) draftMystery[tpl] = true;
         }
       } catch (e) { /* ignore malformed draft */ }
     }
   });
 
-  let watermarkOn = true;
+  let styleId = (stylePicksForTpl(TPL) || ['midnight'])[0];   // one of the curated Style picks
+  let scene = 'auto';           // backdrop scene: auto | solid | gradient | paper | image
+  let presetSceneSrc = '';      // future hook: data-scene-src on #scene-block (lightweight WebP)
+  let screenId = 'iphone-pro';  // wallpaper screen-size preset id (or 'custom')
+  let screenW = 1179, screenH = 2556;
+  let mysteryOn = false;        // Mystery Mode: mask reveal fields + QR with #reveal link
+  let sharedApplied = false;
+  mysteryOn = !!draftMystery[TPL] && MYSTERY_TPLS.indexOf(TPL) !== -1;
 
+  /* ---------- Debounced draft save (400 ms) ---------- */
+  const draftTimers = {};
   function saveDraft(tpl) {
-    lsSet(LS + 'draft.' + tpl, JSON.stringify({ fields: state[tpl], style: styles[tpl] }));
+    lsSet(LS + 'draft.' + tpl, JSON.stringify({ fields: state[tpl], style: styles[tpl], mystery: !!draftMystery[tpl] }));
+  }
+  function scheduleDraftSave(tpl) {
+    if (draftTimers[tpl]) window.clearTimeout(draftTimers[tpl]);
+    draftTimers[tpl] = window.setTimeout(() => { draftTimers[tpl] = 0; saveDraft(tpl); }, 400);
+  }
+  function flushDraftSave() {
+    Object.keys(draftTimers).forEach(tpl => {
+      if (draftTimers[tpl]) { window.clearTimeout(draftTimers[tpl]); draftTimers[tpl] = 0; saveDraft(tpl); }
+    });
   }
   function saveSettings() {
-    lsSet(LS + 'settings', JSON.stringify({ theme: root.dataset.theme, page: root.dataset.page, layout: root.dataset.layout }));
+    const o = {
+      styleId: styleId, scene: (scene === 'image' ? 'auto' : scene),
+      page: root.dataset.page || 'letter',
+      layout: root.dataset.layout || 'single', view: root.dataset.view || 'card'
+    };
+    if (isWallpaper()) { o.screenId = screenId; o.screenW = screenW; o.screenH = screenH; }
+    lsSet(LS + 'settings', JSON.stringify(o));
+  }
+
+  /* ---------- Shadow DOM card preview ---------- */
+  const paperHost = $('#paper-host');
+  let cardRoot = null;
+  const card$ = sel => (cardRoot ? cardRoot.querySelector(sel) : null);
+  const card$$ = sel => (cardRoot ? Array.from(cardRoot.querySelectorAll(sel)) : []);
+
+  function sceneImageSrc() { return uploads.scene || presetSceneSrc || ''; }
+  function effectiveScene() { return (scene === 'image' && !sceneImageSrc()) ? 'auto' : scene; }
+  function isWallpaper() { return TPL === 'wallpaper'; }
+  function clampScreen(v) { return Math.min(SCREEN_MAX, Math.max(SCREEN_MIN, Math.round(v))); }
+  /* design canvas is always 720 wide; its height follows the target aspect */
+  function cardHeight() {
+    if (!isWallpaper()) return 440;
+    const ratio = Math.min(3.2, Math.max(0.6, screenH / screenW));
+    return Math.round(720 * ratio);
+  }
+  function wpK() { return Math.min(1.35, Math.max(0.72, cardHeight() / 1280)); }
+
+  function syncHost() {
+    if (!paperHost) return;
+    const combo = STYLE_COMBOS[styleId] || STYLE_COMBOS.midnight;
+    paperHost.dataset.palette = combo.palette;
+    paperHost.dataset.pattern = combo.pattern;
+    paperHost.dataset.frame = combo.frame;
+    paperHost.dataset.template = TPL;
+    paperHost.dataset.style = styles[TPL];
+    paperHost.dataset.layout = root.dataset.layout || 'single';
+    paperHost.dataset.page = root.dataset.page || 'letter';
+    paperHost.dataset.view = root.dataset.view || 'card';
+    paperHost.dataset.brandStrip = 'on';   // free exports (print/PDF/PNG/JPG) add the slim GiftPass strip; paid unlock turns it off
+    paperHost.dataset.socialFormat = state.social.format === 'tent' ? 'tent' : 'card';
+    paperHost.dataset.occasionFormat = state.occasion.format === 'flat' ? 'flat' : 'fold';
+    paperHost.dataset.scene = effectiveScene();
+    paperHost.dataset.mystery = (mysteryOn && MYSTERY_TPLS.indexOf(TPL) !== -1) ? 'on' : 'off';
+    if (isWallpaper()) {
+      paperHost.style.setProperty('--ticket-h', cardHeight() + 'px');
+      paperHost.style.setProperty('--wp-k', wpK().toFixed(3));
+      paperHost.style.setProperty('--sheet-ts', Math.min(728 / 720, 930 / cardHeight()).toFixed(4));
+      paperHost.dataset.screen = screenId;
+    } else {
+      paperHost.style.removeProperty('--ticket-h');
+      paperHost.style.removeProperty('--wp-k');
+      paperHost.style.removeProperty('--sheet-ts');
+    }
+    const img = sceneImageSrc();
+    if (effectiveScene() === 'image' && img) {
+      paperHost.style.setProperty('--scene-img', 'url("' + img.replace(/"/g, '%22') + '")');
+    } else {
+      paperHost.style.removeProperty('--scene-img');
+    }
+  }
+
+  function mountCard() {
+    const tplEl = $('#paper-template');
+    if (!paperHost || !tplEl) return;
+    cardRoot = paperHost.attachShadow({ mode: 'open' });
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = '/styles/card.css?v=' + VERSION;
+    const content = document.importNode(tplEl.content, true);
+    let attached = false;
+    const attach = () => {
+      if (attached) return;
+      attached = true;
+      cardRoot.appendChild(content);        // only after card.css is in: no unstyled flash → CLS 0
+      paperHost.classList.add('is-ready');
+      setupConcertClip();
+      render();
+      fitPreview();
+    };
+    link.addEventListener('load', attach);
+    link.addEventListener('error', attach);
+    cardRoot.appendChild(link);
   }
 
   /* ---------- Date / text helpers (no timezone drift) ---------- */
@@ -696,6 +895,9 @@
   function resolve(key, derived) {
     const parts = key.split('.');
     const group = parts[0], field = parts[1];
+    if (group === TPL && mysteryOn && MYSTERY_MASK[TPL] && MYSTERY_MASK[TPL][field]) {
+      return MYSTERY_MASK[TPL][field];        // Mystery Mode: hide the reveal content on the card
+    }
     if (derived[group] && Object.prototype.hasOwnProperty.call(derived[group], field)) {
       const v = derived[group][field];
       return v === '' ? '—' : v;
@@ -704,7 +906,27 @@
     return raw || '—';
   }
 
-  /* ---------- Deterministic decorative QR + barcode (boarding/concert) ---------- */
+  /* Mystery Mode: encode the real reveal fields into a zero-server #reveal URL */
+  function buildRevealUrl() {
+    const fields = REVEAL_FIELDS[TPL] || {};
+    const m = {};
+    Object.keys(fields).forEach(k => {
+      const v = state[TPL][fields[k]];
+      if (v !== undefined && v !== null && String(v).trim() !== '') m[k] = String(v);
+    });
+    const payload = { v: 1, t: TPL, m: m };
+    const code = b64urlEncode(JSON.stringify(payload));
+    return { url: window.location.origin + window.location.pathname + '#reveal=' + code, code: code };
+  }
+  function updateRevealStatus(text, cls) {
+    const st = $('#reveal-status');
+    if (!st) return;
+    st.textContent = text || '';
+    st.className = 'field-foot' + (cls ? ' ' + cls : '');
+  }
+
+  /* ---------- Deterministic decorative QR + barcode (memoised: rebuilt only
+       when the payload string itself changes) ---------- */
   function hashString(str) {
     let h = 2166136261 >>> 0;
     for (let i = 0; i < str.length; i++) {
@@ -724,6 +946,9 @@
   }
   function renderDecorativeQR(el, seedText) {
     if (!el) return;
+    const key = 'dq:' + seedText;
+    if (el.dataset.renderKey === key) return;
+    el.dataset.renderKey = key;
     const size = 25, quiet = 2, total = size + quiet * 2;
     const rnd = mulberry32(hashString(seedText || 'giftpass'));
     const mat = Array.from({ length: size }, () => new Array(size).fill(0));
@@ -741,29 +966,53 @@
       if (inFinder) continue;
       mat[y][x] = rnd() < 0.46 ? 1 : 0;
     }
-    let rects = '';
-    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-      if (mat[y][x]) rects += `<rect x="${x + quiet}" y="${y + quiet}" width="1" height="1"/>`;
+    let d = '';
+    for (let y = 0; y < size; y++) {
+      let x = 0;
+      while (x < size) {
+        if (mat[y][x]) {
+          let w = 1;
+          while (x + w < size && mat[y][x + w]) w++;
+          d += `M${x + quiet} ${y + quiet}h${w}v1h-${w}z`;
+          x += w;
+        } else x++;
+      }
     }
-    el.innerHTML = `<svg viewBox="0 0 ${total} ${total}" role="img" aria-label="Decorative code — not scannable" shape-rendering="crispEdges" fill="currentColor">${rects}</svg>`;
+    el.innerHTML = `<svg viewBox="0 0 ${total} ${total}" role="img" aria-label="Decorative code — not scannable" shape-rendering="crispEdges" fill="currentColor"><path d="${d}"/></svg>`;
   }
   function renderBarcode(el, seedText) {
     if (!el) return;
+    const key = 'bc:' + seedText;
+    if (el.dataset.renderKey === key) return;
+    el.dataset.renderKey = key;
     const rnd = mulberry32(hashString(seedText || 'giftpass'));
-    let x = 0, rects = '';
+    let x = 0, d = '';
     while (x < 118) {
       const w = 1 + Math.floor(rnd() * 3);
       const gap = 1 + Math.floor(rnd() * 2);
       if (x + w > 119) break;
-      rects += `<rect x="${x}" y="0" width="${w}" height="26"/>`;
+      d += `M${x} 0h${w}v26h-${w}z`;
       x += w + gap;
     }
-    el.innerHTML = `<svg viewBox="0 0 120 26" preserveAspectRatio="none" aria-hidden="true" fill="currentColor">${rects}</svg>`;
+    el.innerHTML = `<svg viewBox="0 0 120 26" preserveAspectRatio="none" aria-hidden="true" fill="currentColor"><path d="${d}"/></svg>`;
+  }
+
+  /* Real QR with payload memo: never redraws while the payload string is unchanged */
+  function drawQRIfChanged(el, text) {
+    if (!el) return false;
+    const key = 'qr:' + text;
+    if (el.dataset.renderKey === key) return true;
+    el.dataset.renderKey = key;
+    return drawQR(el, text);
+  }
+  function clearQR(el) {
+    if (!el) return;
+    if (el.dataset.renderKey !== '') { el.dataset.renderKey = ''; el.innerHTML = ''; }
   }
 
   /* ---------- Serrated edges on the concert ticket (clip-path polygon) ---------- */
   function setupConcertClip() {
-    const el = $('.ticket-concert');
+    const el = card$('.ticket-concert');
     if (!el) return;
     const w = 720, h = 440, half = 8, depth = 8;
     const pts = [`0px ${depth}px`];
@@ -789,60 +1038,67 @@
     const es = state.esim;
     const lpa = String(es.lpa || '').trim();
     const up = uploads.esim;
-    const esImg = $('#esim-qr-img'), esQr = $('#qr-esim'), esEmpty = $('#esim-qr-empty'), esCap = $('#esim-qr-cap');
+    const esImg = card$('#esim-qr-img'), esQr = card$('#qr-esim'), esEmpty = card$('#esim-qr-empty'), esCap = card$('#esim-qr-cap');
     if (esImg && esQr && esEmpty) {
-      esImg.hidden = !up;
+      if (esImg.hidden !== !up) esImg.hidden = !up;
       if (up) {
         if (esImg.dataset.src !== up) { esImg.src = up; esImg.dataset.src = up; }
-        esQr.hidden = true; esEmpty.hidden = true;
-        if (esCap) esCap.textContent = 'UPLOADED QR · STAYS ON THIS DEVICE';
+        if (esQr.hidden !== true) { esQr.hidden = true; clearQR(esQr); }
+        if (esEmpty.hidden !== true) esEmpty.hidden = true;
+        if (esCap) setText(esCap, 'UPLOADED QR · STAYS ON THIS DEVICE');
       } else {
-        esImg.removeAttribute('src'); esImg.dataset.src = '';
+        if (esImg.dataset.src) { esImg.removeAttribute('src'); esImg.dataset.src = ''; }
         if (lpa) {
-          const ok = drawQR(esQr, lpa);
-          esQr.hidden = !ok;
-          esEmpty.hidden = ok;
-          if (esCap) esCap.textContent = ok ? 'SCAN IN eSIM SETTINGS · GENERATED ON-DEVICE' : 'CODE TOO LONG FOR A SINGLE QR';
+          const ok = drawQRIfChanged(esQr, lpa);
+          if (esQr.hidden !== !ok) esQr.hidden = !ok;
+          if (esEmpty.hidden !== ok) esEmpty.hidden = ok;
+          if (esCap) setText(esCap, ok ? 'SCAN IN eSIM SETTINGS · GENERATED ON-DEVICE' : 'CODE TOO LONG FOR A SINGLE QR');
         } else {
-          esQr.hidden = true; esQr.innerHTML = '';
-          esEmpty.hidden = false;
-          if (esCap) esCap.textContent = 'ADD A CODE OR SCREENSHOT IN THE EDITOR';
+          clearQR(esQr);
+          if (esQr.hidden !== true) esQr.hidden = true;
+          if (esEmpty.hidden !== false) esEmpty.hidden = false;
+          if (esCap) setText(esCap, 'ADD A CODE OR SCREENSHOT IN THE EDITOR');
         }
       }
     }
 
     /* Social profile QR */
     const sUrl = safeHttpUrl(state.social.url);
-    $$('.js-social-qr').forEach(el => {
-      el.hidden = !sUrl;
-      if (sUrl) drawQR(el, sUrl); else el.innerHTML = '';
+    card$$('.js-social-qr').forEach(el => {
+      if (el.hidden !== !sUrl) el.hidden = !sUrl;
+      if (sUrl) drawQRIfChanged(el, sUrl); else clearQR(el);
     });
-    $$('.js-social-empty').forEach(el => { el.hidden = !!sUrl; });
+    card$$('.js-social-empty').forEach(el => { if (el.hidden !== !!sUrl) el.hidden = !!sUrl; });
 
     /* Occasion optional link QR */
     const oLink = safeHttpUrl(state.occasion.link);
-    $$('.js-occasion-qr-wrap').forEach(w => { w.hidden = !oLink; });
-    if (oLink) $$('.js-occasion-qr').forEach(el => drawQR(el, oLink));
+    card$$('.js-occasion-qr-wrap').forEach(w => { if (w.hidden !== !oLink) w.hidden = !oLink; });
+    if (oLink) card$$('.js-occasion-qr').forEach(el => drawQRIfChanged(el, oLink));
+    else card$$('.js-occasion-qr').forEach(clearQR);
 
     /* Invitation RSVP / map QR */
     const iLink = safeHttpUrl(state.invitation.rsvp);
-    $$('.js-inv-rsvp-wrap').forEach(w => { w.hidden = !iLink; });
-    if (iLink) $$('.js-invitation-qr').forEach(el => drawQR(el, iLink));
+    card$$('.js-inv-rsvp-wrap').forEach(w => { if (w.hidden !== !iLink) w.hidden = !iLink; });
+    if (iLink) card$$('.js-invitation-qr').forEach(el => drawQRIfChanged(el, iLink));
+    else card$$('.js-invitation-qr').forEach(clearQR);
 
     /* Gift card optional redemption link QR */
     const gLink = safeHttpUrl(state.giftcard.link);
-    $$('.js-gc-link-wrap').forEach(w => { w.hidden = !gLink; });
-    if (gLink) $$('.js-giftcard-qr').forEach(el => drawQR(el, gLink));
+    card$$('.js-gc-link-wrap').forEach(w => { if (w.hidden !== !gLink) w.hidden = !gLink; });
+    if (gLink) card$$('.js-giftcard-qr').forEach(el => drawQRIfChanged(el, gLink));
+    else card$$('.js-giftcard-qr').forEach(clearQR);
 
     /* Sticker pack optional link QR + local preview upload */
     const stLink = safeHttpUrl(state.sticker.link);
-    $$('.js-sticker-link-wrap').forEach(w => { w.hidden = !stLink; });
-    if (stLink) $$('.js-sticker-qr').forEach(el => drawQR(el, stLink));
-    const stImg = $('#sticker-preview-img'), stDefault = $('#sticker-art-default'), stUp = uploads.sticker;
+    card$$('.js-sticker-link-wrap').forEach(w => { if (w.hidden !== !stLink) w.hidden = !stLink; });
+    if (stLink) card$$('.js-sticker-qr').forEach(el => drawQRIfChanged(el, stLink));
+    else card$$('.js-sticker-qr').forEach(clearQR);
+    const stImg = card$('#sticker-preview-img'), stDefault = card$('#sticker-art-default'), stUp = uploads.sticker;
     if (stImg && stDefault) {
-      stImg.hidden = !stUp; stDefault.hidden = !!stUp;
+      if (stImg.hidden !== !stUp) stImg.hidden = !stUp;
+      if (stDefault.hidden !== !!stUp) stDefault.hidden = !!stUp;
       if (stUp) { if (stImg.dataset.src !== stUp) { stImg.src = stUp; stImg.dataset.src = stUp; } }
-      else { stImg.removeAttribute('src'); stImg.dataset.src = ''; }
+      else { if (stImg.dataset.src) { stImg.removeAttribute('src'); stImg.dataset.src = ''; } }
     }
 
     /* URL hints */
@@ -853,79 +1109,134 @@
     updateUrlHint('#st-link-hint', state.sticker.link, 'Only a full http:// or https:// link becomes a QR code — this one is ignored, so no QR is shown.');
   }
 
+  function setText(el, text) {
+    if (!el) return;
+    if (el.textContent !== text) el.textContent = text;
+  }
+
   function updateUrlHint(sel, value, invalidMsg) {
     const el = $(sel);
     if (!el) return;
     if (!el.dataset.base) el.dataset.base = el.textContent;
     const raw = String(value || '').trim();
     if (raw && !safeHttpUrl(raw)) {
-      el.textContent = invalidMsg;
+      setText(el, invalidMsg);
       el.classList.add('hint-error');
     } else {
-      el.textContent = el.dataset.base;
+      setText(el, el.dataset.base);
       el.classList.remove('hint-error');
     }
   }
 
-  /* ---------- Render the live preview ---------- */
+  /* ---------- Render the live preview (rAF-coalesced, diffed DOM writes) ---------- */
+  let renderQueued = false;
+  function scheduleRender() {
+    if (renderQueued) return;
+    renderQueued = true;
+    window.requestAnimationFrame(flushRender);
+  }
+  function flushRender() {
+    renderQueued = false;
+    render();
+  }
+
   function render() {
     const d = derive();
 
-    $$('[data-bind]').forEach(el => {
+    card$$('[data-bind]').forEach(el => {
       if (el.classList.contains('gc-code')) return;
-      el.textContent = resolve(el.dataset.bind, d);
+      const v = resolve(el.dataset.bind, d);
+      setText(el, v);
     });
 
-    $$('[data-from]').forEach(el => {
+    card$$('[data-from]').forEach(el => {
       const host = el.closest('.ticket');
-      const ftpl = host ? host.dataset.ticket : root.dataset.template;
+      const ftpl = host ? host.dataset.ticket : TPL;
       const has = ftpl && state[ftpl] && Object.prototype.hasOwnProperty.call(state[ftpl], 'from') && cleanFromName(state[ftpl].from);
-      el.hidden = !has;
+      if (el.hidden !== !has) el.hidden = !has;
     });
 
-    const gcCode = $('#gc-code');
-    if (gcCode) renderGiftCode(gcCode, d.giftcard.codeDisplay);
+    const gcCode = card$('#gc-code');
+    if (gcCode) {
+      const t = d.giftcard.codeDisplay;
+      if (gcCode.dataset.codeKey !== t) { gcCode.dataset.codeKey = t; renderGiftCode(gcCode, t); }
+    }
 
     $$('[data-counter-for]').forEach(el => {
       const input = document.getElementById(el.dataset.counterFor);
-      if (input) el.textContent = `${input.value.length} / ${input.maxLength}`;
+      if (input) setText(el, `${input.value.length} / ${input.maxLength}`);
     });
 
     /* hotel perks */
-    const perksEl = $('#hotel-perks');
-    const perksRow = $('.th-perks-row');
+    const perksEl = card$('#hotel-perks');
+    const perksRow = card$('.th-perks-row');
     if (perksEl) {
       const perks = state.hotel.perks.split(/[,\n]/).map(s => s.trim()).filter(Boolean).slice(0, 7);
-      perksEl.innerHTML = '';
-      if (perks.length) {
-        if (perksRow) perksRow.hidden = false;
+      const pk = perks.join('|');
+      if (perksEl.dataset.itemKey !== pk) {
+        perksEl.dataset.itemKey = pk;
+        perksEl.innerHTML = '';
         perks.forEach(p => {
           const li = document.createElement('li');
           li.textContent = p;
           perksEl.appendChild(li);
         });
-      } else if (perksRow) perksRow.hidden = true;
+      }
+      if (perksRow && perksRow.hidden !== !perks.length) perksRow.hidden = !perks.length;
     }
 
     /* dinner treats */
-    const treatsEl = $('#dinner-treats');
-    const treatsRow = $('.td-treats-row');
+    const treatsEl = card$('#dinner-treats');
+    const treatsRow = card$('.td-treats-row');
     if (treatsEl) {
       const items = state.dinner.treats.split(/[,\n]/).map(s => s.trim()).filter(Boolean).slice(0, 6);
-      treatsEl.innerHTML = '';
-      if (items.length) {
-        if (treatsRow) treatsRow.hidden = false;
+      const tk = items.join('|');
+      if (treatsEl.dataset.itemKey !== tk) {
+        treatsEl.dataset.itemKey = tk;
+        treatsEl.innerHTML = '';
         items.forEach(p => {
           const li = document.createElement('li');
           li.textContent = p;
           treatsEl.appendChild(li);
         });
-      } else if (treatsRow) treatsRow.hidden = true;
+      }
+      if (treatsRow && treatsRow.hidden !== !items.length) treatsRow.hidden = !items.length;
     }
 
-    renderDecorativeQR($('#qr-boarding'), JSON.stringify(state.boarding));
-    renderBarcode($('#barcode-boarding'), JSON.stringify(state.boarding) + d.boarding.serial);
-    renderBarcode($('#barcode-concert'), JSON.stringify(state.concert) + d.concert.serial);
+    /* decorative codes: payload depends only on their own ticket number / date,
+       so editing names, whispers or messages never redraws them */
+    renderBarcode(card$('#barcode-boarding'), 'boarding|' + d.boarding.serial + '|' + (state.boarding.flightNo || ''));
+    renderBarcode(card$('#barcode-concert'), 'concert|' + d.concert.serial + '|' + (state.concert.artist || ''));
+
+    /* Mystery Mode QR: a real scannable QR carrying the #reveal= link */
+    const mystery = mysteryOn && MYSTERY_TPLS.indexOf(TPL) !== -1;
+    const bQr = card$('#qr-boarding');
+    const bCap = card$('.tkc-qr-cap');
+    const mWrap = card$('.mystery-qr');
+    if (bCap) setText(bCap, mystery ? 'SCAN TO REVEAL YOUR SURPRISE ✨' : 'DECORATIVE CODE · NOT SCANNABLE');
+    if (mystery) {
+      const rv = buildRevealUrl();
+      const qrEl = TPL === 'boarding' ? bQr : card$('#qr-mystery');
+      if (qrEl) {
+        const ok = drawQRIfChanged(qrEl, rv.url);
+        if (!ok) {
+          clearQR(qrEl);
+          updateRevealStatus('Reveal link is too long for the QR code — shorten the message.', 'is-error');
+        }
+      }
+      if (mWrap && TPL !== 'boarding') mWrap.hidden = false;
+      window.__gpReveal = rv;
+    } else {
+      if (bQr && TPL === 'boarding') renderDecorativeQR(bQr, 'boarding|' + (state.boarding.flightNo || '') + '|' + (state.boarding.depDate || ''));
+      if (mWrap) { mWrap.hidden = true; const q = card$('#qr-mystery'); if (q) clearQR(q); }
+      window.__gpReveal = null;
+    }
+
+    /* wallpaper optional lines: hidden unless the field has text */
+    const wpMeta = card$('.js-wp-meta');
+    if (wpMeta) { const mv = String(state.wallpaper.meta || '').trim(); if (wpMeta.hidden !== !mv) wpMeta.hidden = !mv; }
+    const wpLost = card$('.js-wp-lost');
+    if (wpLost) { const cv = String(state.wallpaper.contact || '').trim(); if (wpLost.hidden !== !cv) wpLost.hidden = !cv; }
 
     renderDynamicQR();
     updatePresetChips();
@@ -951,33 +1262,24 @@
   }
 
   function updateChrome() {
-    const tpl = root.dataset.template;
-    const theme = root.dataset.theme;
-    const page = root.dataset.page;
-    const layout = root.dataset.layout;
-
-    root.dataset.socialFormat = state.social.format === 'tent' ? 'tent' : 'card';
-    root.dataset.occasionFormat = state.occasion.format === 'flat' ? 'flat' : 'fold';
-
     const summary = $('#editor-summary');
-    if (summary && TEMPLATE_META[tpl]) {
-      const st = STYLE_META[styles[tpl]];
-      summary.textContent = `${TEMPLATE_META[tpl].name} · ${THEME_META[theme]}${st ? ' · ' + st.name : ''}`;
+    if (summary && TEMPLATE_META[TPL]) {
+      const combo = STYLE_COMBOS[styleId] || STYLE_COMBOS.midnight;
+      setText(summary, `${TEMPLATE_META[TPL].name} · ${combo.name}`);
     }
+    const sceneName = $('#scene-name');
+    if (sceneName) setText(sceneName, SCENE_NAMES[effectiveScene()] || 'Auto (style)');
 
-    const sizeLabel = $('#sheet-size-label');
-    if (sizeLabel) sizeLabel.textContent = page === 'a4' ? 'A4 · 210 × 297 MM' : 'US LETTER · 8.5 × 11 IN';
+    const sizeLabel = card$('#sheet-size-label');
+    if (sizeLabel) setText(sizeLabel, root.dataset.page === 'a4' ? 'A4 · 210 × 297 MM' : 'US LETTER · 8.5 × 11 IN');
 
-    const layoutLabel = $('#sheet-layout-label');
-    if (layoutLabel) layoutLabel.textContent = layout === 'envelope'
+    const layoutLabel = card$('#sheet-layout-label');
+    if (layoutLabel) setText(layoutLabel, root.dataset.layout === 'envelope'
       ? 'CARD + FOLDING ENVELOPE · PRINT AT 100%'
-      : 'SINGLE FRAMED CARD · PRINT AT 100%';
+      : 'SINGLE FRAMED CARD · PRINT AT 100%');
 
     const stageState = $('#stage-state');
-    if (stageState) stageState.textContent = watermarkOn ? 'PREVIEW · WATERMARK ON' : 'CLEAN PREVIEW · WATERMARK OFF';
-
-    const swState = $('#wm-switch-state');
-    if (swState) swState.textContent = watermarkOn ? 'ON' : 'OFF';
+    if (stageState) setText(stageState, 'LIVE PREVIEW · CLEAN');
   }
 
   /* ---------- Form hydration & events ---------- */
@@ -992,14 +1294,6 @@
     });
   }
 
-  function setWatermark(on) {
-    watermarkOn = !!on;
-    root.dataset.watermark = watermarkOn ? 'on' : 'off';
-    const toggle = $('#watermark-toggle');
-    if (toggle) toggle.checked = !watermarkOn;
-    updateChrome();
-  }
-
   function updatePageRule() {
     const rule = $('#page-rule');
     if (!rule) return;
@@ -1008,23 +1302,25 @@
       : '@page { size: 8.5in 11in; margin: 0; }';
   }
 
-  /* ---------- Style preset chips ---------- */
+  /* ---------- Style preset chips (only the 3 for this template) ---------- */
   function buildStyleChips() {
     const host = $('#style-groups');
     if (!host) return;
-    host.innerHTML = '';
-    Object.keys(STYLE_SETS).forEach(tpl => {
+    /* The 3 design chips are pre-rendered in the HTML (build_pages.py) so the
+       editor column never grows after first paint (CLS 0). One delegated
+       listener handles clicks; the fallback below is only for empty hosts. */
+    if (!host.querySelector('.style-chip')) {
+      host.innerHTML = '';
       const g = document.createElement('div');
       g.className = 'style-group';
-      g.dataset.styleGroup = tpl;
-      g.hidden = tpl !== root.dataset.template;
-      STYLE_SETS[tpl].forEach(key => {
+      g.dataset.styleGroup = TPL;
+      (STYLE_SETS[TPL] || []).forEach(key => {
         const meta = STYLE_META[key];
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'style-chip';
         b.dataset.style = key;
-        b.dataset.for = tpl;
+        b.dataset.for = TPL;
         b.setAttribute('aria-pressed', 'false');
         const sw = document.createElement('span');
         sw.className = `style-swatch style-sw-${key}`;
@@ -1035,96 +1331,97 @@
         const nt = document.createElement('small'); nt.textContent = meta.note;
         cp.appendChild(nm); cp.appendChild(nt);
         b.appendChild(sw); b.appendChild(cp);
-        b.addEventListener('click', () => chooseStyle(key));
         g.appendChild(b);
       });
       host.appendChild(g);
+    }
+    host.addEventListener('click', (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('.style-chip') : null;
+      if (b && b.dataset.style) chooseStyle(b.dataset.style);
     });
   }
 
   function updateStyleChips() {
-    const tpl = root.dataset.template;
-    $$('.style-group').forEach(g => { g.hidden = g.dataset.styleGroup !== tpl; });
     $$('.style-chip').forEach(b => {
-      const on = b.dataset.for === tpl && b.dataset.style === styles[tpl];
+      const on = b.dataset.for === TPL && b.dataset.style === styles[TPL];
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
 
   function chooseStyle(key) {
-    const tpl = root.dataset.template;
-    if (!STYLE_SETS[tpl] || STYLE_SETS[tpl].indexOf(key) === -1) return;
-    styles[tpl] = key;
+    if (!STYLE_SETS[TPL] || STYLE_SETS[TPL].indexOf(key) === -1) return;
+    styles[TPL] = key;
     root.dataset.style = key;
-    saveDraft(tpl);
+    syncHost();
     updateStyleChips();
-    render();
+    updateChrome();
+    scheduleDraftSave(TPL);
+    clearHashOnEdit();
   }
 
   function updatePresetChips() {
     $$('.preset-chip').forEach(btn => {
       const [g, f] = btn.dataset.target.split('.');
       const on = state[g] && String(state[g][f]) === btn.dataset.value;
-      btn.classList.toggle('is-active', !!on);
+      if (btn.classList.contains('is-active') !== !!on) btn.classList.toggle('is-active', !!on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
 
-  /* ---------- Fit the paper sheet into the preview stage ---------- */
+  /* ---------- Fit the preview (Card view hugs the card; Print sheet fits the page) ---------- */
+  let fitQueued = false;
+  let firstFit = true;
+  function requestFit() {
+    if (fitQueued) return;
+    fitQueued = true;
+    window.requestAnimationFrame(() => { fitQueued = false; fitPreview(); });
+  }
   function fitPreview() {
     const stage = $('#preview');
-    if (!stage) return;
+    if (!stage || !paperHost) return;
     const isMobile = window.matchMedia('(max-width: 980px)').matches;
+    if (isMobile && root.dataset.mobileTab !== 'preview') return;   // pane hidden
+    if (stage.clientWidth === 0) return;
     const cs = getComputedStyle(stage);
     const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
-    const availW = Math.max(200, stage.clientWidth - padX);
-    const pw = parseFloat(getComputedStyle(root).getPropertyValue('--paper-w'));
-    const ph = parseFloat(getComputedStyle(root).getPropertyValue('--paper-h'));
-    let scale = availW / pw;
-    if (!isMobile) {
-      const topbarH = $('#topbar').getBoundingClientRect().height || 64;
-      const head = $('.stage-head');
-      const tip = $('.stage-tip');
-      const headH = head ? head.offsetHeight + 10 : 40;
-      const tipH = tip ? tip.offsetHeight + 14 : 30;
-      const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-      const availH = window.innerHeight - topbarH - headH - tipH - padY - 14;
-      scale = Math.min(scale, Math.max(0.3, availH / ph));
+    const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    const availW = Math.max(160, stage.clientWidth - padX);
+    const view = root.dataset.view === 'sheet' ? 'sheet' : 'card';
+    const page = root.dataset.page === 'a4' ? 'a4' : 'letter';
+    const paperW = page === 'a4' ? 793.7 : 816, paperH = page === 'a4' ? 1122.52 : 1056;
+    const ticketH = cardHeight();
+
+    const topbar = $('#topbar'), tabs = $('.mobile-tabs'), head = $('.stage-head'), bar = $('.export-bar'),
+      note = $('.planned-note'), status = $('.export-status'), tip = $('.stage-tip'),
+      banner = $('#share-banner'), shareBox = $('#share-box');
+    const topChrome = isMobile ? (tabs ? tabs.offsetHeight : 0) : (topbar ? topbar.offsetHeight : 0);
+    const stageChrome = padY + (head ? head.offsetHeight + 8 : 38) + (bar ? bar.offsetHeight + 8 : 46) +
+      (note ? note.offsetHeight + 4 : 0) + (status ? status.offsetHeight + 4 : 16) +
+      (tip ? tip.offsetHeight + 12 : 26) +
+      (banner && !banner.hidden ? banner.offsetHeight + 8 : 0) +
+      (shareBox && !shareBox.hidden ? shareBox.offsetHeight + 8 : 0);
+    const availH = Math.max(160, window.innerHeight - topChrome - stageChrome - 8);
+
+    let scale;
+    if (view === 'card') {
+      scale = Math.min(availW / 720, availH / ticketH);
+      scale = Math.max(0.2, Math.min(scale, 1.15));
+    } else {
+      scale = Math.min(availW / paperW, availH / paperH);
+      scale = Math.max(0.22, Math.min(scale, 0.92));
     }
-    scale = Math.max(0.26, Math.min(scale, 0.9));
-    root.style.setProperty('--scale', scale.toFixed(4));
-  }
-
-  /* ---------- Unlock modal ---------- */
-  const modal = $('#unlock-modal');
-  let lastFocus = null;
-
-  function onModalKey(e) {
-    if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
-    if (e.key !== 'Tab') return;
-    const focusables = $$('button, [href], input, select, textarea', modal)
-      .filter(el => !el.disabled && el.offsetParent !== null);
-    if (!focusables.length) return;
-    const first = focusables[0], last = focusables[focusables.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }
-  function openModal(opener) {
-    if (!modal) return;
-    lastFocus = opener || document.activeElement;
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    const cleanBtn = $('#modal-clean');
-    if (cleanBtn) cleanBtn.focus();
-    document.addEventListener('keydown', onModalKey);
-  }
-  function closeModal() {
-    if (!modal || modal.hidden) return;
-    modal.hidden = true;
-    document.body.style.overflow = '';
-    document.removeEventListener('keydown', onModalKey);
-    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    /* First desktop paint: adopt the pre-paint reservation from the head snippet
+       so the host box is identical to what was already laid out (CLS stays 0). */
+    if (firstFit) {
+      const res = parseFloat(document.documentElement.style.getPropertyValue('--gp-host-h')) || 0;
+      if (!isMobile && view === 'card' && res > 80) scale = Math.min(1.15, Math.max(0.2, res / ticketH));
+      firstFit = false;
+    }
+    paperHost.style.setProperty('--scale', scale.toFixed(4));
+    /* reserve the exact box synchronously so the page below never jumps (CLS 0) */
+    const reserveH = Math.round((view === 'card' ? ticketH : paperH) * scale) + 'px';
+    if (paperHost.style.height !== reserveH) paperHost.style.height = reserveH;
   }
 
   /* ---------- Local file uploads (FileReader → data URL, never uploaded) ---------- */
@@ -1147,6 +1444,7 @@
         if (status) status.textContent = `${file.name} — loaded locally, never uploaded, not saved.`;
         if (clear) clear.hidden = false;
         render();
+        fitPreview();
       };
       reader.onerror = () => { if (status) status.textContent = 'Could not read that image — try another file.'; };
       reader.readAsDataURL(file);
@@ -1157,6 +1455,7 @@
       if (status) status.textContent = baseStatus;
       clear.hidden = true;
       render();
+      fitPreview();
     });
   }
   function syncUploadUI() {
@@ -1168,80 +1467,443 @@
     if (stClear) stClear.hidden = !uploads.sticker;
   }
 
-  function activateTemplate(tpl) {
-    root.dataset.template = tpl;
-    root.dataset.style = styles[tpl] || STYLE_DEFAULT[tpl];
-    $$('.template-fields').forEach(fs => { fs.hidden = fs.dataset.fields !== tpl; });
-    updateStyleChips();
-    render();
+  /* ---------- Settings (theme / paper / layout / view) ---------- */
+  function applySettings(s, keepStyle) {
+    if (s) {
+      if (!keepStyle && STYLE_IDS.indexOf(s.styleId) !== -1 && stylePicksForTpl(TPL).indexOf(s.styleId) !== -1) styleId = s.styleId;
+      if (SCENES.indexOf(s.scene) !== -1 && s.scene !== 'image') scene = s.scene;
+      if (['letter', 'a4'].indexOf(s.page) !== -1) root.dataset.page = s.page;
+      if (['single', 'envelope'].indexOf(s.layout) !== -1) root.dataset.layout = s.layout;
+      if (['card', 'sheet'].indexOf(s.view) !== -1) root.dataset.view = s.view;
+      if (isWallpaper()) {
+        if (SCREEN_SIZES[s.screenId]) { screenId = s.screenId; screenW = SCREEN_SIZES[screenId].w; screenH = SCREEN_SIZES[screenId].h; }
+        else if (s.screenW >= SCREEN_MIN && s.screenW <= SCREEN_MAX && s.screenH >= SCREEN_MIN && s.screenH <= SCREEN_MAX) {
+          screenId = 'custom'; screenW = clampScreen(s.screenW); screenH = clampScreen(s.screenH);
+        }
+      }
+    }
+    if (scene === 'image' && !sceneImageSrc()) scene = 'auto';
+    const pg = root.dataset.page || 'letter', ly = root.dataset.layout || 'single', vw = root.dataset.view || 'card';
+    updateStylePicker();
+    updateSceneUI();
+    updateScreenUI();
+    $$('input[name="pagesize"]').forEach(r => { r.checked = r.value === pg; });
+    $$('input[name="layout"]').forEach(r => { r.checked = r.value === ly; });
+    $$('.view-btn').forEach(b => {
+      const on = b.dataset.view === vw;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    updatePageRule();
+  }
+
+  function updateStylePicker() {
+    $$('.sty-opt').forEach(b => {
+      const on = b.dataset.styleId === styleId;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function updateSceneUI() {
+    const eff = effectiveScene();
+    $$('.scene-chip').forEach(b => {
+      const on = b.dataset.scene === eff;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const clear = $('#scene-upload-clear');
+    if (clear) clear.hidden = !uploads.scene;
+  }
+
+  function updateScreenUI() {
+    if (!isWallpaper()) return;
+    $$('.size-chip[data-size]').forEach(b => {
+      const on = b.dataset.size === screenId;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const cw = $('#screen-w'), ch = $('#screen-h');
+    if (cw && document.activeElement !== cw) cw.value = String(screenW);
+    if (ch && document.activeElement !== ch) ch.value = String(screenH);
+    const reading = $('#size-reading');
+    if (reading) setText(reading, `${screenW} × ${screenH} px · landscape/portrait ${screenW < screenH ? 'portrait ✓' : '— tap Swap W ↔ H'}`);
+    const hint = $('#portrait-hint');
+    if (hint) hint.hidden = screenW <= screenH;
+    const ratio = Math.min(3.2, Math.max(0.6, screenH / screenW));
+    $$('.ratio-chip').forEach(b => {
+      const on = screenId === 'custom' && Math.abs(screenW / screenH - (+b.dataset.w / +b.dataset.h)) < 0.002;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    updatePpi();
+  }
+
+  function updatePpi() {
+    const diag = $('#screen-diag'), out = $('#ppi-reading');
+    if (!out) return;
+    const d = parseFloat(diag && diag.value);
+    if (d && d >= 3 && d <= 20) {
+      const ppi = Math.sqrt(screenW * screenW + screenH * screenH) / d;
+      setText(out, `≈ ${Math.round(ppi)} PPI on ${d} in — for reference only; export stays ${screenW} × ${screenH} px.`);
+    } else {
+      setText(out, 'Add the screen diagonal to estimate PPI (for reference only).');
+    }
+  }
+
+  function setScreenPreset(id) {
+    const sz = SCREEN_SIZES[id];
+    if (!sz) return;
+    screenId = id; screenW = sz.w; screenH = sz.h;
+    syncHost(); updateScreenUI(); fitPreview(); saveSettings(); clearHashOnEdit();
+  }
+
+  function setScreenCustom(w, h, note) {
+    if (!(w >= SCREEN_MIN && w <= SCREEN_MAX && h >= SCREEN_MIN && h <= SCREEN_MAX)) {
+      const st = $('#size-status');
+      if (st) st.textContent = `Width and Height must each be between ${SCREEN_MIN} and ${SCREEN_MAX} px.`;
+      return;
+    }
+    screenId = 'custom'; screenW = clampScreen(w); screenH = clampScreen(h);
+    syncHost(); updateScreenUI(); fitPreview(); saveSettings(); clearHashOnEdit();
+    if (note) { const st = $('#size-status'); if (st) st.textContent = note; }
+  }
+
+  function chooseStyleId(id) {
+    if (STYLE_IDS.indexOf(id) === -1) return;
+    styleId = id;
+    syncHost();
+    updateStylePicker();
+    updateChrome();
+    saveSettings();
+    clearHashOnEdit();
+  }
+
+  function setView(view) {
+    const v = view === 'sheet' ? 'sheet' : 'card';
+    root.dataset.view = v;
+    syncHost();
+    applySettings(null, true);
+    saveSettings();
     fitPreview();
   }
 
-  function applySettings(s) {
-    if (s) {
-      if (['midnight', 'ivory', 'navy', 'rose'].indexOf(s.theme) !== -1) root.dataset.theme = s.theme;
-      if (['letter', 'a4'].indexOf(s.page) !== -1) root.dataset.page = s.page;
-      if (['single', 'envelope'].indexOf(s.layout) !== -1) root.dataset.layout = s.layout;
+  /* ---------- Mobile Edit / Preview tabs ---------- */
+  function setMobileTab(tab) {
+    const t = tab === 'preview' ? 'preview' : 'edit';
+    root.dataset.mobileTab = t;
+    $$('.mobile-tab').forEach(b => {
+      const on = b.dataset.tab === t;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (t === 'preview') {
+      window.scrollTo(0, 0);
+      requestFit();
+      window.setTimeout(fitPreview, 80);
+    } else {
+      window.scrollTo(0, 0);
     }
-    const th = root.dataset.theme, pg = root.dataset.page, ly = root.dataset.layout;
-    $$('input[name="theme"]').forEach(r => { r.checked = r.value === th; });
-    $$('input[name="pagesize"]').forEach(r => { r.checked = r.value === pg; });
-    $$('input[name="layout"]').forEach(r => { r.checked = r.value === ly; });
-    updatePageRule();
+  }
+
+  /* ---------- #hash share links (non-secret fields only) ---------- */
+  const SENSITIVE = { esim: ['lpa'], giftcard: ['code'] };
+  const SHARE_PRIVACY_MSG = 'For your privacy, codes & images are not included in share links';
+
+  function b64urlEncode(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function b64urlDecode(s) {
+    const pad = s.length % 4 ? '='.repeat(4 - s.length % 4) : '';
+    const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/') + pad);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function buildSharePayload() {
+    const sensitive = SENSITIVE[TPL] || [];
+    const f = {};
+    Object.keys(DEFAULTS[TPL]).forEach(k => {
+      if (sensitive.indexOf(k) !== -1) return;       // never: eSIM LPA string / gift-card code
+      f[k] = state[TPL][k];
+    });
+    const masked = (mysteryOn && MYSTERY_MASK[TPL]) ? MYSTERY_MASK[TPL] : null;
+    if (masked) Object.keys(masked).forEach(k => { if (k in f) f[k] = masked[k]; });  // #data link keeps the secret
+    const out = { v: 3, t: TPL, s: styles[TPL], sy: styleId, sc: (scene === 'image' ? 'auto' : effectiveScene()), f: f };
+    if (masked) out.my = 1;
+    if (isWallpaper()) out.sz = { w: screenW, h: screenH };
+    // uploaded images (eSIM screenshot, sticker preview, backdrop scene) never live in `state`
+    return out;
+  }
+
+  function readShareHash() {
+    const m = /[#&]data=([A-Za-z0-9_-]+)/.exec(window.location.hash || '');
+    if (!m) return false;
+    try {
+      const obj = JSON.parse(b64urlDecode(m[1]));
+      if (!obj || obj.v !== 3 || obj.t !== TPL || !obj.f || typeof obj.f !== 'object') return false;
+      const sensitive = SENSITIVE[TPL] || [];
+      Object.keys(DEFAULTS[TPL]).forEach(k => {
+        if (sensitive.indexOf(k) !== -1) {
+          state[TPL][k] = '';                          // received link: never accept codes from a URL
+          return;
+        }
+        const v = obj.f[k];
+        if (typeof v === 'string' && v.length <= 400) state[TPL][k] = v;
+        else if (typeof v === 'boolean') state[TPL][k] = v;
+      });
+      if (STYLE_SETS[TPL].indexOf(obj.s) !== -1) styles[TPL] = obj.s;
+      if (STYLE_IDS.indexOf(obj.sy) !== -1) styleId = obj.sy;
+      if (SCENES.indexOf(obj.sc) !== -1 && obj.sc !== 'image') scene = obj.sc;
+      if (obj.my && MYSTERY_TPLS.indexOf(TPL) !== -1) mysteryOn = true;
+      if (isWallpaper() && obj.sz && obj.sz.w >= SCREEN_MIN && obj.sz.w <= SCREEN_MAX && obj.sz.h >= SCREEN_MIN && obj.sz.h <= SCREEN_MAX) {
+        screenW = clampScreen(obj.sz.w); screenH = clampScreen(obj.sz.h); screenId = 'custom';
+      }
+      sharedApplied = true;
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function clearHashOnEdit() {
+    if (sharedApplied) sharedApplied = false;
+    const banner = $('#share-banner');
+    if (banner && !banner.hidden) banner.hidden = true;
+    if (/[#&]data=/.test(window.location.hash || '')) {
+      try { window.history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) { /* file:// */ }
+    }
+    const box = $('#share-box');
+    if (box && !box.hidden) box.hidden = true;
+    const st = $('#export-status');
+    if (st && st.dataset.shareStatus === '1') { st.textContent = ''; st.className = 'export-status'; st.dataset.shareStatus = ''; }
+  }
+
+  function setStatus(text, cls) {
+    const st = $('#export-status');
+    if (!st) return;
+    st.textContent = text || '';
+    st.className = 'export-status' + (cls ? ' ' + cls : '');
+    st.dataset.shareStatus = '';
+  }
+
+  async function copyShareLink() {
+    const payload = buildSharePayload();
+    const code = b64urlEncode(JSON.stringify(payload));
+    const url = window.location.origin + window.location.pathname + '#data=' + code;
+    try { window.history.replaceState(null, '', '#data=' + code); } catch (e) { /* ignore */ }
+    const box = $('#share-box'), out = $('#share-output');
+    if (box) box.hidden = false;
+    if (out) { out.value = url; }
+    let copied = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(url); copied = true; }
+    } catch (e) { copied = false; }
+    if (!copied && out) {
+      try { out.focus(); out.select(); copied = document.execCommand('copy'); out.setSelectionRange(0, 0); out.blur(); } catch (e2) { copied = false; }
+    }
+    const hasSecretFields = !!(SENSITIVE[TPL] && SENSITIVE[TPL].length) || TPL === 'sticker';
+    let msg = copied ? 'Share link copied ✓' : 'Share link ready below — copy it from the box.';
+    if (hasSecretFields) msg += ' ' + SHARE_PRIVACY_MSG + '.';
+    setStatus(msg, 'is-ok');
+    const st = $('#export-status');
+    if (st) st.dataset.shareStatus = '1';
+    fitPreview();
+    window.__gpLastShare = { payload: payload, url: url, encoded: code };
+    return url;
+  }
+
+  /* ---------- Export (export.js is imported on first click only) ---------- */
+  let exportModPromise = null;
+  function loadExport() {
+    if (!exportModPromise) exportModPromise = import('/export.js?v=' + VERSION);
+    return exportModPromise;
+  }
+  function buildExportCtx(kind) {
+    // .ticket-scaler holds the ticket AND (free tier) the watermark overlay
+    const scaler = cardRoot ? cardRoot.querySelector('.ticket-scaler') : null;
+    const xml = new XMLSerializer();
+    return {
+      kind: kind,
+      cardXML: scaler ? xml.serializeToString(scaler) : '',
+      hostData: {
+        palette: paperHost.dataset.palette, pattern: paperHost.dataset.pattern, frame: paperHost.dataset.frame,
+        scene: paperHost.dataset.scene, sceneImage: paperHost.style.getPropertyValue('--scene-img') || '',
+        template: paperHost.dataset.template, style: paperHost.dataset.style,
+        socialFormat: paperHost.dataset.socialFormat, occasionFormat: paperHost.dataset.occasionFormat
+      },
+      width: 720, height: cardHeight(),
+      targetWidth: isWallpaper() ? screenW : 720,
+      targetHeight: isWallpaper() ? screenH : 440,
+      filename: 'giftpass-' + TPL.replace(/[^a-z0-9]+/gi, '-')
+    };
+  }
+  function fallbackMsg(kind) {
+    const K = kind === 'jpg' ? 'JPG' : 'PNG';
+    return `${K} export isn't available for this card in this browser — use Print / Save as PDF or take a screenshot instead.`;
+  }
+  async function imageExport(kind) {
+    const btns = ['#download-png', '#download-jpg'].map(s => $(s)).filter(Boolean);
+    btns.forEach(b => { b.disabled = true; });
+    setStatus(kind === 'png' ? 'Rendering PNG…' : 'Rendering JPG…', '');
+    window.__gpLastExport = null;
+    try {
+      const mod = await loadExport();
+      const res = await mod.runExport(kind, buildExportCtx(kind), { setStatus: setStatus });
+      if (res && res.ok) {
+        const tag = res.brandStrip ? '1× free · brand strip' : '3× HD · no strip';
+        setStatus(`${kind.toUpperCase()} downloaded · ${res.width} × ${res.height} px · ${tag} · ${Math.max(1, Math.round(res.bytes / 1024))} KB`, 'is-ok');
+      } else {
+        setStatus(fallbackMsg(kind), 'is-error');
+      }
+    } catch (err) {
+      console.warn('GiftPass export failed:', err);
+      setStatus(fallbackMsg(kind), 'is-error');
+      window.__gpLastExport = { ok: false, kind: kind, error: String((err && err.message) || err) };
+    } finally {
+      btns.forEach(b => { b.disabled = false; });
+    }
+  }
+
+  /* ---------- Receiver side: #reveal= link opens the tap-to-reveal surprise ---------- */
+  function initRevealView() {
+    const m = /[#&]reveal=([A-Za-z0-9_-]+)/.exec(window.location.hash || '');
+    const view = $('#reveal-view');
+    if (!m || !view) return;
+    let obj = null;
+    try { obj = JSON.parse(b64urlDecode(m[1])); } catch (e) { obj = null; }
+    if (!obj || obj.v !== 1 || !obj.m || typeof obj.m !== 'object') return;
+    const tpl = MYSTERY_TPLS.indexOf(obj.t) !== -1 ? obj.t : null;
+    if (!tpl) return;
+    /* map the compact short keys back to full field names (accept full keys too) */
+    const f = {};
+    const map = REVEAL_FIELDS[tpl] || {};
+    Object.keys(map).forEach(k => { if (obj.m[k] !== undefined) f[map[k]] = obj.m[k]; });
+    Object.keys(obj.m).forEach(k => { if (f[k] === undefined) f[k] = obj.m[k]; });
+    const str = v => String(v == null ? '' : v).trim();
+    const rv = document.getElementById('reveal-view');
+    rv.hidden = false;
+    document.body.classList.add('reveal-lock');
+
+    const T = {
+      boarding: {
+        name: 'Boarding Pass', kicker: 'A SURPRISE TRIP',
+        head: () => (str(f.toCity) || 'Surprise destination') + (chost(f.toCode) ? ' (' + chost(f.toCode) + ')' : ''),
+        sub: () => [str(f.fromCity), chost(f.fromCode) ? '(' + chost(f.fromCode) + ')' : ''].filter(Boolean).join(' ') ? 'From ' + str(f.fromCity) + ' (' + chost(f.fromCode) + ')' : '',
+        msg: () => str(f.whisper), from: () => str(f.from),
+        rows: () => [['Passenger', str(f.passenger)], ['Date', fmtDateLong(f.depDate)], ['Flight', str(f.flightNo)], ['Seat', str(f.seat)], ['Gate', str(f.gate)]]
+      },
+      concert: {
+        name: 'Concert Reveal', kicker: 'YOU ARE GOING TO SEE',
+        head: () => str(f.artist) || 'A live surprise',
+        sub: () => [str(f.venue), str(f.city)].filter(Boolean).join(' · '),
+        msg: () => str(f.message), from: () => str(f.from),
+        rows: () => [['Date', fmtDateLong(f.eventDate)], ['Time', fmtTime(f.eventTime)], ['Seat', str(f.seat)]]
+      },
+      hotel: {
+        name: 'Getaway Voucher', kicker: 'A LITTLE ESCAPE',
+        head: () => str(f.hotel) || 'A surprise stay',
+        sub: () => str(f.location),
+        msg: () => str(f.message), from: () => str(f.from),
+        rows: () => [['Guest', str(f.guest)], ['Check-in', fmtDateShort(f.checkin)], ['Check-out', fmtDateShort(f.checkout)], ['Room', str(f.room)], ['Perks', str(f.perks)]]
+      },
+      dinner: {
+        name: 'Dinner Voucher', kicker: 'DINNER IS ON',
+        head: () => str(f.venue) || 'A surprise table',
+        sub: () => str(f.cuisine),
+        msg: () => str(f.message), from: () => str(f.from),
+        rows: () => [['Occasion', str(f.occasion)], ['Guest', str(f.guest)], ['Date', fmtDateLong(f.date)], ['Time', fmtTime(f.time)], ['Treats', str(f.treats)]]
+      }
+    };
+    function chost(v) { return str(v).toUpperCase().replace(/[^A-Z0-9?]/g, '').slice(0, 4); }
+    const T_ = T[tpl];
+    const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+    set('reveal-tpl', T_.name + ' · ' + T_.kicker);
+    set('reveal-headline', T_.head());
+    set('reveal-sub', T_.sub());
+    const msg = T_.msg();
+    const msgEl = document.getElementById('reveal-msg');
+    if (msgEl) { msgEl.textContent = msg ? '“' + msg + '”' : ''; msgEl.hidden = !msg; }
+    const from = T_.from();
+    set('reveal-from', from ? '— ' + from : '');
+    const dl = document.getElementById('reveal-details');
+    if (dl) {
+      dl.innerHTML = '';
+      T_.rows().filter(r => r[1] && r[1] !== '—').forEach(r => {
+        const dt = document.createElement('dt'); dt.textContent = r[0];
+        const dd = document.createElement('dd'); dd.textContent = r[1];
+        dl.appendChild(dt); dl.appendChild(dd);
+      });
+    }
+    const openBtn = document.getElementById('reveal-open');
+    const card = document.getElementById('reveal-card');
+    if (openBtn) openBtn.addEventListener('click', () => {
+      openBtn.classList.add('is-open');
+      openBtn.setAttribute('aria-expanded', 'true');
+      window.setTimeout(() => {
+        if (card) {
+          card.hidden = false;
+          openBtn.hidden = true;
+          const h = document.getElementById('reveal-headline');
+          if (h && typeof h.focus === 'function') h.focus();
+        }
+      }, 380);
+    });
+    window.__gpRevealSeen = { tpl: tpl, fields: f };
   }
 
   /* ---------- Init ---------- */
   function init() {
-    const savedSettingsRaw = lsGet(LS + 'settings');
-    if (savedSettingsRaw) {
-      try {
-        const s = JSON.parse(savedSettingsRaw);
-        applySettings(s);
-      } catch (e) { applySettings(null); }
-    } else {
-      applySettings(null);
-    }
+    mountCard();
+
+    const sceneSlot = $('#scene-block');
+    if (sceneSlot && sceneSlot.dataset.sceneSrc) presetSceneSrc = sceneSlot.dataset.sceneSrc;
+    let saved = null;
+    try { saved = JSON.parse(lsGet(LS + 'settings') || 'null'); } catch (e) { saved = null; }
+    const hadShared = readShareHash();
+    applySettings(saved, hadShared);
+    syncHost();
 
     buildStyleChips();
     hydrateInputs();
-    setupConcertClip();
-    root.dataset.style = styles[root.dataset.template] || STYLE_DEFAULT[root.dataset.template];
     updateStyleChips();
     syncUploadUI();
+    updateScreenUI();
 
-    $$('input[name="template"]').forEach(r => r.addEventListener('change', () => {
-      if (!r.checked) return;
-      activateTemplate(r.value);
-      requestAnimationFrame(fitPreview);
-    }));
+    $$('.sty-opt').forEach(b => b.addEventListener('click', () => chooseStyleId(b.dataset.styleId)));
 
-    $$('input[name="theme"]').forEach(r => r.addEventListener('change', () => {
-      if (!r.checked) return;
-      root.dataset.theme = r.value;
-      saveSettings();
-      render();
+    $$('.scene-chip').forEach(b => b.addEventListener('click', () => {
+      const v = b.dataset.scene;
+      if (SCENES.indexOf(v) === -1) return;
+      if (v === 'image' && !sceneImageSrc()) {
+        const st = $('#scene-upload-status');
+        if (st) st.textContent = 'Choose a scene image below first — or pick a built-in scene.';
+        return;
+      }
+      scene = v;
+      syncHost(); updateSceneUI(); updateChrome(); saveSettings(); clearHashOnEdit();
     }));
 
     $$('input[name="pagesize"]').forEach(r => r.addEventListener('change', () => {
       if (!r.checked) return;
       root.dataset.page = r.value;
-      saveSettings();
-      updatePageRule();
-      render();
-      requestAnimationFrame(fitPreview);
+      syncHost(); saveSettings(); updateChrome(); fitPreview(); clearHashOnEdit();
     }));
 
     $$('input[name="layout"]').forEach(r => r.addEventListener('change', () => {
       if (!r.checked) return;
       root.dataset.layout = r.value;
-      saveSettings();
-      render();
-      requestAnimationFrame(fitPreview);
+      syncHost(); saveSettings(); updateChrome(); fitPreview(); clearHashOnEdit();
     }));
 
+    $$('.view-btn').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+
+    /* ONE input listener for the whole form (no input+change double firing) */
     const form = $('#editor-form');
     if (form) {
-      const onModel = e => {
+      form.addEventListener('input', (e) => {
         const t = e.target;
         if (!t || !t.dataset || !t.dataset.model) return;
         if (t.type === 'radio' && !t.checked) return;
@@ -1249,12 +1911,9 @@
         if (!state[g]) return;
         if (t.type === 'checkbox') state[g][f] = !!t.checked;
         else state[g][f] = t.value;
-        if (g === root.dataset.template) saveDraft(g);
-        render();
-        requestAnimationFrame(fitPreview);
-      };
-      form.addEventListener('input', onModel);
-      form.addEventListener('change', onModel);
+        if (g === TPL) { scheduleDraftSave(g); clearHashOnEdit(); }
+        scheduleRender();
+      });
     }
 
     $$('.preset-chip').forEach(btn => btn.addEventListener('click', () => {
@@ -1262,101 +1921,285 @@
       if (!state[g]) return;
       state[g][f] = btn.dataset.value;
       $$(`[data-model="${btn.dataset.target}"]`).forEach(inp => { inp.value = btn.dataset.value; });
-      if (g === root.dataset.template) saveDraft(g);
-      render();
+      if (g === TPL) { scheduleDraftSave(g); clearHashOnEdit(); }
+      scheduleRender();
     }));
+
+    const sceneInput = $('#scene-upload'), sceneClear = $('#scene-upload-clear'), sceneStatus = $('#scene-upload-status');
+    if (sceneInput) {
+      sceneInput.addEventListener('change', () => {
+        const file = sceneInput.files && sceneInput.files[0];
+        if (!file) return;
+        if (file.type && !/^image\//.test(file.type)) {
+          if (sceneStatus) sceneStatus.textContent = 'Please choose an image file (WebP, PNG or JPG).';
+          sceneInput.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          uploads.scene = String(reader.result);
+          scene = 'image';
+          if (sceneStatus) sceneStatus.textContent = `${file.name} — loaded locally, never uploaded, not saved.`;
+          syncHost(); updateSceneUI(); updateChrome();
+        };
+        reader.onerror = () => { if (sceneStatus) sceneStatus.textContent = 'Could not read that image — try another file.'; };
+        reader.readAsDataURL(file);
+      });
+      if (sceneClear) sceneClear.addEventListener('click', () => {
+        uploads.scene = null;
+        sceneInput.value = '';
+        if (sceneStatus) sceneStatus.textContent = 'No image chosen (built-in scenes only).';
+        if (scene === 'image') scene = presetSceneSrc ? 'image' : 'auto';
+        syncHost(); updateSceneUI(); updateChrome();
+      });
+    }
+
+    /* ---- Screen Size controls (wallpaper page only) ---- */
+    $$('.size-chip[data-size]').forEach(b => b.addEventListener('click', () => setScreenPreset(b.dataset.size)));
+    $$('.ratio-chip').forEach(b => b.addEventListener('click', () => {
+      setScreenCustom(+b.dataset.w, +b.dataset.h, `Aspect ${b.dataset.ratio} — set to ${b.dataset.w} × ${b.dataset.h} px.`);
+    }));
+    const swapBtn = $('#swap-wh');
+    if (swapBtn) swapBtn.addEventListener('click', () => {
+      if (!isWallpaper()) return;
+      const w = screenW; screenW = screenH; screenH = w;
+      screenId = 'custom';
+      syncHost(); updateScreenUI(); fitPreview(); saveSettings(); clearHashOnEdit();
+      const st = $('#size-status'); if (st) st.textContent = `Swapped to ${screenW} × ${screenH} px (portrait Width × Height).`;
+    });
+    const wInput = $('#screen-w'), hInput = $('#screen-h');
+    function parseWxH(str) {
+      const m = String(str || '').match(/\d{2,4}/g);
+      if (!m || m.length < 2) return null;
+      return { w: +m[0], h: +m[1] };
+    }
+    [wInput, hInput].forEach(inp => {
+      if (!inp) return;
+      inp.addEventListener('input', () => {
+        const w = parseInt(wInput.value, 10), h = parseInt(hInput.value, 10);
+        if (w >= 1 && h >= 1) setScreenCustom(w, h);
+      });
+      inp.addEventListener('paste', () => {
+        window.setTimeout(() => {
+          const parsed = parseWxH(inp.value);
+          if (parsed) {
+            let w = parsed.w, h = parsed.h, swapped = false;
+            if (w > h) { const t = w; w = h; h = t; swapped = true; }   // tolerant: long side first -> portrait
+            setScreenCustom(w, h, swapped ? `Detected long-side-first ${parsed.w} × ${parsed.h} — switched to portrait ${w} × ${h} px.` : null);
+          }
+        }, 0);
+      });
+      inp.addEventListener('change', () => {
+        const w = parseInt(wInput.value, 10), h = parseInt(hInput.value, 10);
+        const cw = clampScreen(Number.isFinite(w) ? w : screenW), ch = clampScreen(Number.isFinite(h) ? h : screenH);
+        if (cw !== w || ch !== h) {
+          screenId = 'custom'; screenW = cw; screenH = ch;
+          syncHost(); updateScreenUI(); fitPreview(); saveSettings(); clearHashOnEdit();
+          const st = $('#size-status'); if (st) st.textContent = `Width and Height are limited to ${SCREEN_MIN}–${SCREEN_MAX} px — set to ${cw} × ${ch} px.`;
+          return;
+        }
+      });
+    });
+    const useMyBtn = $('#use-my-screen');
+    if (useMyBtn) useMyBtn.addEventListener('click', () => {
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.round(window.screen.width * dpr), h = Math.round(window.screen.height * dpr);
+      if (!w || !h) return;
+      let fw = w, fh = h;
+      if (fw > fh) { const t = fw; fw = fh; fh = t; }
+      setScreenCustom(fw, fh, `Detected ${fw} × ${fh} px (${window.screen.width} × ${window.screen.height} CSS px × ${dpr.toFixed(2)} DPR).`);
+    });
+    const diagInput = $('#screen-diag');
+    if (diagInput) diagInput.addEventListener('input', updatePpi);
+
+    /* ---- Mystery Mode ---- */
+    const mysteryToggle = $('#mystery-toggle');
+    if (mysteryToggle) {
+      mysteryToggle.checked = mysteryOn;
+      mysteryToggle.addEventListener('change', () => {
+        mysteryOn = !!mysteryToggle.checked;
+        draftMystery[TPL] = mysteryOn;
+        syncHost();
+        clearHashOnEdit();
+        scheduleDraftSave(TPL);
+        scheduleRender();
+        const st = $('#size-status');
+        if (mysteryOn) updateRevealStatus('Mystery Mode on — the destination shows as “???” and the QR opens the reveal link.');
+        else updateRevealStatus('Mystery Mode off — the card shows the real details again.');
+        fitPreview();
+      });
+    }
+    const copyRevealBtn = $('#copy-reveal');
+    if (copyRevealBtn) copyRevealBtn.addEventListener('click', async () => {
+      if (!mysteryOn) {
+        mysteryOn = true;
+        if (mysteryToggle) mysteryToggle.checked = true;
+        draftMystery[TPL] = true;
+        syncHost(); scheduleDraftSave(TPL); render();
+      }
+      const rv = buildRevealUrl();
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(rv.url); copied = true; }
+      } catch (e) { copied = false; }
+      updateRevealStatus((copied ? 'Reveal link copied ✓ · ' : 'Reveal link ready: ') + rv.code.slice(0, 12) + '… (' + rv.url.length + ' chars, stored in the QR only)');
+      window.__gpLastReveal = rv;
+    });
 
     setupUpload('es-upload', 'es-upload-clear', 'es-upload-status', 'esim', 'No image chosen (the LPA string above is used).');
     setupUpload('st-upload', 'st-upload-clear', 'st-upload-status', 'sticker', 'No image chosen (a built-in sticker illustration is shown).');
 
-    const wmToggle = $('#watermark-toggle');
-    if (wmToggle) wmToggle.addEventListener('change', () => setWatermark(!wmToggle.checked));
-
     const resetBtn = $('#reset-sample');
     if (resetBtn) resetBtn.addEventListener('click', () => {
-      const tpl = root.dataset.template;
-      state[tpl] = JSON.parse(JSON.stringify(DEFAULTS[tpl]));
-      styles[tpl] = STYLE_DEFAULT[tpl];
-      if (tpl === 'esim') uploads.esim = null;
-      if (tpl === 'sticker') uploads.sticker = null;
-      lsRemove(LS + 'draft.' + tpl);
+      state[TPL] = JSON.parse(JSON.stringify(DEFAULTS[TPL]));
+      styles[TPL] = STYLE_DEFAULT[TPL];
+      if (TPL === 'esim') uploads.esim = null;
+      if (TPL === 'sticker') uploads.sticker = null;
+      if (draftTimers[TPL]) { window.clearTimeout(draftTimers[TPL]); draftTimers[TPL] = 0; }
+      lsRemove(LS + 'draft.' + TPL);
       hydrateInputs();
-      root.dataset.style = styles[tpl];
-      updateStyleChips();
-      syncUploadUI();
-      render();
+      root.dataset.style = styles[TPL];
+      syncHost(); updateStyleChips(); syncUploadUI(); clearHashOnEdit(); render(); fitPreview();
       resetBtn.textContent = 'Sample text restored ✓';
       window.setTimeout(() => { resetBtn.textContent = "Restore this template's sample text"; }, 1600);
     });
 
     const clearBtn = $('#clear-drafts');
     if (clearBtn) clearBtn.addEventListener('click', () => {
+      Object.keys(draftTimers).forEach(k => { if (draftTimers[k]) { window.clearTimeout(draftTimers[k]); draftTimers[k] = 0; } });
       Object.keys(DEFAULTS).forEach(tpl => {
         lsRemove(LS + 'draft.' + tpl);
         state[tpl] = JSON.parse(JSON.stringify(DEFAULTS[tpl]));
         styles[tpl] = STYLE_DEFAULT[tpl];
       });
-      uploads.esim = null; uploads.sticker = null;
+      uploads.esim = null; uploads.sticker = null; uploads.scene = null;
       lsRemove(LS + 'settings');
-      root.dataset.theme = 'midnight';
+      styleId = stylePicksForTpl(TPL)[0];
+      scene = 'auto';
+      screenId = 'iphone-pro'; screenW = 1179; screenH = 2556;
+      mysteryOn = false;
+      Object.keys(draftMystery).forEach(k => { draftMystery[k] = false; });
+      if (mysteryToggle) mysteryToggle.checked = false;
       root.dataset.page = 'letter';
       root.dataset.layout = 'single';
-      applySettings(null);
+      root.dataset.view = 'card';
+      syncHost();
+      applySettings(null, true);
       hydrateInputs();
-      root.dataset.style = styles[root.dataset.template];
-      updateStyleChips();
-      syncUploadUI();
-      render();
-      requestAnimationFrame(fitPreview);
+      root.dataset.style = styles[TPL];
+      syncHost(); updateStyleChips(); syncUploadUI(); clearHashOnEdit(); render(); fitPreview();
       const old = clearBtn.textContent;
       clearBtn.textContent = 'All drafts cleared ✓';
       window.setTimeout(() => { clearBtn.textContent = old; }, 1600);
     });
 
-    ['#print-top', '#print-side'].forEach(sel => {
-      const btn = $(sel);
-      if (btn) btn.addEventListener('click', () => window.print());
+    /* Export buttons — every one lazily imports export.js on click */
+    const printBtn = $('#print-btn');
+    if (printBtn) printBtn.addEventListener('click', async () => {
+      try {
+        const mod = await loadExport();
+        await mod.runExport('print', null, { setStatus: setStatus });
+      } catch (err) {
+        console.warn('GiftPass print failed:', err);
+        window.print();
+      }
     });
+    const pngBtn = $('#download-png');
+    if (pngBtn) pngBtn.addEventListener('click', () => imageExport('png'));
+    const jpgBtn = $('#download-jpg');
+    if (jpgBtn) jpgBtn.addEventListener('click', () => imageExport('jpg'));
+
+    const shareBtn = $('#share-copy');
+    if (shareBtn) shareBtn.addEventListener('click', () => { copyShareLink(); });
+
+    /* “Remove watermark · $2.99 one-time” — only ever shown next to the export
+       steps. entitlement.js is the single entry point; with checkout not
+       connected it returns the honest launch-soon message (no fake charge). */
+    const payModal = $('#pay-modal');
+    let payLastFocus = null;
+    function openPayModal() {
+      if (!payModal) return;
+      payLastFocus = document.activeElement;
+      payModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      const closeBtn = $('#pay-close');
+      if (closeBtn) closeBtn.focus();
+    }
+    function closePayModal() {
+      if (!payModal || payModal.hidden) return;
+      payModal.hidden = true;
+      document.body.style.overflow = '';
+      if (payLastFocus && typeof payLastFocus.focus === 'function') payLastFocus.focus();
+    }
+    if (payModal) {
+      const px = $('#pay-x'), pclose = $('#pay-close');
+      if (px) px.addEventListener('click', closePayModal);
+      if (pclose) pclose.addEventListener('click', closePayModal);
+      payModal.addEventListener('click', e => { if (e.target === payModal) closePayModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !payModal.hidden) { e.preventDefault(); closePayModal(); } });
+    }
+    const unlockBtn = $('#unlock-btn');
+    if (unlockBtn) unlockBtn.addEventListener('click', async () => {
+      try {
+        const ent = await import('/entitlement.js?v=' + VERSION);
+        const res = ent.requestUnlockCheckout();
+        const msgEl = $('#pay-desc');
+        if (msgEl && res && res.message) msgEl.textContent = res.message;
+        window.__gpUnlock = res;
+        if (res && res.status === 'checkout-open' && typeof ent.startCheckout === 'function') {
+          ent.startCheckout();   // future: redirect / embedded Creem checkout
+        }
+      } catch (err) {
+        console.warn('GiftPass entitlement module failed:', err);
+      }
+      openPayModal();
+    });
+
+    /* Mobile tabs */
+    $$('.mobile-tab').forEach(b => {
+      b.addEventListener('click', () => setMobileTab(b.dataset.tab));
+      b.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        const next = b.dataset.tab === 'edit' ? 'preview' : 'edit';
+        setMobileTab(next);
+        const nb = $(next === 'edit' ? '#tab-edit' : '#tab-preview');
+        if (nb) nb.focus();
+      });
+    });
+    if (hadShared) {
+      const banner = $('#share-banner');
+      if (banner) banner.hidden = false;
+    }
+
+    initRevealView();
+
     window.addEventListener('beforeprint', updatePageRule);
+    window.addEventListener('pagehide', flushDraftSave);
+    window.addEventListener('beforeunload', flushDraftSave);
 
-    $$('.js-unlock').forEach(btn => btn.addEventListener('click', () => openModal(btn)));
-    if (modal) {
-      const x = $('#modal-x'), close = $('#modal-close'), clean = $('#modal-clean');
-      if (x) x.addEventListener('click', closeModal);
-      if (close) close.addEventListener('click', closeModal);
-      if (clean) clean.addEventListener('click', () => { setWatermark(false); closeModal(); });
-      modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-    }
-
-    const editorToggle = $('#editor-toggle');
-    const editorBody = $('#editor-body');
-    function setEditorOpen(open) {
-      if (!editorToggle || !editorBody) return;
-      editorToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      editorBody.dataset.collapsed = open ? 'false' : 'true';
-    }
-    if (editorToggle) editorToggle.addEventListener('click', () => {
-      const open = editorToggle.getAttribute('aria-expanded') !== 'true';
-      setEditorOpen(open);
-      requestAnimationFrame(fitPreview);
-    });
-    if (window.matchMedia('(max-width: 980px)').matches) setEditorOpen(false);
-
-    setWatermark(true);
     updatePageRule();
     render();
     fitPreview();
 
-    let raf = null;
-    window.addEventListener('resize', () => {
-      if (raf) cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => { fitPreview(); });
-    });
+    window.addEventListener('resize', requestFit);
 
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => fitPreview());
-    }
-    window.setTimeout(fitPreview, 250);
+    /* Debug / test surface */
+    window.__gp = {
+      version: VERSION,
+      template: TPL,
+      getState: () => JSON.parse(JSON.stringify(state[TPL])),
+      getStyle: () => styles[TPL],
+      getStyleId: () => styleId,
+      getScene: () => effectiveScene(),
+      getScreen: () => ({ id: screenId, w: screenW, h: screenH, cardH: cardHeight() }),
+      getMystery: () => mysteryOn,
+      setStatus: setStatus
+    };
+    try {
+      performance.mark('gp:ready');
+      window.__gpReadyAt = Math.round(performance.now());
+    } catch (e) { /* ignore */ }
   }
 
   if (document.readyState === 'loading') {

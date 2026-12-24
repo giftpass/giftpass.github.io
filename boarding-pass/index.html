@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en" data-template="boarding" data-ticket-h="440" data-mobile-tab="edit" data-view="card" data-palette="midnight" data-pattern="guilloche" data-frame="classic" data-scene="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Printable Boarding Pass Gift Template — Free | GiftPass</title>
+  <meta name="description" content="Make a printable surprise boarding pass gift in your browser. Edit the passenger, route and seat, pick a style, print or save a PDF — no uploads.">
+  <meta name="theme-color" content="#0f1420">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://giftpass.github.io/boarding-pass/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GiftPass">
+  <meta property="og:title" content="Printable Boarding Pass Gift Template — Free | GiftPass">
+  <meta property="og:description" content="Make a printable surprise boarding pass gift in your browser. Edit the passenger, route and seat, pick a style, print or save a PDF — no uploads.">
+  <meta property="og:url" content="https://giftpass.github.io/boarding-pass/">
+  <meta property="og:image" content="https://giftpass.github.io/assets/og-card.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Printable Boarding Pass Gift Template — Free | GiftPass">
+  <meta name="twitter:description" content="Make a printable surprise boarding pass gift in your browser. Edit the passenger, route and seat, pick a style, print or save a PDF — no uploads.">
+  <meta name="twitter:image" content="https://giftpass.github.io/assets/og-card.webp">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/PlayfairDisplay-700-sub.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/Jost-400-sub.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/fonts.css?v=20261224v3">
+  <link rel="stylesheet" href="/styles/ui.css?v=20261224v3">
+  <link rel="stylesheet" href="/styles/v3.css?v=20261224v3">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"GiftPass Boarding Pass Studio","url":"https://giftpass.github.io/boarding-pass/","applicationCategory":"DesignApplication","operatingSystem":"Any modern browser","browserRequirements":"Requires JavaScript. Works offline after the first load.","description":"Give someone the trip before the trip. This boarding pass studio turns a destination, date and seat into a vintage keepsake card they can hold in their hands — printed at home on US Letter or A4, or shared as a private link. Nothing you type leaves this browser. The on-screen preview is clean and free, ad-supported exports are 1× with a slim “Made with GiftPass” brand strip at the bottom; a planned one-time $2.99 unlock removes the strip and adds 3× HD PNG and vector PDF export (checkout is not connected yet). No account, no uploads — anonymous aggregate analytics only.","isPartOf":{"@type":"WebApplication","name":"GiftPass","url":"https://giftpass.github.io/"},"featureList":["Dedicated Vintage Boarding Pass template with live preview in an isolated Shadow DOM","Three card-style presets and four colour palettes for this template","Local QR code generation — offline, zero uploads","US Letter and A4 single-page print layouts, single card or folding envelope sheet","PNG and JPG export rendered in the browser on demand","Private #hash share links that exclude codes and uploaded images","Per-template draft saved only in this browser (localStorage)"]}
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this a real flight ticket?","acceptedAnswer":{"@type":"Answer","text":"No. Every boarding pass from GiftPass is a keepsake surprise gift card, not an official document. It carries the printed notice “SURPRISE GIFT VOUCHER · NOT FOR TRAVEL / ENTRY”, and the code on the stub is decorative — not scannable and not valid for travel or any booking."}},{"@type":"Question","name":"Will my personal details be uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. GiftPass runs entirely in your browser: names, dates and notes are processed on your device and saved only as a local draft in this browser. There is no account, no uploads — anonymous aggregate analytics only, counted without advertising cookies."}},{"@type":"Question","name":"Can I send the boarding pass as a link instead of printing it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose Copy Share Link and the non-secret fields on the card are encoded after the # in the URL — the part browsers never send to a server. Open the link and the same boarding pass renders on any device. Share links never include uploaded images, eSIM activation strings or gift-card codes."}},{"@type":"Question","name":"Which paper sizes and file types can I export?","acceptedAnswer":{"@type":"Answer","text":"Print or save a single-page vector PDF on US Letter or A4, with an optional folding envelope sheet, or download the card as PNG or JPG. Turn on background graphics in your print dialog for full colour."}}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://giftpass.github.io/"},{"@type":"ListItem","position":2,"name":"Templates","item":"https://giftpass.github.io/#templates"},{"@type":"ListItem","position":3,"name":"Vintage Boarding Pass","item":"https://giftpass.github.io/boarding-pass/"}]}
+  </script>
+  <!-- GA4 + Advanced Consent Mode v2 (production hostname only — no external requests on localhost/file://) -->
+  <script>
+    (function () {
+      if (location.hostname !== 'giftpass.github.io') return;
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      window.gtag = gtag;
+      var CONSENT_REGIONS = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "CH", "NO", "IS", "LI", "AD", "MC", "SM"];
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500, region: CONSENT_REGIONS });
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+      try {
+        var c = window.localStorage.getItem('giftpass.consent.v1');
+        if (c === 'granted' || c === 'denied') gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: c === 'granted' ? 'granted' : 'denied' });
+      } catch (e) {}
+      gtag('js', new Date());
+      gtag('config', 'G-ZWNTJYQL5G');
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent('G-ZWNTJYQL5G');
+      document.head.appendChild(s);
+    })();
+  </script>
+<script>
+(function(){try{var r=document.documentElement,h=+r.getAttribute('data-ticket-h')||440,mob=innerWidth<=980;if(mob&&r.dataset.mobileTab!=='preview')return;var stageW=mob?innerWidth:(innerWidth-404);var availW=Math.max(160,stageW-44);var availH=Math.max(160,innerHeight-(mob?412:355)-8);var scale=Math.max(.2,Math.min(availW/720,availH/h,1.15));r.style.setProperty('--gp-host-h',Math.round(h*scale)+'px');}catch(e){}})();
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#preview">Skip to card preview</a>
+
+  <div class="app" id="app">
+    <header class="topbar" id="topbar" data-contrast-bg="#0d121d">
+      <a class="brand" href="/" aria-label="GiftPass home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 9.5A2.5 2.5 0 0 1 6.5 7h19A2.5 2.5 0 0 1 28 9.5v3.2a2.8 2.8 0 0 0 0 5.6v4.2A2.5 2.5 0 0 1 25.5 25h-19A2.5 2.5 0 0 1 4 22.5v-4.2a2.8 2.8 0 0 0 0-5.6V9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19.5 7v18" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.2 2.6"/><path d="m8 13.5 5 2.5-5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-copy"><span class="brand-name">GiftPass</span><span class="brand-sub">Surprise Print Studio</span></span></a>
+      <p class="privacy-badge" id="privacy-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.6v6.1c0 4.6 3.1 8.5 7.5 9.8 4.4-1.3 7.5-5.2 7.5-9.8V5.6L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8.6 12 2.3 2.4 4.5-4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>100% Private · Zero uploads<span class="badge-extra"> · Works offline</span></span></p>
+      <a class="topbar-link" href="/">← All 13 templates</a>
+    </header>
+
+    <div class="mobile-tabs screen-only" role="tablist" aria-label="Edit or preview">
+      <button type="button" role="tab" class="mobile-tab is-active" id="tab-edit" data-tab="edit" aria-selected="true" aria-controls="editor-panel">Edit</button>
+      <button type="button" role="tab" class="mobile-tab" id="tab-preview" data-tab="preview" aria-selected="false" aria-controls="preview">Preview</button>
+    </div>
+
+    <div class="workspace">
+      <aside class="editor-panel" id="editor-panel" aria-label="Customize your Vintage Boarding Pass">
+        <div class="editor-head">
+          <span class="editor-head-title">Customize your card</span>
+          <span class="editor-summary" id="editor-summary">Vintage Boarding Pass · Midnight Ink · Retro Airliner</span>
+        </div>
+
+        <div class="editor-body" id="editor-body">
+          <form id="editor-form" novalidate autocomplete="off">
+            <section class="form-section form-section-intro">
+              <p class="side-intro"><b>The reveal they'll never forget.</b> Make it theirs, print it at home — nothing leaves this browser.</p>
+            </section>
+
+            <section class="form-section" aria-labelledby="sec-style">
+              <div class="section-head"><span class="step-num" aria-hidden="true">01</span><h2 id="sec-style">Pick a card design</h2></div>
+              <div class="style-block" style="margin-top:0;padding-top:0;border-top:0">
+                <div class="style-head">
+                  <span class="field-legend">Card design preset</span>
+                  <span class="style-hint">3 looks for this template</span>
+                </div>
+                <div class="style-groups" id="style-groups" role="group" aria-label="Card design preset">
+      <button type="button" class="style-chip is-active" data-style="retro" data-for="boarding" aria-pressed="true"><span class="style-swatch style-sw-retro" aria-hidden="true"></span><span class="style-copy"><b>Retro Airliner</b><small>Vintage ticket, warm stripes</small></span></button>
+      <button type="button" class="style-chip" data-style="noir" data-for="boarding" aria-pressed="false"><span class="style-swatch style-sw-noir" aria-hidden="true"></span><span class="style-copy"><b>First Class Noir</b><small>Black & gold, sharp rules</small></span></button>
+      <button type="button" class="style-chip" data-style="pastel" data-for="boarding" aria-pressed="false"><span class="style-swatch style-sw-pastel" aria-hidden="true"></span><span class="style-copy"><b>Pastel Postcard</b><small>Soft pastel, dotted card</small></span></button>
+                </div>
+              </div>
+            </section>
+
+            <section class="form-section" aria-labelledby="sec-theme">
+              <div class="section-head"><span class="step-num" aria-hidden="true">02</span><h2 id="sec-theme">Pick a style</h2><span class="style-hint section-hint">7 looks for this template</span></div>
+              <div class="sty-grid" id="style-picker" role="group" aria-label="Card style">
+                  <button type="button" class="sty-opt is-active" data-style-id="midnight" data-palette="midnight" data-pattern="guilloche" data-frame="classic" aria-pressed="true" title="Midnight Ink"><span class="sty-sw sty-sw-midnight" aria-hidden="true"></span><span class="sty-name">Midnight Ink</span></button>
+                  <button type="button" class="sty-opt" data-style-id="gold" data-palette="gold" data-pattern="stripes" data-frame="classic" aria-pressed="false" title="Gilded Cream"><span class="sty-sw sty-sw-gold" aria-hidden="true"></span><span class="sty-name">Gilded Cream</span></button>
+                  <button type="button" class="sty-opt" data-style-id="ivory" data-palette="ivory" data-pattern="linen" data-frame="classic" aria-pressed="false" title="Ivory Classic"><span class="sty-sw sty-sw-ivory" aria-hidden="true"></span><span class="sty-name">Ivory Classic</span></button>
+                  <button type="button" class="sty-opt" data-style-id="ocean" data-palette="ocean" data-pattern="stripes" data-frame="stub" aria-pressed="false" title="Dusk Ocean"><span class="sty-sw sty-sw-ocean" aria-hidden="true"></span><span class="sty-name">Dusk Ocean</span></button>
+                  <button type="button" class="sty-opt" data-style-id="forest" data-palette="forest" data-pattern="linen" data-frame="classic" aria-pressed="false" title="Velvet Forest"><span class="sty-sw sty-sw-forest" aria-hidden="true"></span><span class="sty-name">Velvet Forest</span></button>
+                  <button type="button" class="sty-opt" data-style-id="terracotta" data-palette="terracotta" data-pattern="arch" data-frame="postcard" aria-pressed="false" title="Terracotta Sunset"><span class="sty-sw sty-sw-terracotta" aria-hidden="true"></span><span class="sty-name">Terracotta Sunset</span></button>
+                  <button type="button" class="sty-opt" data-style-id="sage" data-palette="sage" data-pattern="arch" data-frame="classic" aria-pressed="false" title="Sage Garden"><span class="sty-sw sty-sw-sage" aria-hidden="true"></span><span class="sty-name">Sage Garden</span></button>
+              </div>
+            </section>
+
+            <section class="form-section" aria-labelledby="sec-scene">
+              <div class="section-head"><span class="step-num" aria-hidden="true">03</span><h2 id="sec-scene">Backdrop scene</h2></div>
+              <div class="scene-block" id="scene-block" data-scene-slot data-scene-src="">
+                <div class="style-head">
+                  <span class="field-legend">Background</span>
+                  <span class="style-hint" id="scene-name">Auto (style)</span>
+                </div>
+                <div class="scene-chips" id="scene-chips" role="group" aria-label="Backdrop scene">
+                  <button type="button" class="scene-chip is-active" data-scene="auto" aria-pressed="true">Auto</button>
+                  <button type="button" class="scene-chip" data-scene="solid" aria-pressed="false">Solid</button>
+                  <button type="button" class="scene-chip" data-scene="gradient" aria-pressed="false">Gradient</button>
+                  <button type="button" class="scene-chip" data-scene="paper" aria-pressed="false">Paper</button>
+                  <button type="button" class="scene-chip" data-scene="image" aria-pressed="false" title="Use your uploaded image or a preset scene">Image</button>
+                </div>
+                <div class="field upload-field" style="margin-top:8px">
+                  <label for="scene-upload">Scene image <span class="opt">optional — WebP / JPG / PNG</span></label>
+                  <div class="upload-row">
+                    <input id="scene-upload" class="upload-input" type="file" accept="image/*">
+                    <button type="button" class="btn btn-soft btn-clear-upload" id="scene-upload-clear" hidden>Remove image</button>
+                  </div>
+                  <p class="upload-privacy"><span class="lock-ico" aria-hidden="true">●</span> <b>Backdrop image stays 100% on your device</b> — <span id="scene-upload-status">No image chosen (built-in scenes only).</span></p>
+                </div>
+              </div>
+            </section>
+
+            <section class="form-section" aria-labelledby="sec-details">
+              <div class="section-head"><span class="step-num" aria-hidden="true">04</span><h2 id="sec-details">Write the reveal</h2></div>
+              <!-- editor form fields for the boarding template (from v2 index.html) -->
+<fieldset class="fieldset-stack template-fields" data-fields="boarding">
+                <legend class="sr-only">Boarding pass details</legend>
+                <div class="field">
+                  <label for="b-passenger">Passenger name</label>
+                  <input id="b-passenger" data-model="boarding.passenger" type="text" maxlength="26" placeholder="e.g. Sophia Bennett" spellcheck="false">
+                </div>
+                <div class="field-row">
+                  <div class="field"><label for="b-from-code">From code</label><input id="b-from-code" data-model="boarding.fromCode" type="text" maxlength="4" placeholder="JFK" spellcheck="false"></div>
+                  <div class="field"><label for="b-from-city">From city</label><input id="b-from-city" data-model="boarding.fromCity" type="text" maxlength="18" placeholder="New York" spellcheck="false"></div>
+                </div>
+                <div class="field-row">
+                  <div class="field"><label for="b-to-code">To code</label><input id="b-to-code" data-model="boarding.toCode" type="text" maxlength="4" placeholder="CDG" spellcheck="false"></div>
+                  <div class="field"><label for="b-to-city">To city</label><input id="b-to-city" data-model="boarding.toCity" type="text" maxlength="18" placeholder="Paris" spellcheck="false"></div>
+                </div>
+                <div class="field-row">
+                  <div class="field"><label for="b-date">Departure date</label><input id="b-date" data-model="boarding.depDate" type="date" value="2026-06-14"></div>
+                  <div class="field"><label for="b-flight">Flight / keepsake no.</label><input id="b-flight" data-model="boarding.flightNo" type="text" maxlength="12" placeholder="GP 0626" spellcheck="false"></div>
+                </div>
+                <div class="field-row field-row-3">
+                  <div class="field"><label for="b-seat">Seat</label><input id="b-seat" data-model="boarding.seat" type="text" maxlength="4" placeholder="1A" spellcheck="false"></div>
+                  <div class="field"><label for="b-gate">Gate</label><input id="b-gate" data-model="boarding.gate" type="text" maxlength="6" placeholder="G7" spellcheck="false"></div>
+                  <div class="field"><label for="b-from">From</label><input id="b-from" data-model="boarding.from" type="text" maxlength="20" placeholder="Alex" spellcheck="false"></div>
+                </div>
+                <div class="field">
+                  <label for="b-whisper">Whisper on the pass</label>
+                  <textarea id="b-whisper" data-model="boarding.whisper" rows="2" maxlength="96" placeholder="A tiny hint they'll read before they look up."></textarea>
+                  <div class="field-foot"><span>Printed in italics under the route.</span><span data-counter-for="b-whisper">0 / 96</span></div>
+                </div>
+              </fieldset>
+              <div class="mystery-block" id="mystery-block">
+                <label class="check-line" for="mystery-toggle"><input type="checkbox" id="mystery-toggle"><span class="check-box" aria-hidden="true"></span><span><b>Mystery Mode (“????”)</b> — print the destination as <b>???</b> and hide the real surprise inside a QR reveal link</span></label>
+                <p class="field-foot">The printed / exported card hides the destination as “???”, and the card’s QR code holds a <code>#reveal=…</code> link with the real details. That link lives in the QR code itself — nothing is sent to a server, and anyone who scans it can see the surprise. Don’t use #reveal links for eSIM codes or gift-card keys.</p>
+                <div class="mystery-actions">
+                  <button type="button" class="btn btn-soft" id="copy-reveal">Copy reveal link</button>
+                  <span class="field-foot" id="reveal-status"></span>
+                </div>
+              </div>
+              <button type="button" class="link-btn reset-link" id="reset-sample">Restore this template's sample text</button>
+            </section>
+
+            <section class="form-section" aria-labelledby="sec-paper">
+              <div class="section-head"><span class="step-num" aria-hidden="true">05</span><h2 id="sec-paper">Paper &amp; layout</h2></div>
+              <fieldset class="field plain-fieldset">
+                <legend class="field-legend">Paper size</legend>
+                <div class="seg seg-2">
+                  <label class="seg-opt"><input type="radio" name="pagesize" value="letter" checked><span><b>US Letter</b><small>8.5 × 11 in</small></span></label>
+                  <label class="seg-opt"><input type="radio" name="pagesize" value="a4"><span><b>A4</b><small>210 × 297 mm</small></span></label>
+                </div>
+              </fieldset>
+              <fieldset class="field plain-fieldset"><legend class="field-legend">Sheet layout (Print sheet view)</legend><div class="seg seg-2"><label class="seg-opt"><input type="radio" name="layout" value="single" checked><span><b>Single large card</b><small>One framed keepsake</small></span></label><label class="seg-opt"><input type="radio" name="layout" value="envelope"><span><b>Envelope sheet</b><small>Card + fold &amp; cut wrap</small></span></label></div></fieldset>
+              <fieldset class="field plain-fieldset">
+                <legend class="field-legend">About exports</legend>
+                <p class="field-foot" style="margin:0">The preview is clean. Free exports are 1× with a slim “Made with GiftPass” strip at the bottom; the one-time $2.99 unlock removes it and exports 3× HD PNG + vector PDF — checkout launches soon.</p>
+              </fieldset>
+            </section>
+
+            <p class="sidebar-fineprint" style="padding:0 22px 14px">No account. No server. This template's draft is saved only in this browser (localStorage) — <button type="button" class="link-btn" id="clear-drafts">clear saved drafts</button>. Fonts are bundled — this page works offline.</p>
+            <p class="editor-foot-link"><a class="editor-back" href="/">← All 13 templates</a></p>
+          </form>
+        </div>
+      </aside>
+
+      <main class="preview-stage" id="preview" data-contrast-bg="#0a0d15">
+        <div class="stage-head screen-only">
+          <span class="stage-title">Live card preview</span>
+          <span class="stage-hint">Every keystroke updates the card</span>
+          <div class="view-toggle" role="group" aria-label="Preview view">
+            <button type="button" class="view-btn is-active" id="view-card" data-view="card" aria-pressed="true">Card view</button>
+            <button type="button" class="view-btn" id="view-sheet" data-view="sheet" aria-pressed="false">Print sheet</button>
+          </div>
+          <span class="stage-state" id="stage-state" aria-live="polite">LIVE PREVIEW · CLEAN</span>
+        </div>
+
+        <p class="share-banner screen-only" id="share-banner" hidden>Shared card loaded from this link — edit anything to make it yours.</p>
+
+        <div class="export-bar screen-only" id="export-bar" role="group" aria-label="Share and export">
+          <button type="button" class="btn btn-primary" id="print-btn">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9M7 18H4.5V9h15v9H17M7 14h10v6.5H7V14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            Print / Save as PDF
+          </button>
+          <button type="button" class="btn btn-secondary" id="download-png">Download PNG</button>
+          <button type="button" class="btn btn-secondary" id="download-jpg">Download JPG</button>
+          <button type="button" class="btn btn-secondary" id="share-copy">Copy Share Link</button>
+          <button type="button" class="btn btn-unlock" id="unlock-btn">Remove watermark · $2.99 one-time</button>
+        </div>
+        <p class="planned-note screen-only">The preview is clean. Free Print / PDF / PNG / JPG export is <b>1×</b> with a slim “Made with GiftPass” strip at the bottom — <b>Remove watermark · $2.99 one-time</b> unlocks <b>3× HD PNG</b> and vector PDF without the strip. Checkout launches soon; no payment is taken today.</p>
+        <p class="export-status" id="export-status" role="status" aria-live="polite"></p>
+        <div class="share-box screen-only" id="share-box" hidden>
+          <label for="share-output">Share link</label>
+          <input id="share-output" type="text" readonly aria-label="Share link">
+        </div>
+
+        <div class="paper-frame" id="paper-frame">
+          <div id="paper-host" class="paper-host" role="img" aria-label="Printable Vintage Boarding Pass preview"></div>
+        </div>
+
+        <p class="stage-tip screen-only">
+          <span class="tip-dot" aria-hidden="true"></span>
+          Tip: turn on <b>Background graphics</b> in your print dialog for full colour.
+        </p>
+      </main>
+    </div>
+
+    <footer class="page-footer" data-contrast-bg="#0a0d15">
+      <div class="footer-inner">
+        <section class="footer-intro" aria-labelledby="seo-title">
+          <nav class="footer-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#templates">Templates</a> / <span>Vintage Boarding Pass</span></nav>
+          <p class="footer-kicker">FREE · NO ACCOUNT · NO UPLOADS</p>
+          <h1 class="seo-title" id="seo-title">Printable Surprise Boarding Pass Gift Template</h1>
+          <p class="footer-lead">Give someone the trip before the trip. This boarding pass studio turns a destination, date and seat into a vintage keepsake card they can hold in their hands — printed at home on US Letter or A4, or shared as a private link. Nothing you type leaves this browser.</p>
+          <ol class="how-steps">
+            <li><b>Pick a card style</b><span>Retro Airliner, First Class Noir or Pastel Postcard — then one of four palettes.</span></li>
+            <li><b>Write the reveal</b><span>Passenger name, from and to, departure date, seat, gate and a one-line whisper.</span></li>
+            <li><b>Print, save or share</b><span>One-page vector PDF, PNG or JPG — or copy a link that restores the card on their device.</span></li>
+          </ol>
+        </section>
+
+        <section class="faq-section" aria-labelledby="faq-title">
+          <h2 id="faq-title">Vintage Boarding Pass questions, answered</h2>
+          <div class="faq-grid">
+            <article class="faq-item">
+              <h3>Is this a real flight ticket?</h3>
+              <p>No. Every boarding pass from GiftPass is a keepsake surprise gift card, not an official document. It carries the printed notice “SURPRISE GIFT VOUCHER · NOT FOR TRAVEL / ENTRY”, and the code on the stub is decorative — not scannable and not valid for travel or any booking.</p>
+            </article>
+            <article class="faq-item">
+              <h3>Will my personal details be uploaded anywhere?</h3>
+              <p>No. GiftPass runs entirely in your browser: names, dates and notes are processed on your device and saved only as a local draft in this browser. There is no account, no uploads — anonymous aggregate analytics only, counted without advertising cookies.</p>
+            </article>
+            <article class="faq-item">
+              <h3>Can I send the boarding pass as a link instead of printing it?</h3>
+              <p>Yes. Choose Copy Share Link and the non-secret fields on the card are encoded after the # in the URL — the part browsers never send to a server. Open the link and the same boarding pass renders on any device. Share links never include uploaded images, eSIM activation strings or gift-card codes.</p>
+            </article>
+            <article class="faq-item">
+              <h3>Which paper sizes and file types can I export?</h3>
+              <p>Print or save a single-page vector PDF on US Letter or A4, with an optional folding envelope sheet, or download the card as PNG or JPG. Turn on background graphics in your print dialog for full colour.</p>
+            </article>
+          </div>
+        </section>
+
+        <aside class="guide-callout">
+          <p><b>Guide:</b> How to Reveal a Surprise Trip with a Printable Boarding Pass</p>
+          <a href="/guides/how-to-reveal-a-surprise-trip/">Read the guide →</a>
+        </aside>
+
+        <div class="ad-slot" data-ad-slot="template-below" aria-hidden="true"><span>Ad space · reserved</span></div>
+
+        <nav class="sibling-links" aria-label="Related templates">
+          <h2>More surprise templates</h2>
+          <div class="sibling-grid">
+            <a href="/hotel-voucher/"><b>Getaway Voucher</b><small>Hotel, spa or weekend away</small></a>
+            <a href="/esim-qr-card/"><b>eSIM QR Backup Card</b><small>Local QR · passport/wallet size</small></a>
+            <a href="/concert-ticket/"><b>Concert Reveal</b><small>Live show &amp; event ticket</small></a>
+            <a href="/greeting-card/"><b>All-Occasion Card</b><small>Thank you, congrats &amp; more</small></a>
+          </div>
+          <a class="sibling-all" href="/">Browse all 13 templates →</a>
+        </nav>
+
+        <div class="footer-bottom">
+          <span>© 2026 GiftPass · Keepable gift cards, invitations &amp; QR cards — not real tickets.</span>
+          <span class="legal-links">
+            <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
+            <button type="button" data-open-consent>Cookie preferences</button>
+          </span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- The paper sheet + card markup is rendered inside a Shadow DOM by app.js.
+       Keeping it in an inert <template> guarantees the card CSS never leaks into the editor. -->
+  <template id="paper-template">
+    <div class="paper-scaler" id="paper-scaler">
+      <article class="paper" id="paper" aria-label="Printable Vintage Boarding Pass sheet">
+<!-- shared top of the printable paper sheet (inside Shadow DOM) -->
+<header class="sheet-top" aria-hidden="true">
+                <span>GIFTPASS · SURPRISE PRINT STUDIO</span>
+                <span class="sheet-top-mid">A SURPRISE IN HAND</span>
+                <span id="sheet-size-label">US LETTER · 8.5 × 11 IN</span>
+              </header>
+
+              <div class="sheet-main">
+                <div class="ticket-stage" id="ticket-stage">
+                  <span class="crop crop-tl" aria-hidden="true"></span>
+                  <span class="crop crop-tr" aria-hidden="true"></span>
+                  <span class="crop crop-bl" aria-hidden="true"></span>
+                  <span class="crop crop-br" aria-hidden="true"></span>
+
+                  <div class="ticket-scaler" id="ticket-scaler">
+<!-- boarding card markup (rendered inside the Shadow DOM preview) -->
+<section class="ticket ticket-boarding" data-ticket="boarding" aria-label="Vintage gold surprise boarding pass preview">
+                      <div class="tk-bg" aria-hidden="true"></div>
+                      <div class="tkc-main">
+                        <header class="tkc-top">
+                          <span class="tk-brand">
+                            <svg class="tk-brand-plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3.6 9.8l6.2 2.4L12.2 20 21 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9.8 12.2 4.6-4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                            <b>GIFTPASS</b><em>SURPRISE AIR</em>
+                          </span>
+                          <span class="tk-doc"><i>Surprise</i><b>Boarding Pass</b></span>
+                        </header>
+
+                        <div class="tkc-pax">
+                          <span class="tk-label">Passenger</span>
+                          <span class="tkc-name" data-bind="boarding.passenger">Sophia Bennett</span>
+                        </div>
+
+                        <div class="tkc-route">
+                          <div class="tkc-end">
+                            <span class="tkc-code" data-bind="boarding.fromCode">JFK</span>
+                            <span class="tkc-city" data-bind="boarding.fromCity">New York</span>
+                          </div>
+                          <div class="tkc-flight-arc" aria-hidden="true">
+                            <svg viewBox="0 0 190 40"><path d="M4 31 C 48 5, 142 5, 186 31" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1.5 5" stroke-linecap="round"/><g transform="translate(102 7) rotate(58)"><path d="M0 10 21 1l-7 16-4.4-6.6L0 10Z" fill="currentColor"/></g></svg>
+                            <span>FIRST CLASS OF SURPRISE</span>
+                          </div>
+                          <div class="tkc-end tkc-end-to">
+                            <span class="tkc-code" data-bind="boarding.toCode">CDG</span>
+                            <span class="tkc-city" data-bind="boarding.toCity">Paris</span>
+                          </div>
+                        </div>
+
+                        <div class="tkc-fields">
+                          <div class="tkc-field">
+                            <span class="tk-label">Date</span>
+                            <span class="tkc-val" data-bind="boarding.depDateMain">Jun 14, 2026</span>
+                            <span class="tkc-sub" data-bind="boarding.depDay">Sunday</span>
+                          </div>
+                          <div class="tkc-field">
+                            <span class="tk-label">Flight · Keepsake</span>
+                            <span class="tkc-val" data-bind="boarding.flightNo">GP 0626</span>
+                            <span class="tkc-sub">Keepsake No. <span data-bind="boarding.serial">0626</span></span>
+                          </div>
+                          <div class="tkc-field tkc-field-sm">
+                            <span class="tk-label">Seat</span>
+                            <span class="tkc-val tkc-val-lg" data-bind="boarding.seat">1A</span>
+                          </div>
+                          <div class="tkc-field tkc-field-sm">
+                            <span class="tk-label">Gate</span>
+                            <span class="tkc-val tkc-val-lg" data-bind="boarding.gate">G7</span>
+                          </div>
+                        </div>
+
+                        <div class="tkc-whisper">
+                          <span class="tk-label">A little whisper</span>
+                          <p class="tkc-whisper-text">“<span data-bind="boarding.whisper">Pack your bags, my love — we leave Friday. ✈</span>” <span class="tkc-from" data-bind="boarding.fromLine" data-from>From: Alex</span></p>
+                        </div>
+
+                        <footer class="tk-legal"><span>SURPRISE GIFT VOUCHER · NOT FOR TRAVEL / ENTRY</span></footer>
+                      </div>
+
+                      <div class="tkc-tear" aria-hidden="true"><span>TEAR</span></div>
+
+                      <aside class="tkc-stub" aria-label="Keepsake stub">
+                        <span class="tkc-stub-no">KEEPSAKE № <b data-bind="boarding.serial">0626</b></span>
+                        <div class="tkc-qr card-code" id="qr-boarding"></div>
+                        <span class="tkc-qr-cap">DECORATIVE CODE · NOT SCANNABLE</span>
+                        <div class="tkc-stub-row">
+                          <div><span class="tk-label">Seat</span><b data-bind="boarding.seat">1A</b></div>
+                          <div><span class="tk-label">Gate</span><b data-bind="boarding.gate">G7</b></div>
+                        </div>
+                        <div class="barcode tkc-barcode" id="barcode-boarding" aria-hidden="true"></div>
+                      </aside>
+                    </section>
+<!-- shared bottom of the printable paper sheet (inside Shadow DOM) -->
+</div>
+                </div>
+
+                <p class="ticket-caption">
+                  <span class="cap-single">TRIM ON THE CORNER MARKS · KEEP ON THE SHEET OR FRAME IT</span>
+                  <span class="cap-envelope">ONE-SHEET REVEAL · CARD ON TOP · FOLDING ENVELOPE BELOW · PRINT AT 100%</span>
+                </p>
+
+                <section class="envelope-sheet" aria-label="Printable folding gift envelope template">
+                  <p class="env-instructions"><span aria-hidden="true">✂</span> CUT ALONG THE DASHED OUTLINE · SCORE &amp; FOLD ON THE DOTTED LINES · PLACE YOUR CARD FACE-DOWN ON THE CENTER PANEL</p>
+                  <div class="envelope-art">
+                    <svg viewBox="0 0 704 500" role="img" aria-label="Foldable gift envelope template with dashed cut outline and dotted fold lines">
+                      <path class="env-flap" d="M92 100 L92 50 L352 6 L612 50 L612 100 Z"/>
+                      <path class="env-flap" d="M92 400 L612 400 L556 492 L148 492 Z"/>
+                      <path class="env-flap" d="M92 100 L0 120 L0 380 L92 400 Z"/>
+                      <path class="env-flap" d="M612 100 L704 120 L704 380 L612 400 Z"/>
+                      <rect class="env-panel" x="92" y="100" width="520" height="300"/>
+                      <g class="env-fold">
+                        <line x1="92" y1="100" x2="612" y2="100"/>
+                        <line x1="92" y1="400" x2="612" y2="400"/>
+                        <line x1="92" y1="100" x2="92" y2="400"/>
+                        <line x1="612" y1="100" x2="612" y2="400"/>
+                      </g>
+                      <path class="env-cut" d="M92 100 L92 50 L352 6 L612 50 L612 100 L704 120 L704 380 L612 400 L556 492 L148 492 L92 400 L0 380 L0 120 Z"/>
+                      <g class="env-label">
+                        <text class="env-brand" x="352" y="206">GIFTPASS</text>
+                        <text class="env-kicker" x="352" y="236">GIFT ENVELOPE · ONE SURPRISE INSIDE</text>
+                        <text class="env-note" x="352" y="266">Lay your card face-down on this panel, then fold</text>
+                        <text class="env-note" x="352" y="284">the side flaps in, the bottom flap up, and seal with the point.</text>
+                        <text class="env-side" transform="translate(60 250) rotate(-90)">FOLD SIDE FLAP IN</text>
+                        <text class="env-side" transform="translate(644 250) rotate(90)">FOLD SIDE FLAP IN</text>
+                        <text class="env-flap-txt" x="352" y="70">FOLD TOP POINT DOWN</text>
+                        <text class="env-flap-txt" x="352" y="452">FOLD BOTTOM FLAP UP</text>
+                        <text class="env-serif" x="352" y="334">“The best surprises fit in a small envelope.”</text>
+                        <text class="env-url" x="352" y="374">GIFTPASS.GITHUB.IO · 100% PRIVATE</text>
+                      </g>
+                    </svg>
+                  </div>
+                </section>
+              </div>
+
+              <footer class="sheet-foot" aria-hidden="true">
+                <span>giftpass.github.io · 100% private · made in your browser</span>
+                <span id="sheet-layout-label">SINGLE FRAMED TICKET · PRINT AT 100%</span>
+              </footer>
+              <div class="sheet-brand-strip" aria-hidden="true"><span>Made with GiftPass · giftpass.github.io</span></div>
+      </article>
+    </div>
+  </template>
+
+  <noscript>
+    <p style="padding:16px;text-align:center;font-family:Georgia,serif">GiftPass builds your card live in the browser. Please enable JavaScript to customize, print and export your Vintage Boarding Pass.</p>
+  </noscript>
+
+  <div class="consent-bar" id="consent-bar" role="region" aria-label="Privacy preferences" hidden>
+    <p>GiftPass counts anonymous aggregate page views to see which templates are used — no account, no uploads. In the EEA, UK and Switzerland analytics stay off until you accept. <a href="/privacy/">Privacy policy</a></p>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-ghost" id="consent-decline">Decline</button>
+      <button type="button" class="btn btn-primary" id="consent-accept">Accept analytics</button>
+    </div>
+  </div>
+
+<div class="reveal-view" id="reveal-view" hidden>
+    <div class="reveal-stage">
+      <p class="reveal-kicker">A SURPRISE FOR YOU</p>
+      <button type="button" class="reveal-envelope" id="reveal-open" aria-label="Tap to reveal your surprise">
+        <span class="reveal-letter" aria-hidden="true"></span>
+        <span class="reveal-flap" aria-hidden="true"></span>
+        <span class="reveal-seal" aria-hidden="true">✦</span>
+        <span class="reveal-tap" id="reveal-tap">Tap to Reveal Your Surprise ✨</span>
+      </button>
+      <div class="reveal-card" id="reveal-card" hidden>
+        <p class="reveal-tpl" id="reveal-tpl"></p>
+        <h2 class="reveal-headline" id="reveal-headline" tabindex="-1"></h2>
+        <p class="reveal-sub" id="reveal-sub"></p>
+        <p class="reveal-msg" id="reveal-msg"></p>
+        <p class="reveal-from" id="reveal-from"></p>
+        <dl class="reveal-details" id="reveal-details"></dl>
+        <p class="reveal-note">This surprise was hidden in the link’s QR code itself — no server involved.</p>
+        <div class="reveal-actions">
+          <a class="btn btn-primary" href="/">Make your own →</a>
+          <a class="btn btn-ghost" href="/boarding-pass/">Back to the studio</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Honest launch-soon dialog shown by entitlement.js — no payment is taken -->
+  <div class="modal-backdrop" id="pay-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pay-title" aria-describedby="pay-desc">
+      <button type="button" class="modal-x" id="pay-x" aria-label="Close">×</button>
+      <p class="modal-eyebrow">ONE-TIME UNLOCK · NO SUBSCRIPTION · NO TIME LIMIT</p>
+      <h2 id="pay-title">Remove watermark · $2.99 one-time</h2>
+      <p class="modal-lead" id="pay-desc">Payment checkout launching soon — watermark preview is free right now</p>
+      <ul class="modal-list">
+        <li>One-time $2.99 — not a subscription, no time limit</li>
+        <li>Removes the “Made with GiftPass” strip and unlocks 3× HD PNG + vector PDF (text layer) export</li>
+        <li>Checkout (Creem / Stripe, with a signed unlock code) is not connected yet — no payment is taken today</li>
+      </ul>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="pay-close">Keep the free version (1× + brand strip)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js?v=20261224v3"></script>
+  <script src="/consent.js?v=20261224v3"></script>
+</body>
+</html>

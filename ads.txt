@@ -1,0 +1,8 @@
+# GiftPass — ads.txt (IAB Tech Lab spec: https://iabtechlab.com/ads-txt/)
+#
+# No advertising network is connected yet. This file intentionally contains no
+# active seller record. Before enabling Google AdSense (which powers the free,
+# ad-supported tier), replace the placeholder line below with the real publisher
+# ID issued in your AdSense account and remove the leading "#":
+#
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

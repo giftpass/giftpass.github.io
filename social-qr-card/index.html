@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" data-template="social" data-ticket-h="440" data-mobile-tab="edit" data-view="card" data-palette="midnight" data-pattern="guilloche" data-frame="classic" data-scene="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Printable Social Profile QR Card &amp; Table Tent | GiftPass</title>
+  <meta name="description" content="Create a printable social profile QR card or mini table tent in your browser. Enter your handle and full https link — the QR is generated locally, offline.">
+  <meta name="theme-color" content="#0f1420">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://giftpass.github.io/social-qr-card/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GiftPass">
+  <meta property="og:title" content="Printable Social Profile QR Card &amp; Table Tent | GiftPass">
+  <meta property="og:description" content="Create a printable social profile QR card or mini table tent in your browser. Enter your handle and full https link — the QR is generated locally, offline.">
+  <meta property="og:url" content="https://giftpass.github.io/social-qr-card/">
+  <meta property="og:image" content="https://giftpass.github.io/assets/og-card.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Printable Social Profile QR Card &amp; Table Tent | GiftPass">
+  <meta name="twitter:description" content="Create a printable social profile QR card or mini table tent in your browser. Enter your handle and full https link — the QR is generated locally, offline.">
+  <meta name="twitter:image" content="https://giftpass.github.io/assets/og-card.webp">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/PlayfairDisplay-700-sub.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/Jost-400-sub.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/fonts.css?v=20261224v3">
+  <link rel="stylesheet" href="/styles/ui.css?v=20261224v3">
+  <link rel="stylesheet" href="/styles/v3.css?v=20261224v3">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"GiftPass Social QR Card Studio","url":"https://giftpass.github.io/social-qr-card/","applicationCategory":"DesignApplication","operatingSystem":"Any modern browser","browserRequirements":"Requires JavaScript. Works offline after the first load.","description":"Turn a handle into something to hand over. Pick the platform, type your handle and a full https link, and print a wallet card or a fold-up table tent with a real, locally generated QR code. The on-screen preview is clean and free, ad-supported exports are 1× with a slim “Made with GiftPass” brand strip at the bottom; a planned one-time $2.99 unlock removes the strip and adds 3× HD PNG and vector PDF export (checkout is not connected yet). No account, no uploads — anonymous aggregate analytics only.","isPartOf":{"@type":"WebApplication","name":"GiftPass","url":"https://giftpass.github.io/"},"featureList":["Dedicated Social Profile QR Card template with live preview in an isolated Shadow DOM","Three card-style presets and four colour palettes for this template","Local QR code generation — offline, zero uploads","US Letter and A4 single-page print layouts, single card or folding envelope sheet","PNG and JPG export rendered in the browser on demand","Private #hash share links that exclude codes and uploaded images","Per-template draft saved only in this browser (localStorage)"]}
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why doesn't my handle show a QR code?","acceptedAnswer":{"@type":"Answer","text":"Only a full http:// or https:// link becomes a QR code — a bare handle like @yourname is not a web address. Add the complete profile URL and a local QR code appears; anything else shows a placeholder instead of a broken code."}},{"@type":"Question","name":"What is the mini table tent format?","acceptedAnswer":{"@type":"Answer","text":"It is a fold-up card with two faces: the front shows your profile and QR, and the back is printed upside-down so the tent reads correctly from both sides of a table. Fold along the dashed line."}},{"@type":"Question","name":"Is my profile data private?","acceptedAnswer":{"@type":"Answer","text":"Yes. The QR code is generated offline by a built-in encoder — no QR service and no network request. There is no account, no uploads — anonymous aggregate analytics only, counted without advertising cookies."}},{"@type":"Question","name":"Can I share the card as a link?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose Copy Share Link to encode the card's non-secret fields after the # in the URL, so the same card renders on another device without printing. The QR is regenerated locally from the link you entered."}}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://giftpass.github.io/"},{"@type":"ListItem","position":2,"name":"Templates","item":"https://giftpass.github.io/#templates"},{"@type":"ListItem","position":3,"name":"Social Profile QR Card","item":"https://giftpass.github.io/social-qr-card/"}]}
+  </script>
+  <!-- GA4 + Advanced Consent Mode v2 (production hostname only — no external requests on localhost/file://) -->
+  <script>
+    (function () {
+      if (location.hostname !== 'giftpass.github.io') return;
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      window.gtag = gtag;
+      var CONSENT_REGIONS = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "CH", "NO", "IS", "LI", "AD", "MC", "SM"];
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500, region: CONSENT_REGIONS });
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+      try {
+        var c = window.localStorage.getItem('giftpass.consent.v1');
+        if (c === 'granted' || c === 'denied') gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: c === 'granted' ? 'granted' : 'denied' });
+      } catch (e) {}
+      gtag('js', new Date());
+      gtag('config', 'G-ZWNTJYQL5G');
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent('G-ZWNTJYQL5G');
+      document.head.appendChild(s);
+    })();
+  </script>
+<script>
+(function(){try{var r=document.documentElement,h=+r.getAttribute('data-ticket-h')||440,mob=innerWidth<=980;if(mob&&r.dataset.mobileTab!=='preview')return;var stageW=mob?innerWidth:(innerWidth-404);var availW=Math.max(160,stageW-44);var availH=Math.max(160,innerHeight-(mob?412:355)-8);var scale=Math.max(.2,Math.min(availW/720,availH/h,1.15));r.style.setProperty('--gp-host-h',Math.round(h*scale)+'px');}catch(e){}})();
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#preview">Skip to card preview</a>
+
+  <div class="app" id="app">
+    <header class="topbar" id="topbar" data-contrast-bg="#0d121d">
+      <a class="brand" href="/" aria-label="GiftPass home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 9.5A2.5 2.5 0 0 1 6.5 7h19A2.5 2.5 0 0 1 28 9.5v3.2a2.8 2.8 0 0 0 0 5.6v4.2A2.5 2.5 0 0 1 25.5 25h-19A2.5 2.5 0 0 1 4 22.5v-4.2a2.8 2.8 0 0 0 0-5.6V9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19.5 7v18" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.2 2.6"/><path d="m8 13.5 5 2.5-5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-copy"><span class="brand-name">GiftPass</span><span class="brand-sub">Surprise Print Studio</span></span></a>
+      <p class="privacy-badge" id="privacy-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.6v6.1c0 4.6 3.1 8.5 7.5 9.8 4.4-1.3 7.5-5.2 7.5-9.8V5.6L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8.6 12 2.3 2.4 4.5-4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>100% Private · Zero uploads<span class="badge-extra"> · Works offline</span></span></p>
+      <a class="topbar-link" href="/">← All 13 templates</a>
+    </header>
+
+    <div class="mobile-tabs screen-only" role="tablist" aria-label="Edit or preview">
+      <button type="button" role="tab" class="mobile-tab is-active" id="tab-edit" data-tab="edit" aria-selected="true" aria-controls="editor-panel">Edit</button>
+      <button type="button" role="tab" class="mobile-tab" id="tab-preview" data-tab="preview" aria-selected="false" aria-controls="preview">Preview</button>
+    </div>
+
+    <div class="workspace">
+      <aside class="editor-panel" id="editor-panel" aria-label="Customize your Social Profile QR Card">
+        <div class="editor-head">
+          <span class="editor-head-title">Customize your card</span>
+          <span class="editor-summary" id="editor-summary">Social Profile QR Card · Coral Pop · Clean Swiss</span>
+        </div>
+
+        <div class="editor-body" id="editor-body">
+          <form id="editor-form" novalidate autocomplete="off">
+            <section class="form-section form-section-intro">
+              <p class="side-intro"><b>The reveal they'll never forget.</b> Make it theirs, print it at home — nothing leaves this browser.</p>
+            </section>
+
+            <section class="form-section" aria-labelledby="sec-style">
+              <div class="section-head"><span class="step-num" aria-hidden="true">01</span><h2 id="sec-style">Pick a card design</h2></div>
+              <div class="style-block" style="margin-top:0;padding-top:0;border-top:0">
+                <div class="style-head">
+                  <span class="field-legend">Card design preset</span>
+                  <span class="style-hint">3 looks for this template</span>
+                </div>
+                <div class="style-groups" id="style-groups" role="group" aria-label="Card design preset">
+      <button type="button" class="style-chip is-active" data-style="swiss" data-for="social" aria-pressed="true"><span class="style-swatch style-sw-swiss" aria-hidden="true"></span><span class="style-copy"><b>Clean Swiss</b><small>White grid, bold accents</small></span></button>
+      <button type="button" class="style-chip" data-style="tech" data-for="social" aria-pressed="false"><span class="style-swatch style-sw-tech" aria-hidden="true"></span><span class="style-copy"><b>Dark Tech</b><small>Dark grid, cyan glow</small></span></button>
+      <button type="button" class="style-chip" data-style="passport" data-for="social" aria-pressed="false"><span class="style-swatch style-sw-passport" aria-hidden="true"></span><span class="style-copy"><b>Passport Stamp</b><small>Travel stamp, deep ink</small></span></button>
+                </div>
+              </div>
+            </section>
+
+            <section class="form-section" aria-labelledby="sec-theme">
+              <div class="section-head"><span class="step-num" aria-hidden="true">02</span><h2 id="sec-theme">Pick a style</h2><span class="style-hint section-hint">7 looks for this template</span></div>
+              <div class="sty-grid" id="style-picker" role="group" aria-label="Card style">
+                  <button type="button" class="sty-opt is-active" data-style-id="coral" data-palette="coral" data-pattern="confetti" data-frame="editorial" aria-pressed="true" title="Coral Pop"><span class="sty-sw sty-sw-coral" aria-hidden="true"></span><span class="sty-name">Coral Pop</span></button>
+                  <button type="button" class="sty-opt" data-style-id="midnight" data-palette="midnight" data-pattern="guilloche" data-frame="classic" aria-pressed="false" title="Midnight Ink"><span class="sty-sw sty-sw-midnight" aria-hidden="true"></span><span class="sty-name">Midnight Ink</span></button>
+                  <button type="button" class="sty-opt" data-style-id="lavender" data-palette="lavender" data-pattern="dots" data-frame="postcard" aria-pressed="false" title="Soft Lavender"><span class="sty-sw sty-sw-lavender" aria-hidden="true"></span><span class="sty-name">Soft Lavender</span></button>
+                  <button type="button" class="sty-opt" data-style-id="ocean" data-palette="ocean" data-pattern="stripes" data-frame="stub" aria-pressed="false" title="Dusk Ocean"><span class="sty-sw sty-sw-ocean" aria-hidden="true"></span><span class="sty-name">Dusk Ocean</span></button>
+                  <button type="button" class="sty-opt" data-style-id="gold" data-palette="gold" data-pattern="stripes" data-frame="classic" aria-pressed="false" title="Gilded Cream"><span class="sty-sw sty-sw-gold" aria-hidden="true"></span><span class="sty-name">Gilded Cream</span></button>
+                  <button type="button" class="sty-opt" data-style-id="rose" data-palette="rose" data-pattern="dots" data-frame="postcard" aria-pressed="false" title="Rose Champagne"><span class="sty-sw sty-sw-rose" aria-hidden="true"></span><span class="sty-name">Rose Champagne</span></button>
+                  <button type="button" class="sty-opt" data-style-id="slate" data-palette="slate" data-pattern="grid" data-frame="editorial" aria-pressed="false" title="Cool Slate"><span class="sty-sw sty-sw-slate" aria-hidden="true"></span><span class="sty-name">Cool Slate</span></button>
+              </div>
+            </section>
+
+            <section class="form-section" aria-labelledby="sec-scene">
+              <div class="section-head"><span class="step-num" aria-hidden="true">03</span><h2 id="sec-scene">Backdrop scene</h2></div>
+              <div class="scene-block" id="scene-block" data-scene-slot data-scene-src="">
+                <div class="style-head">
+                  <span class="field-legend">Background</span>
+                  <span class="style-hint" id="scene-name">Auto (style)</span>
+                </div>
+                <div class="scene-chips" id="scene-chips" role="group" aria-label="Backdrop scene">
+                  <button type="button" class="scene-chip is-active" data-scene="auto" aria-pressed="true">Auto</button>
+                  <button type="button" class="scene-chip" data-scene="solid" aria-pressed="false">Solid</button>
+                  <button type="button" class="scene-chip" data-scene="gradient" aria-pressed="false">Gradient</button>
+                  <button type="button" class="scene-chip" data-scene="paper" aria-pressed="false">Paper</button>
+                  <button type="button" class="scene-chip" data-scene="image" aria-pressed="false" title="Use your uploaded image or a preset scene">Image</button>
+                </div>
+                <div class="field upload-field" style="margin-top:8px">
+                  <label for="scene-upload">Scene image <span class="opt">optional — WebP / JPG / PNG</span></label>
+                  <div class="upload-row">
+                    <input id="scene-upload" class="upload-input" type="file" accept="image/*">
+                    <button type="button" class="btn btn-soft btn-clear-upload" id="scene-upload-clear" hidden>Remove image</button>
+                  </div>
+                  <p class="upload-privacy"><span class="lock-ico" aria-hidden="true">●</span> <b>Backdrop image stays 100% on your device</b> — <span id="scene-upload-status">No image chosen (built-in scenes only).</span></p>
+                </div>
+              </div>
+            </section>
+
+            <section class="form-section" aria-labelledby="sec-details">
+              <div class="section-head"><span class="step-num" aria-hidden="true">04</span><h2 id="sec-details">Write the reveal</h2></div>
+              <!-- editor form fields for the social template (from v2 index.html) -->
+<fieldset class="fieldset-stack template-fields" data-fields="social">
+                <legend class="sr-only">Social profile QR card details</legend>
+                <div class="field-row">
+                  <div class="field"><label for="so-platform">Platform</label>
+                    <select id="so-platform" data-model="social.platform">
+                      <option value="instagram">Instagram</option>
+                      <option value="tiktok">TikTok</option>
+                      <option value="youtube">YouTube</option>
+                      <option value="threads">Threads</option>
+                      <option value="x">X</option>
+                      <option value="whatsapp">WhatsApp</option>
+                      <option value="linkedin">LinkedIn</option>
+                      <option value="custom">Custom Link</option>
+                    </select>
+                  </div>
+                  <div class="field"><label for="so-handle">Handle</label><input id="so-handle" data-model="social.handle" type="text" maxlength="26" placeholder="@yourname" spellcheck="false"></div>
+                </div>
+                <div class="field">
+                  <label for="so-nickname">Display name</label>
+                  <input id="so-nickname" data-model="social.nickname" type="text" maxlength="26" placeholder="GiftPass Studio" spellcheck="false">
+                </div>
+                <div class="field">
+                  <label for="so-bio">One-line bio</label>
+                  <textarea id="so-bio" data-model="social.bio" rows="2" maxlength="90" placeholder="Printable surprises &amp; little celebrations."></textarea>
+                  <div class="field-foot"><span>Printed under your handle.</span><span data-counter-for="so-bio">0 / 90</span></div>
+                </div>
+                <div class="field">
+                  <label for="so-url">Full profile link <span class="opt">https://…</span></label>
+                  <input id="so-url" data-model="social.url" type="url" inputmode="url" maxlength="160" placeholder="https://instagram.com/yourname" spellcheck="false" autocapitalize="off">
+                  <div class="field-foot"><span id="so-url-hint">Only http:// and https:// links become a QR code — generated locally.</span></div>
+                </div>
+                <fieldset class="field plain-fieldset">
+                  <legend class="field-legend">Card format</legend>
+                  <div class="seg seg-2">
+                    <label class="seg-opt"><input type="radio" name="socialformat" data-model="social.format" value="card" checked><span><b>Wallet / Business Card</b><small>Hand it over, keep in wallet</small></span></label>
+                    <label class="seg-opt"><input type="radio" name="socialformat" data-model="social.format" value="tent"><span><b>Mini Table Tent</b><small>Fold &amp; stand on a table</small></span></label>
+                  </div>
+                </fieldset>
+              </fieldset>
+              
+              <button type="button" class="link-btn reset-link" id="reset-sample">Restore this template's sample text</button>
+            </section>
+
+            <section class="form-section" aria-labelledby="sec-paper">
+              <div class="section-head"><span class="step-num" aria-hidden="true">05</span><h2 id="sec-paper">Paper &amp; layout</h2></div>
+              <fieldset class="field plain-fieldset">
+                <legend class="field-legend">Paper size</legend>
+                <div class="seg seg-2">
+                  <label class="seg-opt"><input type="radio" name="pagesize" value="letter" checked><span><b>US Letter</b><small>8.5 × 11 in</small></span></label>
+                  <label class="seg-opt"><input type="radio" name="pagesize" value="a4"><span><b>A4</b><small>210 × 297 mm</small></span></label>
+                </div>
+              </fieldset>
+              <fieldset class="field plain-fieldset"><legend class="field-legend">Sheet layout (Print sheet view)</legend><div class="seg seg-2"><label class="seg-opt"><input type="radio" name="layout" value="single" checked><span><b>Single large card</b><small>One framed keepsake</small></span></label><label class="seg-opt"><input type="radio" name="layout" value="envelope"><span><b>Envelope sheet</b><small>Card + fold &amp; cut wrap</small></span></label></div></fieldset>
+              <fieldset class="field plain-fieldset">
+                <legend class="field-legend">About exports</legend>
+                <p class="field-foot" style="margin:0">The preview is clean. Free exports are 1× with a slim “Made with GiftPass” strip at the bottom; the one-time $2.99 unlock removes it and exports 3× HD PNG + vector PDF — checkout launches soon.</p>
+              </fieldset>
+            </section>
+
+            <p class="sidebar-fineprint" style="padding:0 22px 14px">No account. No server. This template's draft is saved only in this browser (localStorage) — <button type="button" class="link-btn" id="clear-drafts">clear saved drafts</button>. Fonts are bundled — this page works offline.</p>
+            <p class="editor-foot-link"><a class="editor-back" href="/">← All 13 templates</a></p>
+          </form>
+        </div>
+      </aside>
+
+      <main class="preview-stage" id="preview" data-contrast-bg="#0a0d15">
+        <div class="stage-head screen-only">
+          <span class="stage-title">Live card preview</span>
+          <span class="stage-hint">Every keystroke updates the card</span>
+          <div class="view-toggle" role="group" aria-label="Preview view">
+            <button type="button" class="view-btn is-active" id="view-card" data-view="card" aria-pressed="true">Card view</button>
+            <button type="button" class="view-btn" id="view-sheet" data-view="sheet" aria-pressed="false">Print sheet</button>
+          </div>
+          <span class="stage-state" id="stage-state" aria-live="polite">LIVE PREVIEW · CLEAN</span>
+        </div>
+
+        <p class="share-banner screen-only" id="share-banner" hidden>Shared card loaded from this link — edit anything to make it yours.</p>
+
+        <div class="export-bar screen-only" id="export-bar" role="group" aria-label="Share and export">
+          <button type="button" class="btn btn-primary" id="print-btn">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9M7 18H4.5V9h15v9H17M7 14h10v6.5H7V14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            Print / Save as PDF
+          </button>
+          <button type="button" class="btn btn-secondary" id="download-png">Download PNG</button>
+          <button type="button" class="btn btn-secondary" id="download-jpg">Download JPG</button>
+          <button type="button" class="btn btn-secondary" id="share-copy">Copy Share Link</button>
+          <button type="button" class="btn btn-unlock" id="unlock-btn">Remove watermark · $2.99 one-time</button>
+        </div>
+        <p class="planned-note screen-only">The preview is clean. Free Print / PDF / PNG / JPG export is <b>1×</b> with a slim “Made with GiftPass” strip at the bottom — <b>Remove watermark · $2.99 one-time</b> unlocks <b>3× HD PNG</b> and vector PDF without the strip. Checkout launches soon; no payment is taken today.</p>
+        <p class="export-status" id="export-status" role="status" aria-live="polite"></p>
+        <div class="share-box screen-only" id="share-box" hidden>
+          <label for="share-output">Share link</label>
+          <input id="share-output" type="text" readonly aria-label="Share link">
+        </div>
+
+        <div class="paper-frame" id="paper-frame">
+          <div id="paper-host" class="paper-host" role="img" aria-label="Printable Social Profile QR Card preview"></div>
+        </div>
+
+        <p class="stage-tip screen-only">
+          <span class="tip-dot" aria-hidden="true"></span>
+          Tip: turn on <b>Background graphics</b> in your print dialog for full colour.
+        </p>
+      </main>
+    </div>
+
+    <footer class="page-footer" data-contrast-bg="#0a0d15">
+      <div class="footer-inner">
+        <section class="footer-intro" aria-labelledby="seo-title">
+          <nav class="footer-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#templates">Templates</a> / <span>Social Profile QR Card</span></nav>
+          <p class="footer-kicker">FREE · NO ACCOUNT · NO UPLOADS</p>
+          <h1 class="seo-title" id="seo-title">Printable Social Profile QR Card &amp; Mini Table Tent</h1>
+          <p class="footer-lead">Turn a handle into something to hand over. Pick the platform, type your handle and a full https link, and print a wallet card or a fold-up table tent with a real, locally generated QR code.</p>
+          <ol class="how-steps">
+            <li><b>Pick a card style</b><span>Clean Swiss, Dark Tech or Passport Stamp — with any of the four palettes.</span></li>
+            <li><b>Write your profile</b><span>Platform, handle, display name, one-line bio and a full http(s) profile link.</span></li>
+            <li><b>Choose card or table tent</b><span>Export a vector PDF, PNG or JPG — the QR is drawn offline in your browser.</span></li>
+          </ol>
+        </section>
+
+        <section class="faq-section" aria-labelledby="faq-title">
+          <h2 id="faq-title">Social Profile QR Card questions, answered</h2>
+          <div class="faq-grid">
+            <article class="faq-item">
+              <h3>Why doesn't my handle show a QR code?</h3>
+              <p>Only a full http:// or https:// link becomes a QR code — a bare handle like @yourname is not a web address. Add the complete profile URL and a local QR code appears; anything else shows a placeholder instead of a broken code.</p>
+            </article>
+            <article class="faq-item">
+              <h3>What is the mini table tent format?</h3>
+              <p>It is a fold-up card with two faces: the front shows your profile and QR, and the back is printed upside-down so the tent reads correctly from both sides of a table. Fold along the dashed line.</p>
+            </article>
+            <article class="faq-item">
+              <h3>Is my profile data private?</h3>
+              <p>Yes. The QR code is generated offline by a built-in encoder — no QR service and no network request. There is no account, no uploads — anonymous aggregate analytics only, counted without advertising cookies.</p>
+            </article>
+            <article class="faq-item">
+              <h3>Can I share the card as a link?</h3>
+              <p>Yes. Choose Copy Share Link to encode the card's non-secret fields after the # in the URL, so the same card renders on another device without printing. The QR is regenerated locally from the link you entered.</p>
+            </article>
+          </div>
+        </section>
+
+
+
+        <div class="ad-slot" data-ad-slot="template-below" aria-hidden="true"><span>Ad space · reserved</span></div>
+
+        <nav class="sibling-links" aria-label="Related templates">
+          <h2>More surprise templates</h2>
+          <div class="sibling-grid">
+            <a href="/esim-qr-card/"><b>eSIM QR Backup Card</b><small>Local QR · passport/wallet size</small></a>
+            <a href="/sticker-gift-card/"><b>Sticker Pack Gift Card</b><small>Chat stickers &amp; emoji packs</small></a>
+            <a href="/greeting-card/"><b>All-Occasion Card</b><small>Thank you, congrats &amp; more</small></a>
+            <a href="/gift-card/"><b>Digital Gift Card</b><small>Subscription, key &amp; code</small></a>
+          </div>
+          <a class="sibling-all" href="/">Browse all 13 templates →</a>
+        </nav>
+
+        <div class="footer-bottom">
+          <span>© 2026 GiftPass · Keepable gift cards, invitations &amp; QR cards — not real tickets.</span>
+          <span class="legal-links">
+            <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
+            <button type="button" data-open-consent>Cookie preferences</button>
+          </span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- The paper sheet + card markup is rendered inside a Shadow DOM by app.js.
+       Keeping it in an inert <template> guarantees the card CSS never leaks into the editor. -->
+  <template id="paper-template">
+    <div class="paper-scaler" id="paper-scaler">
+      <article class="paper" id="paper" aria-label="Printable Social Profile QR Card sheet">
+<!-- shared top of the printable paper sheet (inside Shadow DOM) -->
+<header class="sheet-top" aria-hidden="true">
+                <span>GIFTPASS · SURPRISE PRINT STUDIO</span>
+                <span class="sheet-top-mid">A SURPRISE IN HAND</span>
+                <span id="sheet-size-label">US LETTER · 8.5 × 11 IN</span>
+              </header>
+
+              <div class="sheet-main">
+                <div class="ticket-stage" id="ticket-stage">
+                  <span class="crop crop-tl" aria-hidden="true"></span>
+                  <span class="crop crop-tr" aria-hidden="true"></span>
+                  <span class="crop crop-bl" aria-hidden="true"></span>
+                  <span class="crop crop-br" aria-hidden="true"></span>
+
+                  <div class="ticket-scaler" id="ticket-scaler">
+<!-- social card markup (rendered inside the Shadow DOM preview) -->
+<section class="ticket ticket-social" data-ticket="social" aria-label="Social profile QR card preview">
+                      <div class="tk-bg" aria-hidden="true"></div>
+                      <div class="ts-card">
+                        <div class="ts-info">
+                          <span class="ts-platform"><i class="ts-dot" aria-hidden="true"></i><span data-bind="social.platformLabel">Instagram</span> · PROFILE</span>
+                          <h2 class="ts-name" data-bind="social.nickname">GiftPass Studio</h2>
+                          <span class="ts-handle" data-bind="social.handle">@giftpass.demo</span>
+                          <p class="ts-bio" data-bind="social.bio">Printable surprises &amp; little celebrations — made in your browser.</p>
+                          <span class="ts-url" data-bind="social.urlDisplay">instagram.com/giftpass.demo</span>
+                        </div>
+                        <div class="ts-qr-wrap">
+                          <div class="ts-qr card-code js-social-qr" role="img" aria-label="Social profile QR code generated on this device"></div>
+                          <div class="ts-qr-empty js-social-empty" hidden><span>Enter a full<br>https:// link</span></div>
+                          <span class="ts-scan">SCAN TO OPEN PROFILE</span>
+                        </div>
+                        <footer class="tk-legal ts-legal"><span>Personal Social Card · Generated locally in your browser</span></footer>
+                      </div>
+                      <div class="ts-tent">
+                        <div class="ts-face ts-face-front">
+                          <div class="ts-qr-wrap ts-qr-sm">
+                            <div class="ts-qr card-code js-social-qr" role="img" aria-label="Social profile QR code, front of table tent"></div>
+                            <div class="ts-qr-empty js-social-empty" hidden><span>Enter a full<br>https:// link</span></div>
+                          </div>
+                          <div class="ts-face-copy">
+                            <span class="ts-platform"><i class="ts-dot" aria-hidden="true"></i><span data-bind="social.platformLabel">Instagram</span> · PROFILE</span>
+                            <span class="ts-face-name" data-bind="social.nickname">GiftPass Studio</span>
+                            <span class="ts-face-handle" data-bind="social.handle">@giftpass.demo</span>
+                            <p class="ts-face-bio" data-bind="social.bio">Printable surprises &amp; little celebrations — made in your browser.</p>
+                          </div>
+                          <span class="ts-scan ts-scan-side">SCAN TO OPEN PROFILE</span>
+                          <footer class="tk-legal ts-legal"><span>Personal Social Card · Generated locally in your browser</span></footer>
+                        </div>
+                        <div class="ts-fold-line" aria-hidden="true"><span>FOLD HERE · TABLE TENT</span></div>
+                        <div class="ts-face ts-face-back">
+                          <div class="ts-qr-wrap ts-qr-sm">
+                            <div class="ts-qr card-code js-social-qr" role="img" aria-label="Social profile QR code, back of table tent"></div>
+                            <div class="ts-qr-empty js-social-empty" hidden><span>Enter a full<br>https:// link</span></div>
+                          </div>
+                          <div class="ts-face-copy">
+                            <span class="ts-platform"><i class="ts-dot" aria-hidden="true"></i><span data-bind="social.platformLabel">Instagram</span> · PROFILE</span>
+                            <span class="ts-face-name" data-bind="social.nickname">GiftPass Studio</span>
+                            <span class="ts-face-handle" data-bind="social.handle">@giftpass.demo</span>
+                            <p class="ts-face-bio" data-bind="social.bio">Printable surprises &amp; little celebrations — made in your browser.</p>
+                          </div>
+                          <span class="ts-scan ts-scan-side">SCAN TO OPEN PROFILE</span>
+                          <footer class="tk-legal ts-legal"><span>Personal Social Card · Generated locally in your browser</span></footer>
+                        </div>
+                      </div>
+                    </section>
+<!-- shared bottom of the printable paper sheet (inside Shadow DOM) -->
+</div>
+                </div>
+
+                <p class="ticket-caption">
+                  <span class="cap-single">TRIM ON THE CORNER MARKS · KEEP ON THE SHEET OR FRAME IT</span>
+                  <span class="cap-envelope">ONE-SHEET REVEAL · CARD ON TOP · FOLDING ENVELOPE BELOW · PRINT AT 100%</span>
+                </p>
+
+                <section class="envelope-sheet" aria-label="Printable folding gift envelope template">
+                  <p class="env-instructions"><span aria-hidden="true">✂</span> CUT ALONG THE DASHED OUTLINE · SCORE &amp; FOLD ON THE DOTTED LINES · PLACE YOUR CARD FACE-DOWN ON THE CENTER PANEL</p>
+                  <div class="envelope-art">
+                    <svg viewBox="0 0 704 500" role="img" aria-label="Foldable gift envelope template with dashed cut outline and dotted fold lines">
+                      <path class="env-flap" d="M92 100 L92 50 L352 6 L612 50 L612 100 Z"/>
+                      <path class="env-flap" d="M92 400 L612 400 L556 492 L148 492 Z"/>
+                      <path class="env-flap" d="M92 100 L0 120 L0 380 L92 400 Z"/>
+                      <path class="env-flap" d="M612 100 L704 120 L704 380 L612 400 Z"/>
+                      <rect class="env-panel" x="92" y="100" width="520" height="300"/>
+                      <g class="env-fold">
+                        <line x1="92" y1="100" x2="612" y2="100"/>
+                        <line x1="92" y1="400" x2="612" y2="400"/>
+                        <line x1="92" y1="100" x2="92" y2="400"/>
+                        <line x1="612" y1="100" x2="612" y2="400"/>
+                      </g>
+                      <path class="env-cut" d="M92 100 L92 50 L352 6 L612 50 L612 100 L704 120 L704 380 L612 400 L556 492 L148 492 L92 400 L0 380 L0 120 Z"/>
+                      <g class="env-label">
+                        <text class="env-brand" x="352" y="206">GIFTPASS</text>
+                        <text class="env-kicker" x="352" y="236">GIFT ENVELOPE · ONE SURPRISE INSIDE</text>
+                        <text class="env-note" x="352" y="266">Lay your card face-down on this panel, then fold</text>
+                        <text class="env-note" x="352" y="284">the side flaps in, the bottom flap up, and seal with the point.</text>
+                        <text class="env-side" transform="translate(60 250) rotate(-90)">FOLD SIDE FLAP IN</text>
+                        <text class="env-side" transform="translate(644 250) rotate(90)">FOLD SIDE FLAP IN</text>
+                        <text class="env-flap-txt" x="352" y="70">FOLD TOP POINT DOWN</text>
+                        <text class="env-flap-txt" x="352" y="452">FOLD BOTTOM FLAP UP</text>
+                        <text class="env-serif" x="352" y="334">“The best surprises fit in a small envelope.”</text>
+                        <text class="env-url" x="352" y="374">GIFTPASS.GITHUB.IO · 100% PRIVATE</text>
+                      </g>
+                    </svg>
+                  </div>
+                </section>
+              </div>
+
+              <footer class="sheet-foot" aria-hidden="true">
+                <span>giftpass.github.io · 100% private · made in your browser</span>
+                <span id="sheet-layout-label">SINGLE FRAMED TICKET · PRINT AT 100%</span>
+              </footer>
+              <div class="sheet-brand-strip" aria-hidden="true"><span>Made with GiftPass · giftpass.github.io</span></div>
+      </article>
+    </div>
+  </template>
+
+  <noscript>
+    <p style="padding:16px;text-align:center;font-family:Georgia,serif">GiftPass builds your card live in the browser. Please enable JavaScript to customize, print and export your Social Profile QR Card.</p>
+  </noscript>
+
+  <div class="consent-bar" id="consent-bar" role="region" aria-label="Privacy preferences" hidden>
+    <p>GiftPass counts anonymous aggregate page views to see which templates are used — no account, no uploads. In the EEA, UK and Switzerland analytics stay off until you accept. <a href="/privacy/">Privacy policy</a></p>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-ghost" id="consent-decline">Decline</button>
+      <button type="button" class="btn btn-primary" id="consent-accept">Accept analytics</button>
+    </div>
+  </div>
+
+
+
+  <!-- Honest launch-soon dialog shown by entitlement.js — no payment is taken -->
+  <div class="modal-backdrop" id="pay-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pay-title" aria-describedby="pay-desc">
+      <button type="button" class="modal-x" id="pay-x" aria-label="Close">×</button>
+      <p class="modal-eyebrow">ONE-TIME UNLOCK · NO SUBSCRIPTION · NO TIME LIMIT</p>
+      <h2 id="pay-title">Remove watermark · $2.99 one-time</h2>
+      <p class="modal-lead" id="pay-desc">Payment checkout launching soon — watermark preview is free right now</p>
+      <ul class="modal-list">
+        <li>One-time $2.99 — not a subscription, no time limit</li>
+        <li>Removes the “Made with GiftPass” strip and unlocks 3× HD PNG + vector PDF (text layer) export</li>
+        <li>Checkout (Creem / Stripe, with a signed unlock code) is not connected yet — no payment is taken today</li>
+      </ul>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="pay-close">Keep the free version (1× + brand strip)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js?v=20261224v3"></script>
+  <script src="/consent.js?v=20261224v3"></script>
+</body>
+</html>

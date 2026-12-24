@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-template="boarding" data-theme="midnight" data-page="letter" data-layout="single" data-watermark="on" data-style="retro" data-social-format="card" data-occasion-format="fold">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,119 +12,41 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GiftPass">
   <meta property="og:title" content="GiftPass — Printable Gift Passes, Birthday Cards &amp; QR Cards">
-  <meta property="og:description" content="Turn a hidden trip, birthday, dinner, invitation or digital gift into a printable keepsake card. 12 templates, 36 style presets — made in your browser, never uploaded.">
+  <meta property="og:description" content="Print surprise gift passes, folded birthday cards, invitations, dinner &amp; spa vouchers, eSIM, social and gift-card QR cards in your browser — no uploads.">
   <meta property="og:url" content="https://giftpass.github.io/">
-  <meta property="og:image" content="https://giftpass.github.io/assets/og-card.png">
+  <meta property="og:image" content="https://giftpass.github.io/assets/og-card.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="GiftPass — Printable Gift Passes, Birthday Cards &amp; QR Cards">
-  <meta name="twitter:description" content="Printable surprise gift passes, birthday cards, invitations, vouchers, eSIM &amp; social QR cards. 100% private, made in your browser.">
-  <meta name="twitter:image" content="https://giftpass.github.io/assets/og-card.png">
+  <meta name="twitter:description" content="Print surprise gift passes, folded birthday cards, invitations, dinner &amp; spa vouchers, eSIM, social and gift-card QR cards in your browser — no uploads.">
+  <meta name="twitter:image" content="https://giftpass.github.io/assets/og-card.webp">
 
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/PlayfairDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/Jost-normal-400-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/SpecialElite-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/CormorantGaramond-italic-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles/fonts.css?v=20261224v2">
-  <link rel="stylesheet" href="styles/app.css?v=20261224v2">
-  <link rel="stylesheet" href="styles/v2.css?v=20261224v2">
-  <style id="page-rule">@page { size: 8.5in 11in; margin: 0; }</style>
-
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/PlayfairDisplay-700-sub.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/Jost-400-sub.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/fonts.css?v=20261224v3">
+  <link rel="stylesheet" href="/styles/site.css?v=20261224v3">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebApplication",
-        "name": "GiftPass",
-        "url": "https://giftpass.github.io/",
-        "applicationCategory": "DesignApplication",
-        "operatingSystem": "Any modern browser",
-        "browserRequirements": "Requires JavaScript. Works offline after the first load.",
-        "description": "A private, browser-only studio for twelve printable surprise gift cards: vintage boarding passes, concert reveal tickets, getaway, dinner and spa vouchers, folded birthday cards, all-occasion cards, invitations, personal eSIM backup QR cards, social profile QR cards, software gift presentation cards and sticker-pack gift cards. Edit live, pick from four color themes and three card-style presets for every category, and print or save a sharp single-page PDF on US Letter or A4.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD",
-          "description": "Free watermarked preview; clean HD PDF unlock planned at $7.99 one-time."
-        },
-        "featureList": [
-          "Twelve original surprise templates including invitations, folded birthday cards, eSIM backup cards, social profile QR cards and gift cards",
-          "Three card-style presets per category — 36 style presets in total",
-          "Four color themes: Midnight Gold, Ivory Cream, Classic Navy, Rose Champagne",
-          "Live text preview, no page reload",
-          "Local QR code generation for eSIM codes, profile links, RSVP links and redemption links — offline, zero uploads",
-          "US Letter and A4 print layouts",
-          "Single card or card plus folding envelope cut sheet",
-          "Per-template drafts saved only in this browser",
-          "100% in-browser — zero uploads, works offline"
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is GiftPass really private — do my details leave my device?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. GiftPass runs entirely in your browser as a static page. Names, dates, messages, eSIM codes and uploaded QR screenshots are processed on your device and never uploaded to a server. Each template keeps its own draft in this browser's local storage only, and you can clear those drafts any time — the page also keeps working offline."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is the surprise boarding pass a real flight ticket?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Every design is a keepsake surprise gift card, not an official document. Ticket-style designs carry the printed line “SURPRISE GIFT VOUCHER · NOT FOR TRAVEL / ENTRY”. The decorative code on the stub is not scannable, and the ticket cannot be used for travel, admission or any booking."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does the eSIM backup card connect to a carrier or install anything?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The eSIM card is a personal backup card: paste your own LPA:1$ activation string or upload a screenshot, and GiftPass draws the QR code locally in your browser. It never contacts a carrier, never activates a plan and prints the notice “PERSONAL ESIM BACKUP CARD · NOT A CARRIER INVOICE”. Uploaded images stay in memory on your device and are not saved."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do the social, invitation and gift-card QR codes work?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Each QR code is generated offline by a small built-in encoder from a full http:// or https:// link you enter — no QR service, no image upload and no network request. Leave a link empty and its QR code is hidden. A Social Profile QR Card opens your profile when scanned with a phone camera."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I print a folded birthday card, table tent or invitation at home?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Pick US Letter or A4, click Print / Save as PDF and keep the scale at 100% with background graphics turned on. Folded cards and invitations include a dashed fold line, the Social Profile QR Card has a mini table-tent layout with its own fold line, and every template exports to a single-page vector PDF with the folding envelope sheet option."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What does the $7.99 one-time unlock include?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The planned one-time unlock (Stripe or Lemon Squeezy checkout, no subscription) gives you the clean, high-resolution, watermark-free PDF in US Letter and A4, including the folding envelope sheet. Checkout is not connected in this prototype, so no payment is taken yet."
-            }
-          }
-        ]
-      }
-    ]
-  }
+  {"@context":"https://schema.org","@type":"WebSite","name":"GiftPass","url":"https://giftpass.github.io/","inLanguage":"en"}
+  {"@context":"https://schema.org","@type":"WebApplication","name":"GiftPass","url":"https://giftpass.github.io/","applicationCategory":"DesignApplication","operatingSystem":"Any modern browser","browserRequirements":"Requires JavaScript. Works offline after the first load.","description":"A private, browser-only studio for thirteen templates: twelve printable surprise gift cards and keepsake cards (vintage boarding pass, concert reveal ticket, getaway, dinner and spa vouchers, folded birthday card, all-occasion card, invitation, personal eSIM backup QR card, social profile QR card, software gift card, sticker-pack gift card) plus a 9:16 phone wallpaper maker. Every template has its own studio page with live preview, three card styles and four palettes; print a one-page vector PDF, export PNG or JPG, or share a private link. The preview is clean and free: ad-supported exports are 1× with a slim “Made with GiftPass” brand strip at the bottom, and a planned one-time $2.99 unlock removes the strip for 3× HD PNG and vector PDF export (checkout is not connected yet).","featureList":["Thirteen independent template studio pages — one dedicated page per template","Three card-style presets per template — 39 design presets in total","Four colour themes: Midnight Gold, Ivory Cream, Classic Navy, Rose Champagne","Local QR code generation — offline, zero uploads","US Letter and A4 print layouts, single card or folding envelope sheet","PNG and JPG export rendered in the browser on demand","Private #hash share links that exclude codes and uploaded images","100% in-browser — no account, no uploads, works offline"]}
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is GiftPass really private — do my details leave my device?","acceptedAnswer":{"@type":"Answer","text":"Yes. GiftPass runs entirely in your browser as a static page. Names, dates, messages, eSIM strings and uploaded QR screenshots are processed on your device and never uploaded to a server. Each template keeps its own draft in this browser's local storage only, and you can clear those drafts any time. There is no account, no uploads — anonymous aggregate analytics only, counted without advertising cookies."}},{"@type":"Question","name":"Is the surprise boarding pass a real flight ticket?","acceptedAnswer":{"@type":"Answer","text":"No. Every design is a keepsake surprise gift card, not an official document. Ticket-style designs carry the printed line “SURPRISE GIFT VOUCHER · NOT FOR TRAVEL / ENTRY”. The decorative code on the stub is not scannable, and the ticket cannot be used for travel, admission or any booking."}},{"@type":"Question","name":"Does the eSIM backup card connect to a carrier or install anything?","acceptedAnswer":{"@type":"Answer","text":"No. The eSIM card is a personal backup card: paste your own LPA:1$ activation string or add a screenshot, and GiftPass draws the QR code locally in your browser. It never contacts a carrier, never activates a plan and prints the notice “PERSONAL ESIM BACKUP CARD · NOT A CARRIER INVOICE”. Uploaded images stay in memory on your device and are not saved."}},{"@type":"Question","name":"How do the social, invitation and gift-card QR codes work?","acceptedAnswer":{"@type":"Answer","text":"Each QR code is generated offline by a small built-in encoder from a full http:// or https:// link you enter — no QR service, no image upload and no network request. Leave a link empty and its QR code is hidden. A Social Profile QR Card opens your profile when scanned with a phone camera."}},{"@type":"Question","name":"Can I print a folded birthday card, table tent or invitation at home?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick US Letter or A4, click Print / Save as PDF and keep the scale at 100% with background graphics turned on. Folded cards and invitations include a dashed fold line, the Social Profile QR Card has a mini table-tent layout with its own fold line, and every template exports to a single-page vector PDF with an optional folding envelope sheet."}},{"@type":"Question","name":"What does the $2.99 one-time unlock include, and how do share links handle private data?","acceptedAnswer":{"@type":"Answer","text":"The preview is clean and free, and the free, ad-supported export is 1× — Print / PDF, PNG and JPG — with a slim “Made with GiftPass · giftpass.github.io” brand strip at the bottom. The planned one-time $2.99 unlock (no subscription, no time limit) removes that strip and unlocks 3× HD PNG and vector PDF (with a text layer) export. Checkout (Creem or Stripe, with a signed unlock code verified by a Cloudflare Worker) launches soon — no payment is taken today and nothing is unlocked early. Share links encode the card's non-secret fields after the # in the URL: for your privacy, codes & images are not included in share links."}}]}
+  {"@context":"https://schema.org","@type":"ItemList","name":"GiftPass surprise templates","itemListElement":[{"@type":"ListItem","position":1,"name":"Vintage Boarding Pass","url":"https://giftpass.github.io/boarding-pass/"},{"@type":"ListItem","position":2,"name":"Concert Reveal","url":"https://giftpass.github.io/concert-ticket/"},{"@type":"ListItem","position":3,"name":"Getaway Voucher","url":"https://giftpass.github.io/hotel-voucher/"},{"@type":"ListItem","position":4,"name":"Folded Birthday Card","url":"https://giftpass.github.io/birthday-card/"},{"@type":"ListItem","position":5,"name":"Dinner Date Voucher","url":"https://giftpass.github.io/dinner-voucher/"},{"@type":"ListItem","position":6,"name":"Spa Day & Massage","url":"https://giftpass.github.io/spa-pass/"},{"@type":"ListItem","position":7,"name":"eSIM QR Backup Card","url":"https://giftpass.github.io/esim-qr-card/"},{"@type":"ListItem","position":8,"name":"Social Profile QR Card","url":"https://giftpass.github.io/social-qr-card/"},{"@type":"ListItem","position":9,"name":"All-Occasion Card","url":"https://giftpass.github.io/greeting-card/"},{"@type":"ListItem","position":10,"name":"Invitation Card","url":"https://giftpass.github.io/invitation/"},{"@type":"ListItem","position":11,"name":"Digital Gift Card","url":"https://giftpass.github.io/gift-card/"},{"@type":"ListItem","position":12,"name":"Sticker Pack Gift Card","url":"https://giftpass.github.io/sticker-gift-card/"},{"@type":"ListItem","position":13,"name":"Phone Wallpaper","url":"https://giftpass.github.io/phone-wallpaper/"}]}
   </script>
-  <!-- GA4 (production hostname only — no external requests on file:// or localhost) -->
+  <!-- GA4 + Advanced Consent Mode v2 (production hostname only — no external requests on localhost/file://) -->
   <script>
     (function () {
       if (location.hostname !== 'giftpass.github.io') return;
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
       window.gtag = gtag;
+      var CONSENT_REGIONS = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "CH", "NO", "IS", "LI", "AD", "MC", "SM"];
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500, region: CONSENT_REGIONS });
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+      try {
+        var c = window.localStorage.getItem('giftpass.consent.v1');
+        if (c === 'granted' || c === 'denied') gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: c === 'granted' ? 'granted' : 'denied' });
+      } catch (e) {}
       gtag('js', new Date());
       gtag('config', 'G-ZWNTJYQL5G');
       var s = document.createElement('script');
@@ -133,1339 +55,256 @@
       document.head.appendChild(s);
     })();
   </script>
+
 </head>
 <body>
-  <a class="skip-link" href="#preview">Skip to card preview</a>
+  <a class="skip-link" href="#templates">Skip to templates</a>
 
-  <div class="app" id="app">
-    <header class="topbar" id="topbar">
-      <div class="brand" aria-label="GiftPass">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32"><path d="M4 9.5A2.5 2.5 0 0 1 6.5 7h19A2.5 2.5 0 0 1 28 9.5v3.2a2.8 2.8 0 0 0 0 5.6v4.2A2.5 2.5 0 0 1 25.5 25h-19A2.5 2.5 0 0 1 4 22.5v-4.2a2.8 2.8 0 0 0 0-5.6V9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19.5 7v18" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.2 2.6"/><path d="m8 13.5 5 2.5-5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <span class="brand-copy">
-          <span class="brand-name">GiftPass</span>
-          <span class="brand-sub">Surprise Print Studio</span>
-        </span>
-      </div>
-
-      <p class="privacy-badge" id="privacy-badge">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.6v6.1c0 4.6 3.1 8.5 7.5 9.8 4.4-1.3 7.5-5.2 7.5-9.8V5.6L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8.6 12 2.3 2.4 4.5-4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>100% Private · Zero uploads · Works offline</span>
-      </p>
-
-      <div class="topbar-actions">
-        <label class="demo-switch" for="watermark-toggle" title="Prototype demo: preview the watermark-free print before checkout exists.">
-          <input type="checkbox" id="watermark-toggle">
-          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
-          <span class="demo-switch-label">Demo: Toggle Watermark</span>
-          <span class="switch-state" id="wm-switch-state" aria-hidden="true">ON</span>
-        </label>
-        <button type="button" class="btn btn-outline-light" id="print-top">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9M7 18H4.5V9h15v9H17M7 14h10v6.5H7V14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          Print / Save as PDF
-        </button>
-        <button type="button" class="btn btn-gold js-unlock" id="unlock-top">Unlock Clean HD PDF — $7.99<span class="hide-sm"> One-Time</span></button>
-      </div>
-    </header>
-
-    <div class="workspace">
-      <aside class="editor-panel" aria-label="Customize your surprise card">
-        <button type="button" class="editor-toggle" id="editor-toggle" aria-expanded="true" aria-controls="editor-body">
-          <span class="editor-toggle-copy">
-            <span class="editor-toggle-title">Customize your card</span>
-            <span class="editor-toggle-summary" id="editor-summary">Vintage Boarding Pass · Midnight Gold</span>
-          </span>
-          <svg class="ico chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-
-        <div class="editor-body" id="editor-body">
-          <form id="editor-form" novalidate autocomplete="off">
-            <section class="form-section form-section-intro">
-              <p class="side-intro"><b>The reveal they'll never forget.</b> Pick a template, make it theirs, print it at home — nothing leaves this browser.</p>
-            </section>
-
-            <section class="form-section" aria-labelledby="sec-template">
-              <div class="section-head"><span class="step-num" aria-hidden="true">01</span><h2 id="sec-template">Choose a template</h2></div>
-              <fieldset class="field plain-fieldset">
-                <legend class="sr-only">Ticket template</legend>
-                <div class="template-grid">
-                  <label class="template-card">
-                    <input type="radio" name="template" value="boarding" checked>
-                    <span class="tpl-ico" aria-hidden="true">
-                      <svg viewBox="0 0 36 24"><rect x="2" y="4" width="32" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M23 4v16" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 2.4"/><path d="M6 14.5c3-3.2 5.4-4.5 8.6-4.5 2.2 0 4-1.6 5.8-3.2l1.6 1.5-3.1 3.4h4.2l.9.9h-5.4l-2.3 2.4-1.7-1.3-3.6 1z" fill="currentColor"/></svg>
-                    </span>
-                    <span class="tpl-copy"><b>Boarding Pass</b><small>Vintage gold trip reveal</small></span>
-                    <span class="tpl-check" aria-hidden="true">✓</span>
-                  </label>
-                  <label class="template-card">
-                    <input type="radio" name="template" value="concert">
-                    <span class="tpl-ico" aria-hidden="true">
-                      <svg viewBox="0 0 36 24"><path d="M4 7h28v10H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 7v10" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 2.4"/><path d="m21 10 1.1 2.3 2.5.4-1.8 1.8.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.8 2.5-.4L21 10Z" fill="currentColor"/></svg>
-                    </span>
-                    <span class="tpl-copy"><b>Concert Reveal</b><small>Live show &amp; event ticket</small></span>
-                    <span class="tpl-check" aria-hidden="true">✓</span>
-                  </label>
-                  <label class="template-card">
-                    <input type="radio" name="template" value="hotel">
-                    <span class="tpl-ico" aria-hidden="true">
-                      <svg viewBox="0 0 36 24"><rect x="3" y="4" width="30" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 9.5c4 2.2 10 3.4 15 3.4s11-1.2 15-3.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="26" cy="14" r="2.2" fill="currentColor"/></svg>
-                    </span>
-                    <span class="tpl-copy"><b>Getaway Voucher</b><small>Hotel, spa or weekend away</small></span>
-                    <span class="tpl-check" aria-hidden="true">✓</span>
-                  </label>
-                  <label class="template-card">
-                    <input type="radio" name="template" value="birthday">
-                    <span class="tpl-ico" aria-hidden="true">
-                      <svg viewBox="0 0 36 24"><rect x="4" y="4" width="28" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M18 4v16" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.4"/><path d="m9.5 9 1 2 2.2.3-1.6 1.6.4 2.2-2-1.1-2 1.1.4-2.2L6.3 11.3 8.5 11l1-2Z" fill="currentColor"/><path d="M25 8v5M25 15v1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                    </span>
-                    <span class="tpl-copy"><b>Folded Birthday Card</b><small>Print, fold &amp; hand over</small></span>
-                    <span class="tpl-check" aria-hidden="true">✓</span>
-                  </label>
-                  <label class="template-card">
-                    <input type="radio" name="template" value="occasion">
-                    <span class="tpl-ico" aria-hidden="true">
-                      <svg viewBox="0 0 36 24"><rect x="4" y="6" width="28" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4 7 14 8 14-8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m12 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </span>
-                    <span class="tpl-copy"><b>All-Occasion Card</b><small>Thank you, congrats &amp; more</small></span>
-                    <span class="tpl-check" aria-hidden="true">✓</span>
-                  </label>
-                  <label class="template-card">
-                    <input type="radio" name="template" value="invitation">
-                    <span class="tpl-ico" aria-hidden="true">
-                      <svg viewBox="0 0 36 24"><rect x="4" y="4" width="28" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4 5 14 9 14-9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="18" cy="14" r="2.6" fill="currentColor"/></svg>
-                    </span>
-                    <span class="tpl-copy"><b>Invitation Card</b><small>Wedding, party, dinner &amp; more</small></span>
-                    <span class="tpl-check" aria-hidden="true">✓</span>
-                  </label>
-                  <label class="template-card">
-                    <input type="radio" name="template" value="dinner">
-                    <span class="tpl-ico" aria-hidden="true">
-                      <svg viewBox="0 0 36 24"><circle cx="18" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M6 6v5M4.5 6v5M7.5 6v5M6 11v7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-                    </span>
-                    <span class="tpl-copy"><b>Dinner Date Voucher</b><small>Dinner date or afternoon tea</small></span>
-                    <span class="tpl-check" aria-hidden="true">✓</span>
-                  </label>
-                  <label class="template-card">
-                    <input type="radio" name="template" value="spa">
-                    <span class="tpl-ico" aria-hidden="true">
-                      <svg viewBox="0 0 36 24"><path d="M18 20c-6 0-10-4-10-10 6 0 10 4 10 10Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M18 20c6 0 10-4 10-10-6 0-10 4-10 10Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M18 20V9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-                    </span>
-                    <span class="tpl-copy"><b>Spa Day &amp; Massage</b><small>Calm, soft &amp; restorative</small></span>
-                    <span class="tpl-check" aria-hidden="true">✓</span>
-                  </label>
-                  <label class="template-card">
-                    <input type="radio" name="template" value="esim">
-                    <span class="tpl-ico" aria-hidden="true">
-                      <svg viewBox="0 0 36 24"><path d="M9 3.5h13l5 5v12H9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="13" y="10" width="11" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M16 10v8M21 10v8M13 14h11" stroke="currentColor" stroke-width="0.9"/></svg>
-                    </span>
-                    <span class="tpl-copy"><b>eSIM QR Backup Card</b><small>Local QR · passport/wallet size</small></span>
-                    <span class="tpl-check" aria-hidden="true">✓</span>
-                  </label>
-                  <label class="template-card">
-                    <input type="radio" name="template" value="social">
-                    <span class="tpl-ico" aria-hidden="true">
-                      <svg viewBox="0 0 36 24"><rect x="10" y="3" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="9.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M13.5 17.5c1.2-2.4 7.8-2.4 9 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-                    </span>
-                    <span class="tpl-copy"><b>Social Profile QR Card</b><small>Card or mini table tent</small></span>
-                    <span class="tpl-check" aria-hidden="true">✓</span>
-                  </label>
-                  <label class="template-card">
-                    <input type="radio" name="template" value="giftcard">
-                    <span class="tpl-ico" aria-hidden="true">
-                      <svg viewBox="0 0 36 24"><rect x="3" y="6" width="30" height="14" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 11h30M23 6v14" stroke="currentColor" stroke-width="1.2"/><path d="M8 15h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-                    </span>
-                    <span class="tpl-copy"><b>Digital Gift Card</b><small>Subscription, key &amp; code</small></span>
-                    <span class="tpl-check" aria-hidden="true">✓</span>
-                  </label>
-                  <label class="template-card">
-                    <input type="radio" name="template" value="sticker">
-                    <span class="tpl-ico" aria-hidden="true">
-                      <svg viewBox="0 0 36 24"><path d="M7 4h22a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H19l-5 4v-4H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="13" cy="10.5" r="1.3" fill="currentColor"/><circle cx="23" cy="10.5" r="1.3" fill="currentColor"/><path d="M14.5 14c1.8 1.8 5.2 1.8 7 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-                    </span>
-                    <span class="tpl-copy"><b>Sticker Pack Gift Card</b><small>Chat stickers &amp; emoji packs</small></span>
-                    <span class="tpl-check" aria-hidden="true">✓</span>
-                  </label>
-                </div>
-              </fieldset>
-              <div class="style-block">
-                <div class="style-head">
-                  <span class="field-legend">Card style preset</span>
-                  <span class="style-hint">3 looks for every template</span>
-                </div>
-                <div class="style-groups" id="style-groups" role="group" aria-label="Card style preset"></div>
-              </div>
-            </section>
-
-            <section class="form-section" aria-labelledby="sec-theme">
-              <div class="section-head"><span class="step-num" aria-hidden="true">02</span><h2 id="sec-theme">Pick a palette</h2></div>
-              <fieldset class="field plain-fieldset">
-                <legend class="sr-only">Color theme</legend>
-                <div class="theme-grid">
-                  <label class="theme-opt">
-                    <input type="radio" name="theme" value="midnight" checked>
-                    <span class="theme-swatch sw-midnight" aria-hidden="true"></span>
-                    <span class="theme-name">Midnight Gold</span>
-                  </label>
-                  <label class="theme-opt">
-                    <input type="radio" name="theme" value="ivory">
-                    <span class="theme-swatch sw-ivory" aria-hidden="true"></span>
-                    <span class="theme-name">Ivory Cream</span>
-                  </label>
-                  <label class="theme-opt">
-                    <input type="radio" name="theme" value="navy">
-                    <span class="theme-swatch sw-navy" aria-hidden="true"></span>
-                    <span class="theme-name">Classic Navy</span>
-                  </label>
-                  <label class="theme-opt">
-                    <input type="radio" name="theme" value="rose">
-                    <span class="theme-swatch sw-rose" aria-hidden="true"></span>
-                    <span class="theme-name">Rose Champagne</span>
-                  </label>
-                </div>
-              </fieldset>
-            </section>
-
-            <section class="form-section" aria-labelledby="sec-details">
-              <div class="section-head"><span class="step-num" aria-hidden="true">03</span><h2 id="sec-details">Write the reveal</h2></div>
-
-              <!-- Boarding pass fields -->
-              <fieldset class="fieldset-stack template-fields" data-fields="boarding">
-                <legend class="sr-only">Boarding pass details</legend>
-                <div class="field">
-                  <label for="b-passenger">Passenger name</label>
-                  <input id="b-passenger" data-model="boarding.passenger" type="text" maxlength="26" placeholder="e.g. Sophia Bennett" spellcheck="false">
-                </div>
-                <div class="field-row">
-                  <div class="field"><label for="b-from-code">From code</label><input id="b-from-code" data-model="boarding.fromCode" type="text" maxlength="4" placeholder="JFK" spellcheck="false"></div>
-                  <div class="field"><label for="b-from-city">From city</label><input id="b-from-city" data-model="boarding.fromCity" type="text" maxlength="18" placeholder="New York" spellcheck="false"></div>
-                </div>
-                <div class="field-row">
-                  <div class="field"><label for="b-to-code">To code</label><input id="b-to-code" data-model="boarding.toCode" type="text" maxlength="4" placeholder="CDG" spellcheck="false"></div>
-                  <div class="field"><label for="b-to-city">To city</label><input id="b-to-city" data-model="boarding.toCity" type="text" maxlength="18" placeholder="Paris" spellcheck="false"></div>
-                </div>
-                <div class="field-row">
-                  <div class="field"><label for="b-date">Departure date</label><input id="b-date" data-model="boarding.depDate" type="date" value="2026-06-14"></div>
-                  <div class="field"><label for="b-flight">Flight / keepsake no.</label><input id="b-flight" data-model="boarding.flightNo" type="text" maxlength="12" placeholder="GP 0626" spellcheck="false"></div>
-                </div>
-                <div class="field-row field-row-3">
-                  <div class="field"><label for="b-seat">Seat</label><input id="b-seat" data-model="boarding.seat" type="text" maxlength="4" placeholder="1A" spellcheck="false"></div>
-                  <div class="field"><label for="b-gate">Gate</label><input id="b-gate" data-model="boarding.gate" type="text" maxlength="6" placeholder="G7" spellcheck="false"></div>
-                  <div class="field"><label for="b-from">From</label><input id="b-from" data-model="boarding.from" type="text" maxlength="20" placeholder="Alex" spellcheck="false"></div>
-                </div>
-                <div class="field">
-                  <label for="b-whisper">Whisper on the pass</label>
-                  <textarea id="b-whisper" data-model="boarding.whisper" rows="2" maxlength="96" placeholder="A tiny hint they'll read before they look up."></textarea>
-                  <div class="field-foot"><span>Printed in italics under the route.</span><span data-counter-for="b-whisper">0 / 96</span></div>
-                </div>
-              </fieldset>
-
-              <!-- Concert fields -->
-              <fieldset class="fieldset-stack template-fields" data-fields="concert" hidden>
-                <legend class="sr-only">Concert reveal details</legend>
-                <div class="field">
-                  <label for="c-artist">Artist, show or event</label>
-                  <input id="c-artist" data-model="concert.artist" type="text" maxlength="34" placeholder="e.g. The Midnight Hours" spellcheck="false">
-                </div>
-                <div class="field-row">
-                  <div class="field"><label for="c-venue">Venue</label><input id="c-venue" data-model="concert.venue" type="text" maxlength="28" placeholder="Beacon Theatre" spellcheck="false"></div>
-                  <div class="field"><label for="c-city">City</label><input id="c-city" data-model="concert.city" type="text" maxlength="24" placeholder="New York, NY" spellcheck="false"></div>
-                </div>
-                <div class="field-row">
-                  <div class="field"><label for="c-date">Date</label><input id="c-date" data-model="concert.eventDate" type="date" value="2026-08-22"></div>
-                  <div class="field"><label for="c-time">Time</label><input id="c-time" data-model="concert.eventTime" type="time" value="20:00"></div>
-                </div>
-                <div class="field-row">
-                  <div class="field"><label for="c-seat">Seat (section · row · seat)</label><input id="c-seat" data-model="concert.seat" type="text" maxlength="34" placeholder="Orch C · Row 4 · Seat 12" spellcheck="false"></div>
-                  <div class="field"><label for="c-from">From</label><input id="c-from" data-model="concert.from" type="text" maxlength="20" placeholder="Alex" spellcheck="false"></div>
-                </div>
-                <div class="field">
-                  <label for="c-message">Dedication</label>
-                  <textarea id="c-message" data-model="concert.message" rows="2" maxlength="96" placeholder="One line they'll read just before they scream."></textarea>
-                  <div class="field-foot"><span>Printed like a handwritten note on the ticket.</span><span data-counter-for="c-message">0 / 96</span></div>
-                </div>
-              </fieldset>
-
-              <!-- Hotel fields -->
-              <fieldset class="fieldset-stack template-fields" data-fields="hotel" hidden>
-                <legend class="sr-only">Getaway voucher details</legend>
-                <div class="field">
-                  <label for="h-guest">Guest of honour</label>
-                  <input id="h-guest" data-model="hotel.guest" type="text" maxlength="26" placeholder="e.g. Sophia Bennett" spellcheck="false">
-                </div>
-                <div class="field-row">
-                  <div class="field"><label for="h-hotel">Hotel or retreat</label><input id="h-hotel" data-model="hotel.hotel" type="text" maxlength="28" placeholder="The Rosewood Cove" spellcheck="false"></div>
-                  <div class="field"><label for="h-location">Location</label><input id="h-location" data-model="hotel.location" type="text" maxlength="26" placeholder="Big Sur, California" spellcheck="false"></div>
-                </div>
-                <div class="field-row">
-                  <div class="field"><label for="h-checkin">Check-in</label><input id="h-checkin" data-model="hotel.checkin" type="date" value="2026-09-18"></div>
-                  <div class="field"><label for="h-checkout">Check-out</label><input id="h-checkout" data-model="hotel.checkout" type="date" value="2026-09-20"></div>
-                </div>
-                <div class="field-row">
-                  <div class="field"><label for="h-room">Room or retreat</label><input id="h-room" data-model="hotel.room" type="text" maxlength="26" placeholder="Oceanview Suite" spellcheck="false"></div>
-                  <div class="field"><label for="h-from">From</label><input id="h-from" data-model="hotel.from" type="text" maxlength="20" placeholder="Alex" spellcheck="false"></div>
-                </div>
-                <div class="field">
-                  <label for="h-perks">Little extras <span class="opt">comma-separated</span></label>
-                  <input id="h-perks" data-model="hotel.perks" type="text" maxlength="110" placeholder="Champagne on arrival, Spa credit, Late checkout" spellcheck="false">
-                </div>
-                <div class="field">
-                  <label for="h-message">Note to the guest</label>
-                  <textarea id="h-message" data-model="hotel.message" rows="2" maxlength="96" placeholder="Two nights of nothing but sea air."></textarea>
-                  <div class="field-foot"><span>Printed inside quotations above your signature.</span><span data-counter-for="h-message">0 / 96</span></div>
-                </div>
-              </fieldset>
-
-              <!-- Folded birthday card fields -->
-              <fieldset class="fieldset-stack template-fields" data-fields="birthday" hidden>
-                <legend class="sr-only">Folded birthday card details</legend>
-                <div class="field-row">
-                  <div class="field"><label for="bd-recipient">Birthday person</label><input id="bd-recipient" data-model="birthday.recipient" type="text" maxlength="18" placeholder="Maya" spellcheck="false"></div>
-                  <div class="field"><label for="bd-age">Age badge <span class="opt">optional</span></label><input id="bd-age" data-model="birthday.age" type="text" maxlength="3" placeholder="30" inputmode="numeric" spellcheck="false"></div>
-                </div>
-                <div class="field">
-                  <label for="bd-title">Cover greeting</label>
-                  <input id="bd-title" data-model="birthday.title" type="text" maxlength="30" placeholder="Happy Birthday!" spellcheck="false">
-                </div>
-                <div class="field">
-                  <label for="bd-cover-sub">Cover subtitle</label>
-                  <textarea id="bd-cover-sub" data-model="birthday.coverSub" rows="2" maxlength="90" placeholder="Go on, open it — a little surprise is waiting inside."></textarea>
-                  <div class="field-foot"><span>Printed under the name on the cover.</span><span data-counter-for="bd-cover-sub">0 / 90</span></div>
-                </div>
-                <div class="field">
-                  <label for="bd-message">Message inside</label>
-                  <textarea id="bd-message" data-model="birthday.message" rows="3" maxlength="260" placeholder="Write the note they will keep reading."></textarea>
-                  <div class="field-foot"><span>Printed on the inside page next to the fold line.</span><span data-counter-for="bd-message">0 / 260</span></div>
-                </div>
-                <div class="field">
-                  <label for="bd-from">From</label>
-                  <input id="bd-from" data-model="birthday.from" type="text" maxlength="24" placeholder="Alex" spellcheck="false">
-                </div>
-              </fieldset>
-
-              <!-- Dinner / afternoon tea fields -->
-              <fieldset class="fieldset-stack template-fields" data-fields="dinner" hidden>
-                <legend class="sr-only">Dinner date voucher details</legend>
-                <div class="field-row">
-                  <div class="field"><label for="dn-occasion">Occasion title</label><input id="dn-occasion" data-model="dinner.occasion" type="text" maxlength="24" placeholder="Dinner Date" spellcheck="false"></div>
-                  <div class="field"><label for="dn-guest">Guest of honour</label><input id="dn-guest" data-model="dinner.guest" type="text" maxlength="26" placeholder="Sophia Bennett" spellcheck="false"></div>
-                </div>
-                <div class="field-row">
-                  <div class="field"><label for="dn-venue">Restaurant</label><input id="dn-venue" data-model="dinner.venue" type="text" maxlength="30" placeholder="Maison Lumière" spellcheck="false"></div>
-                  <div class="field"><label for="dn-cuisine">Cuisine or note</label><input id="dn-cuisine" data-model="dinner.cuisine" type="text" maxlength="40" placeholder="Modern French · Candlelit Bistro" spellcheck="false"></div>
-                </div>
-                <div class="field-row">
-                  <div class="field"><label for="dn-date">Planned date</label><input id="dn-date" data-model="dinner.date" type="date" value="2026-12-31"></div>
-                  <div class="field"><label for="dn-time">Time</label><input id="dn-time" data-model="dinner.time" type="time" value="19:30"></div>
-                </div>
-                <div class="field">
-                  <label for="dn-treats">Gifted on the menu <span class="opt">comma-separated</span></label>
-                  <input id="dn-treats" data-model="dinner.treats" type="text" maxlength="110" placeholder="Chef's Tasting Menu, Wine Pairing, Dessert" spellcheck="false">
-                </div>
-                <div class="field">
-                  <label for="dn-message">Sweet nothing</label>
-                  <textarea id="dn-message" data-model="dinner.message" rows="2" maxlength="110" placeholder="Clear the evening — just you, me and a very long dinner."></textarea>
-                  <div class="field-foot"><span>Printed in italics under the details.</span><span data-counter-for="dn-message">0 / 110</span></div>
-                </div>
-                <div class="field">
-                  <label for="dn-from">From</label>
-                  <input id="dn-from" data-model="dinner.from" type="text" maxlength="24" placeholder="Alex" spellcheck="false">
-                </div>
-              </fieldset>
-
-              <!-- Spa fields -->
-              <fieldset class="fieldset-stack template-fields" data-fields="spa" hidden>
-                <legend class="sr-only">Spa day and massage pass details</legend>
-                <div class="field-row">
-                  <div class="field"><label for="sp-guest">Guest of honour</label><input id="sp-guest" data-model="spa.guest" type="text" maxlength="26" placeholder="Sophia Bennett" spellcheck="false"></div>
-                  <div class="field"><label for="sp-duration">Duration</label><input id="sp-duration" data-model="spa.duration" type="text" maxlength="12" placeholder="90 min" spellcheck="false"></div>
-                </div>
-                <div class="field">
-                  <label for="sp-treatment">Treatment name</label>
-                  <input id="sp-treatment" data-model="spa.treatment" type="text" maxlength="30" placeholder="Aromatherapy Massage" spellcheck="false">
-                </div>
-                <div class="field-row">
-                  <div class="field"><label for="sp-place">Location</label><input id="sp-place" data-model="spa.place" type="text" maxlength="34" placeholder="Serenity Spa · SoHo" spellcheck="false"></div>
-                  <div class="field"><label for="sp-expiry">Valid until</label><input id="sp-expiry" data-model="spa.expiry" type="date" value="2027-03-31"></div>
-                </div>
-                <div class="field">
-                  <label for="sp-message">Note to the guest</label>
-                  <textarea id="sp-message" data-model="spa.message" rows="2" maxlength="120" placeholder="Take a deep breath, switch your phone off and let someone else take care of you."></textarea>
-                  <div class="field-foot"><span>Printed in italics above your signature.</span><span data-counter-for="sp-message">0 / 120</span></div>
-                </div>
-                <div class="field">
-                  <label for="sp-from">From</label>
-                  <input id="sp-from" data-model="spa.from" type="text" maxlength="24" placeholder="Alex" spellcheck="false">
-                </div>
-              </fieldset>
-
-              <!-- eSIM fields -->
-              <fieldset class="fieldset-stack template-fields" data-fields="esim" hidden>
-                <legend class="sr-only">Personal eSIM QR backup card details</legend>
-                <div class="field">
-                  <label>eSIM type badge</label>
-                  <div class="seg seg-2">
-                    <label class="seg-opt"><input type="radio" name="esimkind" data-model="esim.kind" value="data" checked><span><b>Data-Only eSIM</b><small>Travel data plan</small></span></label>
-                    <label class="seg-opt"><input type="radio" name="esimkind" data-model="esim.kind" value="calls"><span><b>Data + Calls</b><small>Data, voice &amp; SMS</small></span></label>
-                  </div>
-                </div>
-                <div class="field-row">
-                  <div class="field"><label for="es-label">Card label</label><input id="es-label" data-model="esim.label" type="text" maxlength="30" placeholder="Japan Trip eSIM" spellcheck="false"></div>
-                  <div class="field"><label for="es-coverage">Coverage</label><input id="es-coverage" data-model="esim.coverage" type="text" maxlength="30" placeholder="Japan · Europe 33 Countries" spellcheck="false"></div>
-                </div>
-                <div class="field-row">
-                  <div class="field"><label for="es-data">Data Plan</label><input id="es-data" data-model="esim.data" type="text" maxlength="14" placeholder="10 GB" spellcheck="false"></div>
-                  <div class="field"><label for="es-validity">Validity</label><input id="es-validity" data-model="esim.validity" type="text" maxlength="14" placeholder="15 Days" spellcheck="false"></div>
-                </div>
-                <div class="field">
-                  <label for="es-apn-notes">APN / Notes</label>
-                  <textarea id="es-apn-notes" data-model="esim.apnNotes" rows="2" maxlength="90" placeholder="APN internet · Turn ON Data Roaming after landing"></textarea>
-                  <div class="field-foot"><span>Printed under the plan details on the card.</span><span data-counter-for="es-apn-notes">0 / 90</span></div>
-                </div>
-                <div class="field">
-                  <label for="es-lpa">eSIM activation string <span class="opt">LPA:1$…</span></label>
-                  <textarea id="es-lpa" data-model="esim.lpa" rows="2" maxlength="200" class="mono-input" placeholder="LPA:1$rsp.example.com$MATCHING-ID-DEMO" spellcheck="false" autocapitalize="off"></textarea>
-                  <div class="field-foot"><span>Turned into a vector QR code on this device only.</span><span data-counter-for="es-lpa">0 / 200</span></div>
-                </div>
-                <div class="field upload-field">
-                  <label for="es-upload">Or upload your own eSIM QR screenshot</label>
-                  <div class="upload-row">
-                    <input id="es-upload" class="upload-input" type="file" accept="image/*">
-                    <button type="button" class="btn btn-soft btn-clear-upload" id="es-upload-clear" hidden>Remove image</button>
-                  </div>
-                  <p class="upload-privacy"><span class="lock-ico" aria-hidden="true">●</span> <b>QR code stays 100% on your device</b> — <span id="es-upload-status">No image chosen (the LPA string above is used).</span></p>
-                </div>
-                <div class="field">
-                  <label for="es-from">From <span class="opt">optional — gifting a travel data card</span></label>
-                  <input id="es-from" data-model="esim.from" type="text" maxlength="24" placeholder="Alex" spellcheck="false">
-                </div>
-              </fieldset>
-
-              <!-- Social profile QR fields -->
-              <fieldset class="fieldset-stack template-fields" data-fields="social" hidden>
-                <legend class="sr-only">Social profile QR card details</legend>
-                <div class="field-row">
-                  <div class="field"><label for="so-platform">Platform</label>
-                    <select id="so-platform" data-model="social.platform">
-                      <option value="instagram">Instagram</option>
-                      <option value="tiktok">TikTok</option>
-                      <option value="youtube">YouTube</option>
-                      <option value="threads">Threads</option>
-                      <option value="x">X</option>
-                      <option value="whatsapp">WhatsApp</option>
-                      <option value="linkedin">LinkedIn</option>
-                      <option value="custom">Custom Link</option>
-                    </select>
-                  </div>
-                  <div class="field"><label for="so-handle">Handle</label><input id="so-handle" data-model="social.handle" type="text" maxlength="26" placeholder="@yourname" spellcheck="false"></div>
-                </div>
-                <div class="field">
-                  <label for="so-nickname">Display name</label>
-                  <input id="so-nickname" data-model="social.nickname" type="text" maxlength="26" placeholder="GiftPass Studio" spellcheck="false">
-                </div>
-                <div class="field">
-                  <label for="so-bio">One-line bio</label>
-                  <textarea id="so-bio" data-model="social.bio" rows="2" maxlength="90" placeholder="Printable surprises &amp; little celebrations."></textarea>
-                  <div class="field-foot"><span>Printed under your handle.</span><span data-counter-for="so-bio">0 / 90</span></div>
-                </div>
-                <div class="field">
-                  <label for="so-url">Full profile link <span class="opt">https://…</span></label>
-                  <input id="so-url" data-model="social.url" type="url" inputmode="url" maxlength="160" placeholder="https://instagram.com/yourname" spellcheck="false" autocapitalize="off">
-                  <div class="field-foot"><span id="so-url-hint">Only http:// and https:// links become a QR code — generated locally.</span></div>
-                </div>
-                <fieldset class="field plain-fieldset">
-                  <legend class="field-legend">Card format</legend>
-                  <div class="seg seg-2">
-                    <label class="seg-opt"><input type="radio" name="socialformat" data-model="social.format" value="card" checked><span><b>Wallet / Business Card</b><small>Hand it over, keep in wallet</small></span></label>
-                    <label class="seg-opt"><input type="radio" name="socialformat" data-model="social.format" value="tent"><span><b>Mini Table Tent</b><small>Fold &amp; stand on a table</small></span></label>
-                  </div>
-                </fieldset>
-              </fieldset>
-
-              <!-- All-occasion card fields -->
-              <fieldset class="fieldset-stack template-fields" data-fields="occasion" hidden>
-                <legend class="sr-only">All-occasion card details</legend>
-                <div class="field">
-                  <label>Occasion badge preset</label>
-                  <div class="preset-chips" role="group" aria-label="Occasion badge preset">
-                    <button type="button" class="preset-chip" data-target="occasion.badge" data-value="Thank You">Thank You</button>
-                    <button type="button" class="preset-chip" data-target="occasion.badge" data-value="Congratulations">Congratulations</button>
-                    <button type="button" class="preset-chip" data-target="occasion.badge" data-value="Happy Anniversary">Happy Anniversary</button>
-                    <button type="button" class="preset-chip" data-target="occasion.badge" data-value="Just Because">Just Because</button>
-                    <button type="button" class="preset-chip" data-target="occasion.badge" data-value="Congrats Grad">Congrats Grad</button>
-                    <button type="button" class="preset-chip" data-target="occasion.badge" data-value="Get Well Soon">Get Well Soon</button>
-                    <button type="button" class="preset-chip" data-target="occasion.badge" data-value="Welcome Home">Welcome Home</button>
-                    <button type="button" class="preset-chip" data-target="occasion.badge" data-value="With Love">With Love</button>
-                  </div>
-                </div>
-                <div class="field-row">
-                  <div class="field"><label for="oc-badge">Badge text</label><input id="oc-badge" data-model="occasion.badge" type="text" maxlength="22" placeholder="Thank You" spellcheck="false"></div>
-                  <div class="field"><label for="oc-date">Date</label><input id="oc-date" data-model="occasion.date" type="date" value="2026-12-24"></div>
-                </div>
-                <div class="field">
-                  <label for="oc-title">Main title</label>
-                  <input id="oc-title" data-model="occasion.title" type="text" maxlength="44" placeholder="For Everything You Do" spellcheck="false">
-                </div>
-                <div class="field">
-                  <label for="oc-message">Message</label>
-                  <textarea id="oc-message" data-model="occasion.message" rows="3" maxlength="260" placeholder="Write the note you want them to keep."></textarea>
-                  <div class="field-foot"><span>Printed on the inside page (or centre of the flat card).</span><span data-counter-for="oc-message">0 / 260</span></div>
-                </div>
-                <div class="field-row">
-                  <div class="field"><label for="oc-from">From</label><input id="oc-from" data-model="occasion.from" type="text" maxlength="24" placeholder="Alex" spellcheck="false"></div>
-                  <div class="field"><label for="oc-link">Optional QR link <span class="opt">https://…</span></label><input id="oc-link" data-model="occasion.link" type="url" inputmode="url" maxlength="160" placeholder="Leave empty to hide the QR" spellcheck="false" autocapitalize="off"></div>
-                </div>
-                <div class="field-foot"><span id="oc-link-hint">Add a full https:// link to show a local QR code; leave empty to hide it.</span></div>
-                <fieldset class="field plain-fieldset">
-                  <legend class="field-legend">Card format</legend>
-                  <div class="seg seg-2">
-                    <label class="seg-opt"><input type="radio" name="occasionformat" data-model="occasion.format" value="fold" checked><span><b>Folded card</b><small>Cover + inside, fold line</small></span></label>
-                    <label class="seg-opt"><input type="radio" name="occasionformat" data-model="occasion.format" value="flat"><span><b>Single flat card</b><small>One polished panel</small></span></label>
-                  </div>
-                </fieldset>
-              </fieldset>
-
-              <!-- Invitation fields -->
-              <fieldset class="fieldset-stack template-fields" data-fields="invitation" hidden>
-                <legend class="sr-only">Invitation card details</legend>
-                <div class="field">
-                  <label>Occasion preset</label>
-                  <div class="preset-chips" role="group" aria-label="Invitation occasion preset">
-                    <button type="button" class="preset-chip" data-target="invitation.preset" data-value="Wedding">Wedding</button>
-                    <button type="button" class="preset-chip" data-target="invitation.preset" data-value="Birthday Party">Birthday Party</button>
-                    <button type="button" class="preset-chip" data-target="invitation.preset" data-value="Baby Shower">Baby Shower</button>
-                    <button type="button" class="preset-chip" data-target="invitation.preset" data-value="Dinner Party">Dinner Party</button>
-                    <button type="button" class="preset-chip" data-target="invitation.preset" data-value="Housewarming">Housewarming</button>
-                    <button type="button" class="preset-chip" data-target="invitation.preset" data-value="Save the Date">Save the Date</button>
-                  </div>
-                </div>
-                <div class="field">
-                  <label for="in-title">Event title</label>
-                  <input id="in-title" data-model="invitation.title" type="text" maxlength="44" placeholder="Maya &amp; Leo Are Getting Married" spellcheck="false">
-                </div>
-                <div class="field">
-                  <label for="in-hosts">Hosted by</label>
-                  <input id="in-hosts" data-model="invitation.hosts" type="text" maxlength="60" placeholder="Together with their families · Maya &amp; Leo" spellcheck="false">
-                </div>
-                <div class="field-row">
-                  <div class="field"><label for="in-date">Date</label><input id="in-date" data-model="invitation.date" type="date" value="2027-05-22"></div>
-                  <div class="field"><label for="in-time">Time</label><input id="in-time" data-model="invitation.time" type="time" value="16:30"></div>
-                </div>
-                <div class="field">
-                  <label for="in-venue">Venue</label>
-                  <input id="in-venue" data-model="invitation.venue" type="text" maxlength="34" placeholder="The Garden Pavilion" spellcheck="false">
-                </div>
-                <div class="field">
-                  <label for="in-address">Address</label>
-                  <input id="in-address" data-model="invitation.address" type="text" maxlength="60" placeholder="128 Rosewood Lane, Napa Valley, CA" spellcheck="false">
-                </div>
-                <div class="field">
-                  <label for="in-notes">Dress code / notes</label>
-                  <input id="in-notes" data-model="invitation.notes" type="text" maxlength="80" placeholder="Black tie · Adults-only celebration · RSVP by May 1" spellcheck="false">
-                </div>
-                <div class="field">
-                  <label for="in-rsvp">Optional RSVP / map link <span class="opt">https://…</span></label>
-                  <input id="in-rsvp" data-model="invitation.rsvp" type="url" inputmode="url" maxlength="160" placeholder="Leave empty to hide the QR" spellcheck="false" autocapitalize="off">
-                  <div class="field-foot"><span id="in-rsvp-hint">A full https:// link becomes a local QR code; leave empty to hide it.</span></div>
-                </div>
-              </fieldset>
-
-              <!-- Digital / software gift card fields -->
-              <fieldset class="fieldset-stack template-fields" data-fields="giftcard" hidden>
-                <legend class="sr-only">Digital gift card details</legend>
-                <div class="field">
-                  <label>Gift type preset</label>
-                  <div class="preset-chips" role="group" aria-label="Gift type preset">
-                    <button type="button" class="preset-chip" data-target="giftcard.preset" data-value="Software Gift">Software Gift</button>
-                    <button type="button" class="preset-chip" data-target="giftcard.preset" data-value="Subscription">Subscription</button>
-                    <button type="button" class="preset-chip" data-target="giftcard.preset" data-value="Game Key">Game Key</button>
-                    <button type="button" class="preset-chip" data-target="giftcard.preset" data-value="Activation Code">Activation Code</button>
-                  </div>
-                </div>
-                <div class="field-row">
-                  <div class="field"><label for="gc-recipient">Recipient</label><input id="gc-recipient" data-model="giftcard.recipient" type="text" maxlength="26" placeholder="Maya Chen" spellcheck="false"></div>
-                  <div class="field"><label for="gc-value">Value or term</label><input id="gc-value" data-model="giftcard.value" type="text" maxlength="18" placeholder="12 Months" spellcheck="false"></div>
-                </div>
-                <div class="field">
-                  <label for="gc-service">Software / service name <span class="opt">your own text — no brand logos</span></label>
-                  <input id="gc-service" data-model="giftcard.service" type="text" maxlength="28" placeholder="Fieldnotes Pro" spellcheck="false">
-                </div>
-                <div class="field">
-                  <label for="gc-code-input">Activation code / license key <span class="opt">optional</span></label>
-                  <input id="gc-code-input" data-model="giftcard.code" type="text" maxlength="40" class="mono-input" placeholder="XXXX-XXXX-XXXX-XXXX" spellcheck="false" autocapitalize="characters">
-                  <label class="check-line" for="gc-conceal"><input type="checkbox" id="gc-conceal" data-model="giftcard.conceal"><span class="check-box" aria-hidden="true"></span><span>Hide / mask the code on the card (peek-proof)</span></label>
-                  <div class="field-foot"><span>100% private · key never leaves your device. Leave empty and the card still prints.</span></div>
-                </div>
-                <div class="field">
-                  <label for="gc-note">Activation instructions</label>
-                  <textarea id="gc-note" data-model="giftcard.note" rows="2" maxlength="120" placeholder="Redeem in the app under Settings → Account → Redeem code."></textarea>
-                  <div class="field-foot"><span>Printed under the code.</span><span data-counter-for="gc-note">0 / 120</span></div>
-                </div>
-                <div class="field">
-                  <label for="gc-message">Message</label>
-                  <textarea id="gc-message" data-model="giftcard.message" rows="2" maxlength="110" placeholder="A whole year of your favourite notebook — enjoy every page."></textarea>
-                  <div class="field-foot"><span>Printed above your signature.</span><span data-counter-for="gc-message">0 / 110</span></div>
-                </div>
-                <div class="field-row">
-                  <div class="field"><label for="gc-from">From</label><input id="gc-from" data-model="giftcard.from" type="text" maxlength="24" placeholder="Alex" spellcheck="false"></div>
-                  <div class="field"><label for="gc-link">Optional redemption link <span class="opt">https://…</span></label><input id="gc-link" data-model="giftcard.link" type="url" inputmode="url" maxlength="160" placeholder="Leave empty to hide the QR" spellcheck="false" autocapitalize="off"></div>
-                </div>
-                <div class="field-foot"><span id="gc-link-hint">Add a full https:// link to show a local QR code; leave empty to hide it.</span></div>
-              </fieldset>
-
-              <!-- Sticker pack gift card fields -->
-              <fieldset class="fieldset-stack template-fields" data-fields="sticker" hidden>
-                <legend class="sr-only">Sticker pack gift card details</legend>
-                <div class="field-row">
-                  <div class="field"><label for="st-recipient">Recipient</label><input id="st-recipient" data-model="sticker.recipient" type="text" maxlength="26" placeholder="Maya" spellcheck="false"></div>
-                  <div class="field"><label for="st-platform">Chat platform <span class="opt">pick or type</span></label><input id="st-platform" data-model="sticker.platform" type="text" maxlength="16" list="sticker-platforms" placeholder="LINE" spellcheck="false"><datalist id="sticker-platforms"><option value="LINE"></option><option value="Telegram"></option><option value="WeChat"></option><option value="KakaoTalk"></option><option value="WhatsApp"></option><option value="Custom"></option></datalist></div>
-                </div>
-                <div class="field">
-                  <label for="st-pack">Sticker pack name</label>
-                  <input id="st-pack" data-model="sticker.packName" type="text" maxlength="32" placeholder="Bubble Bear Vol. 1" spellcheck="false">
-                </div>
-                <div class="field upload-field">
-                  <label for="st-upload">Preview image <span class="opt">optional — never uploaded</span></label>
-                  <div class="upload-row">
-                    <input id="st-upload" class="upload-input" type="file" accept="image/*">
-                    <button type="button" class="btn btn-soft btn-clear-upload" id="st-upload-clear" hidden>Remove image</button>
-                  </div>
-                  <p class="upload-privacy"><span class="lock-ico" aria-hidden="true">●</span> <b>Image stays 100% on your device</b> — <span id="st-upload-status">No image chosen (a built-in sticker illustration is shown).</span></p>
-                </div>
-                <div class="field">
-                  <label for="st-link">Optional claim / store link <span class="opt">https://…</span></label>
-                  <input id="st-link" data-model="sticker.link" type="url" inputmode="url" maxlength="160" placeholder="Leave empty to hide the QR" spellcheck="false" autocapitalize="off">
-                  <div class="field-foot"><span id="st-link-hint">A full https:// link becomes a local QR code; leave empty to hide it.</span></div>
-                </div>
-                <div class="field">
-                  <label for="st-message">Message</label>
-                  <textarea id="st-message" data-model="sticker.message" rows="2" maxlength="110" placeholder="A little pack of silly faces for every mood."></textarea>
-                  <div class="field-foot"><span>Printed above your signature.</span><span data-counter-for="st-message">0 / 110</span></div>
-                </div>
-                <div class="field">
-                  <label for="st-from">From</label>
-                  <input id="st-from" data-model="sticker.from" type="text" maxlength="24" placeholder="Alex" spellcheck="false">
-                </div>
-              </fieldset>
-
-              <button type="button" class="link-btn reset-link" id="reset-sample">Restore this template's sample text</button>
-            </section>
-
-            <section class="form-section" aria-labelledby="sec-paper">
-              <div class="section-head"><span class="step-num" aria-hidden="true">04</span><h2 id="sec-paper">Paper &amp; layout</h2></div>
-              <fieldset class="field plain-fieldset">
-                <legend class="field-legend">Paper size</legend>
-                <div class="seg seg-2">
-                  <label class="seg-opt"><input type="radio" name="pagesize" value="letter" checked><span><b>US Letter</b><small>8.5 × 11 in</small></span></label>
-                  <label class="seg-opt"><input type="radio" name="pagesize" value="a4"><span><b>A4</b><small>210 × 297 mm</small></span></label>
-                </div>
-              </fieldset>
-              <fieldset class="field plain-fieldset">
-                <legend class="field-legend">Sheet layout</legend>
-                <div class="seg seg-2">
-                  <label class="seg-opt"><input type="radio" name="layout" value="single" checked><span><b>Single large ticket</b><small>One framed keepsake</small></span></label>
-                  <label class="seg-opt"><input type="radio" name="layout" value="envelope"><span><b>Envelope sheet</b><small>Ticket + fold &amp; cut wrap</small></span></label>
-                </div>
-              </fieldset>
-            </section>
-
-            <section class="form-section form-section-last" aria-labelledby="sec-print">
-              <div class="section-head"><span class="step-num" aria-hidden="true">05</span><h2 id="sec-print">Print &amp; unlock</h2></div>
-              <button type="button" class="btn btn-primary btn-print" id="print-side">
-                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9M7 18H4.5V9h15v9H17M7 14h10v6.5H7V14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-                Print / Save as PDF
-              </button>
-              <p class="print-note">
-                <span class="lock-dot" aria-hidden="true">●</span>
-                Prototype build: print output is sharp and watermark-free.
-                <button type="button" class="link-btn js-unlock" id="unlock-side">Unlock Clean HD PDF — $7.99</button>
-              </p>
-              <p class="sidebar-fineprint">No account. No server. Each template's draft is saved only in this browser (localStorage) — <button type="button" class="link-btn" id="clear-drafts">clear saved drafts</button>. Fonts are bundled — this page works offline.</p>
-            </section>
-          </form>
-        </div>
-      </aside>
-
-      <main class="preview-stage" id="preview">
-        <div class="stage-head screen-only">
-          <span class="stage-title">Live card preview</span>
-          <span class="stage-hint">Every keystroke updates the print sheet</span>
-          <span class="stage-state" id="stage-state" aria-live="polite">PREVIEW · WATERMARK ON</span>
-        </div>
-
-        <div class="paper-frame" id="paper-frame">
-          <div class="paper-scaler" id="paper-scaler">
-          <article class="paper" id="paper" aria-label="Printable surprise gift card sheet">
-              <header class="sheet-top" aria-hidden="true">
-                <span>GIFTPASS · SURPRISE PRINT STUDIO</span>
-                <span class="sheet-top-mid">A SURPRISE IN HAND</span>
-                <span id="sheet-size-label">US LETTER · 8.5 × 11 IN</span>
-              </header>
-
-              <div class="sheet-main">
-                <div class="ticket-stage" id="ticket-stage">
-                  <span class="crop crop-tl" aria-hidden="true"></span>
-                  <span class="crop crop-tr" aria-hidden="true"></span>
-                  <span class="crop crop-bl" aria-hidden="true"></span>
-                  <span class="crop crop-br" aria-hidden="true"></span>
-
-                  <div class="ticket-scaler" id="ticket-scaler">
-                    <!-- ============ 1. VINTAGE GOLD BOARDING PASS ============ -->
-                    <section class="ticket ticket-boarding" data-ticket="boarding" aria-label="Vintage gold surprise boarding pass preview">
-                      <div class="tk-bg" aria-hidden="true"></div>
-                      <div class="tkc-main">
-                        <header class="tkc-top">
-                          <span class="tk-brand">
-                            <svg class="tk-brand-plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3.6 9.8l6.2 2.4L12.2 20 21 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9.8 12.2 4.6-4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-                            <b>GIFTPASS</b><em>SURPRISE AIR</em>
-                          </span>
-                          <span class="tk-doc"><i>Surprise</i><b>Boarding Pass</b></span>
-                        </header>
-
-                        <div class="tkc-pax">
-                          <span class="tk-label">Passenger</span>
-                          <span class="tkc-name" data-bind="boarding.passenger">Sophia Bennett</span>
-                        </div>
-
-                        <div class="tkc-route">
-                          <div class="tkc-end">
-                            <span class="tkc-code" data-bind="boarding.fromCode">JFK</span>
-                            <span class="tkc-city" data-bind="boarding.fromCity">New York</span>
-                          </div>
-                          <div class="tkc-flight-arc" aria-hidden="true">
-                            <svg viewBox="0 0 190 40"><path d="M4 31 C 48 5, 142 5, 186 31" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1.5 5" stroke-linecap="round"/><g transform="translate(102 7) rotate(58)"><path d="M0 10 21 1l-7 16-4.4-6.6L0 10Z" fill="currentColor"/></g></svg>
-                            <span>FIRST CLASS OF SURPRISE</span>
-                          </div>
-                          <div class="tkc-end tkc-end-to">
-                            <span class="tkc-code" data-bind="boarding.toCode">CDG</span>
-                            <span class="tkc-city" data-bind="boarding.toCity">Paris</span>
-                          </div>
-                        </div>
-
-                        <div class="tkc-fields">
-                          <div class="tkc-field">
-                            <span class="tk-label">Date</span>
-                            <span class="tkc-val" data-bind="boarding.depDateMain">Jun 14, 2026</span>
-                            <span class="tkc-sub" data-bind="boarding.depDay">Sunday</span>
-                          </div>
-                          <div class="tkc-field">
-                            <span class="tk-label">Flight · Keepsake</span>
-                            <span class="tkc-val" data-bind="boarding.flightNo">GP 0626</span>
-                            <span class="tkc-sub">Keepsake No. <span data-bind="boarding.serial">0626</span></span>
-                          </div>
-                          <div class="tkc-field tkc-field-sm">
-                            <span class="tk-label">Seat</span>
-                            <span class="tkc-val tkc-val-lg" data-bind="boarding.seat">1A</span>
-                          </div>
-                          <div class="tkc-field tkc-field-sm">
-                            <span class="tk-label">Gate</span>
-                            <span class="tkc-val tkc-val-lg" data-bind="boarding.gate">G7</span>
-                          </div>
-                        </div>
-
-                        <div class="tkc-whisper">
-                          <span class="tk-label">A little whisper</span>
-                          <p class="tkc-whisper-text">“<span data-bind="boarding.whisper">Pack your bags, my love — we leave Friday. ✈</span>” <span class="tkc-from" data-bind="boarding.fromLine" data-from>From: Alex</span></p>
-                        </div>
-
-                        <footer class="tk-legal"><span>SURPRISE GIFT VOUCHER · NOT FOR TRAVEL / ENTRY</span></footer>
-                      </div>
-
-                      <div class="tkc-tear" aria-hidden="true"><span>TEAR</span></div>
-
-                      <aside class="tkc-stub" aria-label="Keepsake stub">
-                        <span class="tkc-stub-no">KEEPSAKE № <b data-bind="boarding.serial">0626</b></span>
-                        <div class="tkc-qr card-code" id="qr-boarding"></div>
-                        <span class="tkc-qr-cap">DECORATIVE CODE · NOT SCANNABLE</span>
-                        <div class="tkc-stub-row">
-                          <div><span class="tk-label">Seat</span><b data-bind="boarding.seat">1A</b></div>
-                          <div><span class="tk-label">Gate</span><b data-bind="boarding.gate">G7</b></div>
-                        </div>
-                        <div class="barcode tkc-barcode" id="barcode-boarding" aria-hidden="true"></div>
-                      </aside>
-                    </section>
-
-                    <!-- ============ 2. LIVE CONCERT / EVENT REVEAL TICKET ============ -->
-                    <section class="ticket ticket-concert" data-ticket="concert" aria-label="Surprise concert or event reveal ticket preview">
-                      <div class="tk-bg" aria-hidden="true"></div>
-                      <div class="tc-glow" aria-hidden="true"></div>
-                      <aside class="tc-stub" aria-label="Ticket stub">
-                        <span class="tc-stub-top">GIFTPASS</span>
-                        <span class="tc-stub-vertical">ADMIT ONE · SURPRISE ·</span>
-                        <span class="tc-stub-no">№ <b data-bind="concert.serial">0822</b></span>
-                        <div class="barcode tc-barcode" id="barcode-concert" aria-hidden="true"></div>
-                      </aside>
-                      <div class="tc-tear" aria-hidden="true"></div>
-                      <div class="tc-main">
-                        <header class="tc-top">
-                          <span class="tc-live">★ LIVE · ONE NIGHT ONLY ★</span>
-                          <span class="tc-presents">GIFTPASS PRESENTS</span>
-                        </header>
-                        <div class="tc-artist-wrap">
-                          <span class="tk-label">You're going to see</span>
-                          <h2 class="tc-artist" data-bind="concert.artist">The Midnight Hours</h2>
-                          <span class="tc-tour">WORLD TOUR · <span data-bind="concert.year">2026</span></span>
-                        </div>
-                        <div class="tc-details">
-                          <div class="tc-detail">
-                            <span class="tk-label">Venue</span>
-                            <span class="tc-val" data-bind="concert.venue">Beacon Theatre</span>
-                            <span class="tc-sub" data-bind="concert.city">New York, NY</span>
-                          </div>
-                          <div class="tc-detail">
-                            <span class="tk-label">Date &amp; time</span>
-                            <span class="tc-val" data-bind="concert.date">Sat, Aug 22, 2026</span>
-                            <span class="tc-sub" data-bind="concert.time">8:00 PM</span>
-                          </div>
-                          <div class="tc-detail tc-detail-seat">
-                            <span class="tk-label">Seat</span>
-                            <span class="tc-val" data-bind="concert.seat">Orch C · Row 4 · Seat 12</span>
-                          </div>
-                        </div>
-                        <div class="tc-message">
-                          <p>“<span data-bind="concert.message">Clear your calendar — you are going to see them live.</span>” <span class="tc-from" data-bind="concert.fromLine" data-from>From: Alex</span></p>
-                        </div>
-                        <div class="tc-bottom">
-                          <span class="tc-extra"><i>★</i> Doors open one hour early · bring your best singing voice <i>★</i></span>
-                          <footer class="tk-legal"><span>SURPRISE GIFT VOUCHER · NOT FOR TRAVEL / ENTRY</span></footer>
-                        </div>
-                      </div>
-                      <div class="tc-seal" aria-hidden="true"><span>SURPRISE!</span></div>
-                    </section>
-
-                    <!-- ============ 3. WEEKEND GETAWAY / HOTEL VOUCHER ============ -->
-                    <section class="ticket ticket-hotel" data-ticket="hotel" aria-label="Weekend getaway or hotel gift voucher preview">
-                      <div class="tk-bg" aria-hidden="true"></div>
-                      <div class="th-frame" aria-hidden="true">
-                        <span class="th-corner th-corner-tl">✦</span>
-                        <span class="th-corner th-corner-tr">✦</span>
-                        <span class="th-corner th-corner-bl">✦</span>
-                        <span class="th-corner th-corner-br">✦</span>
-                      </div>
-                      <div class="th-inner">
-                        <header class="th-head">
-                          <span class="th-eyebrow">GIFTPASS PRESENTS · A LITTLE ESCAPE</span>
-                          <h2 class="th-title">Weekend Getaway</h2>
-                          <span class="th-loc"><i>✦</i> <span data-bind="hotel.location">Big Sur, California</span> <i>✦</i></span>
-                        </header>
-                        <div class="th-entitle">
-                          <span class="tk-label">This voucher is gifted to</span>
-                          <span class="th-guest" data-bind="hotel.guest">Sophia Bennett</span>
-                        </div>
-                        <div class="th-details">
-                          <div class="th-detail th-detail-hotel">
-                            <span class="tk-label">Stay at</span>
-                            <b data-bind="hotel.hotel">The Rosewood Cove</b>
-                          </div>
-                          <div class="th-detail">
-                            <span class="tk-label">Dates</span>
-                            <b data-bind="hotel.dates">Sep 18 – 20, 2026</b>
-                            <span class="th-sub" data-bind="hotel.nights">2 nights</span>
-                          </div>
-                          <div class="th-detail">
-                            <span class="tk-label">Retreat</span>
-                            <b data-bind="hotel.room">Oceanview Suite</b>
-                          </div>
-                        </div>
-                        <div class="th-perks-row">
-                          <span class="tk-label">Little extras included</span>
-                          <ul class="th-perks" id="hotel-perks"></ul>
-                        </div>
-                        <div class="th-message">
-                          <p>“<span data-bind="hotel.message">Two nights of nothing but sea air, slow mornings and you.</span>” <span class="th-from" data-bind="hotel.fromLine" data-from>From: Alex</span></p>
-                        </div>
-                        <footer class="tk-legal"><span>SURPRISE GIFT VOUCHER · NOT FOR TRAVEL / ENTRY</span></footer>
-                      </div>
-                      <div class="th-seal" aria-hidden="true"><span>GIFT</span><b>VOUCHER</b><i>WITH LOVE</i></div>
-                    </section>
-
-                    <!-- ============ 4. FOLDED BIRTHDAY CARD ============ -->
-                    <section class="ticket ticket-birthday" data-ticket="birthday" aria-label="Folded birthday card preview">
-                      <div class="tk-bg" aria-hidden="true"></div>
-                      <div class="tb-cover">
-                        <span class="tb-corner tb-corner-tl" aria-hidden="true"></span>
-                        <span class="tb-corner tb-corner-tr" aria-hidden="true"></span>
-                        <span class="tb-corner tb-corner-bl" aria-hidden="true"></span>
-                        <span class="tb-corner tb-corner-br" aria-hidden="true"></span>
-                        <span class="tb-eyebrow">A LITTLE CELEBRATION</span>
-                        <div class="tb-age"><span class="tb-age-num" data-bind="birthday.ageDisplay">30</span><span class="tb-age-cap">years of you</span></div>
-                        <h2 class="tb-title" data-bind="birthday.title">Happy Birthday!</h2>
-                        <div class="tb-name" data-bind="birthday.recipient">Maya</div>
-                        <p class="tb-sub" data-bind="birthday.coverSub">Go on, open it — a little surprise is waiting inside.</p>
-                        <span class="tb-open">OPEN ME →</span>
-                      </div>
-                      <div class="tb-fold" aria-hidden="true"><span>FOLD HERE · SCORE &amp; FOLD</span></div>
-                      <div class="tb-inside">
-                        <span class="tb-inside-kicker">A NOTE FOR <b data-bind="birthday.recipient">Maya</b></span>
-                        <p class="tb-message" data-bind="birthday.message">Happy 30th, Maya! Here’s to slow mornings, reckless laughter and a year that finally feels like yours. So proud of everything you are.</p>
-                        <div class="tb-sign">
-                          <span class="tb-sign-line" aria-hidden="true" data-from></span>
-                          <span class="tb-from" data-bind="birthday.fromLine" data-from>From: Alex</span>
-                        </div>
-                        <footer class="tk-legal"><span>PERSONAL BIRTHDAY CARD · KEEPSAKE ONLY</span></footer>
-                      </div>
-                    </section>
-
-                    <!-- ============ 5. DINNER DATE / AFTERNOON TEA VOUCHER ============ -->
-                    <section class="ticket ticket-dinner" data-ticket="dinner" aria-label="Dinner date or afternoon tea voucher preview">
-                      <div class="tk-bg" aria-hidden="true"></div>
-                      <div class="td-frame" aria-hidden="true"></div>
-                      <div class="td-main">
-                        <header class="td-top">
-                          <span class="td-eyebrow">GIFTPASS PRESENTS · A TABLE FOR YOU</span>
-                          <span class="td-occasion" data-bind="dinner.occasion">Dinner Date</span>
-                        </header>
-                        <div class="td-hero">
-                          <div class="td-hero-copy">
-                            <span class="tk-label">This table is reserved for</span>
-                            <span class="td-guest" data-bind="dinner.guest">Sophia Bennett</span>
-                            <span class="td-venue" data-bind="dinner.venue">Maison Lumière</span>
-                            <span class="td-cuisine" data-bind="dinner.cuisine">Modern French · Candlelit Bistro</span>
-                          </div>
-                          <div class="td-dateblock">
-                            <span class="tk-label">Save the evening</span>
-                            <b class="td-date" data-bind="dinner.dateLabel">Thu, Dec 31, 2026</b>
-                            <span class="td-time" data-bind="dinner.timeLabel">7:30 PM</span>
-                          </div>
-                        </div>
-                        <div class="td-treats-row">
-                          <span class="tk-label">On the menu · gifted</span>
-                          <ul class="td-treats" id="dinner-treats"></ul>
-                        </div>
-                        <div class="td-whisper">
-                          <p>“<span data-bind="dinner.message">Clear the evening — tonight it is just you, me and a very long dinner.</span>” <span class="td-from" data-bind="dinner.fromLine" data-from>From: Alex</span></p>
-                        </div>
-                        <footer class="tk-legal"><span>SURPRISE GIFT VOUCHER · NOT A PAID BOOKING</span></footer>
-                      </div>
-                      <div class="td-seal" aria-hidden="true"><span>BON</span><b>APPÉTIT</b></div>
-                    </section>
-
-                    <!-- ============ 6. SPA DAY & MASSAGE PASS ============ -->
-                    <section class="ticket ticket-spa" data-ticket="spa" aria-label="Spa day and massage pass preview">
-                      <div class="tk-bg" aria-hidden="true"></div>
-                      <div class="sp-bloom sp-bloom-a" aria-hidden="true"></div>
-                      <div class="sp-bloom sp-bloom-b" aria-hidden="true"></div>
-                      <div class="sp-main">
-                        <header class="sp-top">
-                          <span class="sp-eyebrow">GIFTPASS PRESENTS · TIME TO UNWIND</span>
-                          <span class="sp-brand">Spa Day &amp; Massage</span>
-                        </header>
-                        <div class="sp-entitle">
-                          <span class="tk-label">A little calm, gifted to</span>
-                          <span class="sp-guest" data-bind="spa.guest">Sophia Bennett</span>
-                        </div>
-                        <div class="sp-grid">
-                          <div class="sp-item sp-item-wide"><span class="tk-label">Treatment</span><b data-bind="spa.treatment">Aromatherapy Massage</b></div>
-                          <div class="sp-item"><span class="tk-label">Duration</span><b data-bind="spa.duration">90 min</b></div>
-                          <div class="sp-item"><span class="tk-label">Location</span><b data-bind="spa.place">Serenity Spa · SoHo</b></div>
-                          <div class="sp-item"><span class="tk-label">Valid until</span><b data-bind="spa.expiryLabel">Valid until Mar 31, 2027</b></div>
-                        </div>
-                        <div class="sp-message"><p>“<span data-bind="spa.message">Take a deep breath, switch your phone off and let someone else take care of you for a change.</span>” <span class="sp-from" data-bind="spa.fromLine" data-from>From: Alex</span></p></div>
-                        <footer class="tk-legal"><span>SURPRISE GIFT VOUCHER · NOT A PAID BOOKING</span></footer>
-                      </div>
-                      <div class="sp-seal" aria-hidden="true"><span>BREATHE</span><b>IN</b><i>&amp; OUT</i></div>
-                    </section>
-
-                    <!-- ============ 7. PERSONAL eSIM QR BACKUP CARD ============ -->
-                    <section class="ticket ticket-esim" data-ticket="esim" aria-label="Personal eSIM QR backup card preview">
-                      <div class="tk-bg" aria-hidden="true"></div>
-                      <div class="es-card">
-                        <header class="es-top">
-                          <div class="es-brand"><span class="es-sim" aria-hidden="true"><i></i></span><b>GIFTPASS eSIM</b><em>PERSONAL BACKUP CARD</em></div>
-                          <span class="es-banner">PERSONAL ESIM BACKUP CARD · NOT A CARRIER INVOICE</span>
-                        </header>
-                        <div class="es-body">
-                          <div class="es-info">
-                            <div class="es-tags">
-                              <span class="es-kind" data-bind="esim.kindLabel">DATA-ONLY eSIM</span>
-                              <span class="es-label" data-bind="esim.label">Japan Trip eSIM</span>
-                            </div>
-                            <span class="tk-label">Coverage</span>
-                            <h2 class="es-dest" data-bind="esim.coverage">Japan</h2>
-                            <div class="es-grid">
-                              <div><span class="tk-label">Data Plan</span><b data-bind="esim.data">10 GB</b></div>
-                              <div><span class="tk-label">Validity</span><b data-bind="esim.validity">15 Days</b></div>
-                            </div>
-                            <p class="es-note" data-bind="esim.apnNotes">APN internet · Turn ON Data Roaming after landing.</p>
-                            <span class="es-from" data-bind="esim.fromLine" data-from>From: Alex</span>
-                          </div>
-                          <div class="es-qr-col">
-                            <div class="es-qr-frame">
-                              <div class="es-qr card-code" id="qr-esim" role="img" aria-label="eSIM activation QR code generated on this device"></div>
-                              <img class="es-qr-img" id="esim-qr-img" alt="Uploaded eSIM QR screenshot" hidden>
-                              <div class="es-qr-empty" id="esim-qr-empty" hidden><span>Paste LPA code<br>or upload QR</span></div>
-                            </div>
-                            <span class="es-qr-cap" id="esim-qr-cap">SCAN IN eSIM SETTINGS · GENERATED ON-DEVICE</span>
-                            <code class="es-lpa" data-bind="esim.lpaDisplay">LPA:1$rsp.example.com$MATCHING-ID-DEMO</code>
-                          </div>
-                        </div>
-                        <footer class="es-foot">
-                          <span class="es-privacy">QR code stays 100% on your device</span>
-                          <span class="tk-legal"><span>PERSONAL ESIM BACKUP CARD · NOT A CARRIER INVOICE</span></span>
-                        </footer>
-                      </div>
-                    </section>
-
-                    <!-- ============ 8. SOCIAL PROFILE QR CARD ============ -->
-                    <section class="ticket ticket-social" data-ticket="social" aria-label="Social profile QR card preview">
-                      <div class="tk-bg" aria-hidden="true"></div>
-                      <div class="ts-card">
-                        <div class="ts-info">
-                          <span class="ts-platform"><i class="ts-dot" aria-hidden="true"></i><span data-bind="social.platformLabel">Instagram</span> · PROFILE</span>
-                          <h2 class="ts-name" data-bind="social.nickname">GiftPass Studio</h2>
-                          <span class="ts-handle" data-bind="social.handle">@giftpass.demo</span>
-                          <p class="ts-bio" data-bind="social.bio">Printable surprises &amp; little celebrations — made in your browser.</p>
-                          <span class="ts-url" data-bind="social.urlDisplay">instagram.com/giftpass.demo</span>
-                        </div>
-                        <div class="ts-qr-wrap">
-                          <div class="ts-qr card-code js-social-qr" role="img" aria-label="Social profile QR code generated on this device"></div>
-                          <div class="ts-qr-empty js-social-empty" hidden><span>Enter a full<br>https:// link</span></div>
-                          <span class="ts-scan">SCAN TO OPEN PROFILE</span>
-                        </div>
-                        <footer class="tk-legal ts-legal"><span>Personal Social Card · Generated locally in your browser</span></footer>
-                      </div>
-                      <div class="ts-tent">
-                        <div class="ts-face ts-face-front">
-                          <div class="ts-qr-wrap ts-qr-sm">
-                            <div class="ts-qr card-code js-social-qr" role="img" aria-label="Social profile QR code, front of table tent"></div>
-                            <div class="ts-qr-empty js-social-empty" hidden><span>Enter a full<br>https:// link</span></div>
-                          </div>
-                          <div class="ts-face-copy">
-                            <span class="ts-platform"><i class="ts-dot" aria-hidden="true"></i><span data-bind="social.platformLabel">Instagram</span> · PROFILE</span>
-                            <span class="ts-face-name" data-bind="social.nickname">GiftPass Studio</span>
-                            <span class="ts-face-handle" data-bind="social.handle">@giftpass.demo</span>
-                            <p class="ts-face-bio" data-bind="social.bio">Printable surprises &amp; little celebrations — made in your browser.</p>
-                          </div>
-                          <span class="ts-scan ts-scan-side">SCAN TO OPEN PROFILE</span>
-                          <footer class="tk-legal ts-legal"><span>Personal Social Card · Generated locally in your browser</span></footer>
-                        </div>
-                        <div class="ts-fold-line" aria-hidden="true"><span>FOLD HERE · TABLE TENT</span></div>
-                        <div class="ts-face ts-face-back">
-                          <div class="ts-qr-wrap ts-qr-sm">
-                            <div class="ts-qr card-code js-social-qr" role="img" aria-label="Social profile QR code, back of table tent"></div>
-                            <div class="ts-qr-empty js-social-empty" hidden><span>Enter a full<br>https:// link</span></div>
-                          </div>
-                          <div class="ts-face-copy">
-                            <span class="ts-platform"><i class="ts-dot" aria-hidden="true"></i><span data-bind="social.platformLabel">Instagram</span> · PROFILE</span>
-                            <span class="ts-face-name" data-bind="social.nickname">GiftPass Studio</span>
-                            <span class="ts-face-handle" data-bind="social.handle">@giftpass.demo</span>
-                            <p class="ts-face-bio" data-bind="social.bio">Printable surprises &amp; little celebrations — made in your browser.</p>
-                          </div>
-                          <span class="ts-scan ts-scan-side">SCAN TO OPEN PROFILE</span>
-                          <footer class="tk-legal ts-legal"><span>Personal Social Card · Generated locally in your browser</span></footer>
-                        </div>
-                      </div>
-                    </section>
-
-                    <!-- ============ 9. ALL-OCCASION CARD ============ -->
-                    <section class="ticket ticket-occasion" data-ticket="occasion" aria-label="All-occasion note card preview">
-                      <div class="tk-bg" aria-hidden="true"></div>
-                      <div class="to-fold">
-                        <div class="to-page to-cover">
-                          <span class="to-badge" data-bind="occasion.badge">Thank You</span>
-                          <h2 class="to-title" data-bind="occasion.title">For Everything You Do</h2>
-                          <span class="to-orn" aria-hidden="true">✦</span>
-                          <span class="to-open">A NOTE INSIDE · OPEN ME</span>
-                          <span class="to-from-mini" data-bind="occasion.fromLine" data-from>From: Alex</span>
-                        </div>
-                        <div class="to-foldline" aria-hidden="true"><span>FOLD HERE</span></div>
-                        <div class="to-page to-inside">
-                          <span class="to-kicker">JUST A LITTLE NOTE</span>
-                          <p class="to-message" data-bind="occasion.message">Thank you for always showing up, for the little things you remember, and for making ordinary days feel a lot brighter.</p>
-                          <div class="to-foot-row">
-                            <div class="to-qr-wrap js-occasion-qr-wrap" hidden>
-                              <div class="to-qr card-code js-occasion-qr" role="img" aria-label="Optional QR code generated on this device"></div>
-                              <span class="to-qr-cap">SCAN FOR A LITTLE EXTRA</span>
-                            </div>
-                            <div class="to-sign">
-                              <span class="to-date" data-bind="occasion.dateLabel">Dec 24, 2026</span>
-                              <span class="to-from" data-bind="occasion.fromLine" data-from>From: Alex</span>
-                            </div>
-                          </div>
-                          <footer class="tk-legal"><span>PERSONAL NOTE CARD · PRINTED AT HOME</span></footer>
-                        </div>
-                      </div>
-                      <div class="to-flat">
-                        <span class="to-badge" data-bind="occasion.badge">Thank You</span>
-                        <h2 class="to-title" data-bind="occasion.title">For Everything You Do</h2>
-                        <span class="to-orn" aria-hidden="true">✦</span>
-                        <p class="to-message" data-bind="occasion.message">Thank you for always showing up, for the little things you remember, and for making ordinary days feel a lot brighter.</p>
-                        <div class="to-foot-row to-foot-row-flat">
-                          <div class="to-qr-wrap js-occasion-qr-wrap" hidden>
-                            <div class="to-qr card-code js-occasion-qr" role="img" aria-label="Optional QR code generated on this device"></div>
-                          </div>
-                          <div class="to-sign">
-                            <span class="to-date" data-bind="occasion.dateLabel">Dec 24, 2026</span>
-                            <span class="to-from" data-bind="occasion.fromLine" data-from>From: Alex</span>
-                          </div>
-                        </div>
-                        <footer class="tk-legal"><span>PERSONAL NOTE CARD · PRINTED AT HOME</span></footer>
-                      </div>
-                    </section>
-
-                    <!-- ============ 10. INVITATION CARD ============ -->
-                    <section class="ticket ticket-invitation" data-ticket="invitation" aria-label="Invitation card preview">
-                      <div class="tk-bg" aria-hidden="true"></div>
-                      <div class="ti-frame" aria-hidden="true"></div>
-                      <div class="ti-main">
-                        <div class="ti-content">
-                          <span class="ti-preset" data-bind="invitation.preset">Wedding</span>
-                          <h2 class="ti-title" data-bind="invitation.title">Maya &amp; Leo Are Getting Married</h2>
-                          <span class="ti-hosts" data-bind="invitation.hosts">Together with their families · Maya Chen &amp; Leo Wong</span>
-                          <div class="ti-when">
-                            <div class="ti-when-item"><span class="tk-label">Date</span><b data-bind="invitation.dateLabel">Sat, May 22, 2027</b></div>
-                            <div class="ti-when-item"><span class="tk-label">Time</span><b data-bind="invitation.timeLabel">4:30 PM</b></div>
-                          </div>
-                          <div class="ti-where">
-                            <span class="tk-label">Venue</span>
-                            <b data-bind="invitation.venue">The Garden Pavilion</b>
-                            <span class="ti-address" data-bind="invitation.address">128 Rosewood Lane, Napa Valley, CA</span>
-                          </div>
-                          <span class="ti-notes" data-bind="invitation.notes">Black tie · Adults-only celebration · RSVP by May 1</span>
-                        </div>
-                        <aside class="ti-rsvp js-inv-rsvp-wrap" hidden>
-                          <div class="ti-qr card-code js-invitation-qr" role="img" aria-label="RSVP or map QR code generated on this device"></div>
-                          <span class="tk-label">RSVP · MAP</span>
-                          <span class="ti-link" data-bind="invitation.rsvpDisplay">example.com/rsvp</span>
-                          <span class="ti-scan">SCAN TO RSVP<br>OR FIND THE WAY</span>
-                        </aside>
-                        <footer class="tk-legal"><span>PERSONAL INVITATION CARD · KEEPSAKE PRINT</span></footer>
-                      </div>
-                    </section>
-
-                    <!-- ============ 11. DIGITAL / SOFTWARE GIFT CARD ============ -->
-                    <section class="ticket ticket-giftcard" data-ticket="giftcard" aria-label="Digital gift card preview">
-                      <div class="tk-bg" aria-hidden="true"></div>
-                      <div class="gc-card">
-                        <header class="gc-top">
-                          <span class="gc-brand">GIFTPASS <i>DIGITAL GIFT</i></span>
-                          <span class="gc-preset" data-bind="giftcard.preset">Software Gift</span>
-                        </header>
-                        <div class="gc-main">
-                          <div class="gc-left">
-                            <span class="tk-label">A gift for</span>
-                            <span class="gc-recipient" data-bind="giftcard.recipient">Maya Chen</span>
-                            <span class="gc-service" data-bind="giftcard.service">Fieldnotes Pro</span>
-                            <span class="gc-value" data-bind="giftcard.value">12 Months</span>
-                            <p class="gc-message">“<span data-bind="giftcard.message">A whole year of your favourite notebook — enjoy every page of it.</span>” <span class="gc-from" data-bind="giftcard.fromLine" data-from>From: Alex</span></p>
-                          </div>
-                          <div class="gc-right">
-                            <div class="gc-code-box">
-                              <span class="tk-label">Activation code · license key</span>
-                              <div class="gc-code" id="gc-code" data-bind="giftcard.codeDisplay">GP2X-9K4M-7QW2-8Z1A</div>
-                              <span class="gc-code-hint">100% private · code never leaves your device</span>
-                            </div>
-                            <p class="gc-note" data-bind="giftcard.note">Redeem in the app under Settings → Account → Redeem code.</p>
-                            <div class="gc-qr-row js-gc-link-wrap" hidden>
-                              <div class="gc-qr card-code js-giftcard-qr" role="img" aria-label="Redemption link QR code generated on this device"></div>
-                              <span class="gc-qr-cap"><span class="tk-label">Scan to redeem</span><span class="gc-link-url" data-bind="giftcard.linkDisplay">example.com/redeem</span></span>
-                            </div>
-                          </div>
-                        </div>
-                        <footer class="gc-foot"><span class="tk-legal"><span>PERSONAL GIFT PRESENTATION CARD · NOT ISSUED BY ANY BRAND</span></span></footer>
-                      </div>
-                    </section>
-
-                    <!-- ============ 12. STICKER PACK GIFT CARD ============ -->
-                    <section class="ticket ticket-sticker" data-ticket="sticker" aria-label="Sticker pack gift card preview">
-                      <div class="tk-bg" aria-hidden="true"></div>
-                      <div class="st-card">
-                        <header class="st-top">
-                          <span class="st-eyebrow">GIFTPASS PRESENTS · A LITTLE PACK OF JOY</span>
-                          <span class="st-platform-chip"><span data-bind="sticker.platform">LINE</span> STICKER PACK</span>
-                        </header>
-                        <div class="st-body">
-                          <div class="st-art">
-                            <div class="st-art-default" id="sticker-art-default" aria-hidden="true">
-                              <svg viewBox="0 0 200 200">
-                                <path class="st-bubble st-bubble-1" d="M28 44a26 26 0 0 1 26-26h60a26 26 0 0 1 26 26v42a26 26 0 0 1-26 26H76l-22 20v-20h-0a26 26 0 0 1-26-26V44Z"/>
-                                <circle class="st-eye" cx="70" cy="62" r="6"/>
-                                <circle class="st-eye" cx="110" cy="62" r="6"/>
-                                <path class="st-smile" d="M68 82c12 12 32 12 44 0"/>
-                                <path class="st-bubble st-bubble-2" d="M104 114h54a22 22 0 0 1 22 22v26a22 22 0 0 1-22 22h-6v16l-18-16h-30a22 22 0 0 1-22-22v-26a22 22 0 0 1 22-22Z"/>
-                                <path class="st-heart" d="M131 146c-6-7-16-3-16 5 0 8 16 16 16 16s16-8 16-16c0-8-10-12-16-5Z"/>
-                                <path class="st-spark" d="m40 150 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/>
-                                <path class="st-spark" d="m168 46 2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5 2.5-6Z"/>
-                              </svg>
-                            </div>
-                            <img class="st-art-img" id="sticker-preview-img" alt="Uploaded sticker pack preview" hidden>
-                          </div>
-                          <div class="st-copy">
-                            <span class="tk-label">A sticker pack for</span>
-                            <span class="st-recipient" data-bind="sticker.recipient">Maya</span>
-                            <h2 class="st-pack" data-bind="sticker.packName">Bubble Bear Vol. 1</h2>
-                            <p class="st-message">“<span data-bind="sticker.message">A little pack of silly faces for every mood — enjoy!</span>” <span class="st-from" data-bind="sticker.fromLine" data-from>From: Alex</span></p>
-                            <div class="st-link js-sticker-link-wrap" hidden>
-                              <div class="st-qr card-code js-sticker-qr" role="img" aria-label="Sticker pack link QR code generated on this device"></div>
-                              <span class="st-link-copy"><span class="tk-label">Claim · store link</span><span class="st-link-url" data-bind="sticker.linkDisplay">example.com/sticker-pack</span></span>
-                            </div>
-                          </div>
-                        </div>
-                        <footer class="tk-legal"><span>Personal Gift Card · Not Issued by Any Messaging App</span></footer>
-                      </div>
-                    </section>
-
-                    <!-- Preview watermark overlay -->
-                    <div class="ticket-watermark" id="ticket-watermark" aria-hidden="true">
-                      <div class="wm-inner">
-                        <span>PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS</span>
-                        <span>PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS</span>
-                        <span>PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS</span>
-                        <span>PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS</span>
-                        <span>PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS</span>
-                        <span>PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <p class="ticket-caption">
-                  <span class="cap-single">TRIM ON THE CORNER MARKS · KEEP ON THE SHEET OR FRAME IT</span>
-                  <span class="cap-envelope">ONE-SHEET REVEAL · CARD ON TOP · FOLDING ENVELOPE BELOW · PRINT AT 100%</span>
-                </p>
-
-                <section class="envelope-sheet" aria-label="Printable folding gift envelope template">
-                  <p class="env-instructions"><span aria-hidden="true">✂</span> CUT ALONG THE DASHED OUTLINE · SCORE &amp; FOLD ON THE DOTTED LINES · PLACE YOUR CARD FACE-DOWN ON THE CENTER PANEL</p>
-                  <div class="envelope-art">
-                    <svg viewBox="0 0 704 500" role="img" aria-label="Foldable gift envelope template with dashed cut outline and dotted fold lines">
-                      <path class="env-flap" d="M92 100 L92 50 L352 6 L612 50 L612 100 Z"/>
-                      <path class="env-flap" d="M92 400 L612 400 L556 492 L148 492 Z"/>
-                      <path class="env-flap" d="M92 100 L0 120 L0 380 L92 400 Z"/>
-                      <path class="env-flap" d="M612 100 L704 120 L704 380 L612 400 Z"/>
-                      <rect class="env-panel" x="92" y="100" width="520" height="300"/>
-                      <g class="env-fold">
-                        <line x1="92" y1="100" x2="612" y2="100"/>
-                        <line x1="92" y1="400" x2="612" y2="400"/>
-                        <line x1="92" y1="100" x2="92" y2="400"/>
-                        <line x1="612" y1="100" x2="612" y2="400"/>
-                      </g>
-                      <path class="env-cut" d="M92 100 L92 50 L352 6 L612 50 L612 100 L704 120 L704 380 L612 400 L556 492 L148 492 L92 400 L0 380 L0 120 Z"/>
-                      <g class="env-label">
-                        <text class="env-brand" x="352" y="206">GIFTPASS</text>
-                        <text class="env-kicker" x="352" y="236">GIFT ENVELOPE · ONE SURPRISE INSIDE</text>
-                        <text class="env-note" x="352" y="266">Lay your card face-down on this panel, then fold</text>
-                        <text class="env-note" x="352" y="284">the side flaps in, the bottom flap up, and seal with the point.</text>
-                        <text class="env-side" transform="translate(60 250) rotate(-90)">FOLD SIDE FLAP IN</text>
-                        <text class="env-side" transform="translate(644 250) rotate(90)">FOLD SIDE FLAP IN</text>
-                        <text class="env-flap-txt" x="352" y="70">FOLD TOP POINT DOWN</text>
-                        <text class="env-flap-txt" x="352" y="452">FOLD BOTTOM FLAP UP</text>
-                        <text class="env-serif" x="352" y="334">“The best surprises fit in a small envelope.”</text>
-                        <text class="env-url" x="352" y="374">GIFTPASS.GITHUB.IO · 100% PRIVATE</text>
-                      </g>
-                    </svg>
-                  </div>
-                </section>
-              </div>
-
-              <footer class="sheet-foot" aria-hidden="true">
-                <span>giftpass.github.io · 100% private · made in your browser</span>
-                <span id="sheet-layout-label">SINGLE FRAMED TICKET · PRINT AT 100%</span>
-              </footer>
-            </article>
-          </div>
-        </div>
-
-        <p class="stage-tip screen-only">
-          <span class="tip-dot" aria-hidden="true"></span>
-          Tip: turn on <b>Background graphics</b> in your print dialog for full colour.
-        </p>
-      </main>
+  <header class="site-header" data-contrast-bg="#0d121d">
+    <div class="bar">
+      <a class="brand" href="/" aria-label="GiftPass home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 9.5A2.5 2.5 0 0 1 6.5 7h19A2.5 2.5 0 0 1 28 9.5v3.2a2.8 2.8 0 0 0 0 5.6v4.2A2.5 2.5 0 0 1 25.5 25h-19A2.5 2.5 0 0 1 4 22.5v-4.2a2.8 2.8 0 0 0 0-5.6V9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19.5 7v18" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.2 2.6"/><path d="m8 13.5 5 2.5-5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-copy"><span class="brand-name">GiftPass</span><span class="brand-sub">Surprise Print Studio</span></span></a>
+      <p class="privacy-badge" id="privacy-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.6v6.1c0 4.6 3.1 8.5 7.5 9.8 4.4-1.3 7.5-5.2 7.5-9.8V5.6L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8.6 12 2.3 2.4 4.5-4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>100% Private · Zero uploads<span class="badge-extra"> · Works offline</span></span></p>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#templates">Templates</a>
+        <a href="#guides">Guides</a>
+        <a class="nav-cta" href="/boarding-pass/">Open studio →</a>
+      </nav>
     </div>
+  </header>
 
-    <button type="button" class="float-cta js-unlock screen-only" id="unlock-float">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
-      Unlock Clean HD PDF — $7.99 One-Time
-    </button>
+  <main>
+    <section class="hero" data-contrast-bg="#0c1018">
+      <div class="wrap">
+        <p class="kicker">100% IN-BROWSER · NO ACCOUNT · NO UPLOADS</p>
+        <h1>Printable Surprise Gift Passes, Birthday Cards, Invitations &amp; QR Cards</h1>
+        <p class="hero-lead">Give the news before the gift. GiftPass turns a hidden trip, a birthday, a long dinner, a party invitation or a digital subscription into a printed keepsake card they can hold, unfold and keep — all made in your browser.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="/boarding-pass/">Open the boarding pass studio</a>
+          <a class="btn btn-ghost" href="#templates">Browse 13 templates</a>
+        </div>
+        <ul class="hero-stats">
+          <li><b>13</b> dedicated template studios</li>
+          <li><b>39</b> card design presets</li>
+          <li><b>12</b> one-click styles</li>
+          <li><b>0</b> uploads · works offline</li>
+        </ul>
+      </div>
+    </section>
 
-    <footer class="page-footer">
-      <div class="footer-inner">
-        <section class="footer-intro" aria-labelledby="seo-title">
-          <p class="footer-kicker">FREE PREVIEW · NO ACCOUNT · WORKS OFFLINE</p>
-          <h1 class="seo-title" id="seo-title">Printable Surprise Gift Passes, Birthday Cards, Invitations &amp; QR Cards</h1>
-          <p class="footer-lead">Give the news before the gift. GiftPass turns a hidden trip, a birthday, a long dinner, a party invitation or a digital subscription into a printed keepsake card they can hold, unfold and keep. Pick from twelve templates — surprise boarding passes, concert reveal tickets, getaway, dinner and spa vouchers, folded birthday cards, all-occasion notes, invitations, personal eSIM backup QR cards, social profile QR cards, software gift cards and sticker-pack gift cards — then choose a palette and one of three card-style presets per category. Everything happens in your browser: names, dates, activation codes, uploaded screenshots and little love notes never leave your device.</p>
-          <div class="feature-row">
-            <div class="feature-card">
-              <span class="feature-ico" aria-hidden="true">✂</span>
-              <b>Twelve templates, one studio</b>
-              <p>Boarding pass, concert ticket, getaway, dinner, spa, folded birthday card, all-occasion card, invitation, eSIM backup, social profile, digital gift and sticker-pack cards.</p>
-            </div>
-            <div class="feature-card">
-              <span class="feature-ico" aria-hidden="true">✦</span>
-              <b>Foil, ink &amp; paper — 36 style presets</b>
-              <p>Four rich palettes plus three distinct looks for every category — vintage prints, linen, neon, letterpress, Swiss minimal and more, all pure CSS with zero image requests.</p>
-            </div>
-            <div class="feature-card">
-              <span class="feature-ico" aria-hidden="true">◈</span>
-              <b>Private by design</b>
-              <p>No accounts, no uploads and no tracking. QR codes are generated locally by a built-in encoder, uploaded images stay in memory, and fonts are self-hosted for offline use.</p>
-            </div>
-          </div>
-        </section>
+    <section class="section" id="templates" aria-labelledby="templates-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="templates-title">13 surprise templates, each its own studio</h2>
+          <p>Pick a card, edit it live, print or save a PDF. Nothing is uploaded.</p>
+        </div>
+        <div class="filter-scroll" role="tablist" aria-label="Filter templates by category">
+        <button type="button" class="filter-chip is-active" role="tab" data-filter="all" aria-selected="true">All <span>13</span></button>
+        <button type="button" class="filter-chip" role="tab" data-filter="travel" aria-selected="false">Travel <span>3</span></button>
+        <button type="button" class="filter-chip" role="tab" data-filter="events" aria-selected="false">Events &amp; dining <span>3</span></button>
+        <button type="button" class="filter-chip" role="tab" data-filter="cards" aria-selected="false">Cards &amp; gifts <span>7</span></button>
+        </div>
+        <ul class="template-wall" id="template-wall">
+        <li class="wall-card" data-cat="travel">
+          <a href="/boarding-pass/">
+            <span class="wall-thumb"><img src="/thumbs/boarding-pass-480.webp" width="480" height="293" loading="eager" decoding="async" alt="Vintage Boarding Pass template — real preview thumbnail"></span>
+            <span class="wall-copy"><b>Vintage Boarding Pass</b><small>Vintage gold trip reveal</small><span class="wall-go">Open studio →</span></span>
+          </a>
+        </li>
+        <li class="wall-card" data-cat="events">
+          <a href="/concert-ticket/">
+            <span class="wall-thumb"><img src="/thumbs/concert-ticket-480.webp" width="480" height="293" loading="eager" decoding="async" alt="Concert Reveal template — real preview thumbnail"></span>
+            <span class="wall-copy"><b>Concert Reveal</b><small>Live show &amp; event ticket</small><span class="wall-go">Open studio →</span></span>
+          </a>
+        </li>
+        <li class="wall-card" data-cat="travel">
+          <a href="/hotel-voucher/">
+            <span class="wall-thumb"><img src="/thumbs/hotel-voucher-480.webp" width="480" height="293" loading="eager" decoding="async" alt="Getaway Voucher template — real preview thumbnail"></span>
+            <span class="wall-copy"><b>Getaway Voucher</b><small>Hotel, spa or weekend away</small><span class="wall-go">Open studio →</span></span>
+          </a>
+        </li>
+        <li class="wall-card" data-cat="cards">
+          <a href="/birthday-card/">
+            <span class="wall-thumb"><img src="/thumbs/birthday-card-480.webp" width="480" height="293" loading="eager" decoding="async" alt="Folded Birthday Card template — real preview thumbnail"></span>
+            <span class="wall-copy"><b>Folded Birthday Card</b><small>Print, fold &amp; hand over</small><span class="wall-go">Open studio →</span></span>
+          </a>
+        </li>
+        <li class="wall-card" data-cat="events">
+          <a href="/dinner-voucher/">
+            <span class="wall-thumb"><img src="/thumbs/dinner-voucher-480.webp" width="480" height="293" loading="lazy" decoding="async" alt="Dinner Date Voucher template — real preview thumbnail"></span>
+            <span class="wall-copy"><b>Dinner Date Voucher</b><small>Dinner date or afternoon tea</small><span class="wall-go">Open studio →</span></span>
+          </a>
+        </li>
+        <li class="wall-card" data-cat="cards">
+          <a href="/spa-pass/">
+            <span class="wall-thumb"><img src="/thumbs/spa-pass-480.webp" width="480" height="293" loading="lazy" decoding="async" alt="Spa Day &amp; Massage template — real preview thumbnail"></span>
+            <span class="wall-copy"><b>Spa Day &amp; Massage</b><small>Calm, soft &amp; restorative</small><span class="wall-go">Open studio →</span></span>
+          </a>
+        </li>
+        <li class="wall-card" data-cat="travel">
+          <a href="/esim-qr-card/">
+            <span class="wall-thumb"><img src="/thumbs/esim-qr-card-480.webp" width="480" height="293" loading="lazy" decoding="async" alt="eSIM QR Backup Card template — real preview thumbnail"></span>
+            <span class="wall-copy"><b>eSIM QR Backup Card</b><small>Local QR · passport/wallet size</small><span class="wall-go">Open studio →</span></span>
+          </a>
+        </li>
+        <li class="wall-card" data-cat="cards">
+          <a href="/social-qr-card/">
+            <span class="wall-thumb"><img src="/thumbs/social-qr-card-480.webp" width="480" height="293" loading="lazy" decoding="async" alt="Social Profile QR Card template — real preview thumbnail"></span>
+            <span class="wall-copy"><b>Social Profile QR Card</b><small>Card or mini table tent</small><span class="wall-go">Open studio →</span></span>
+          </a>
+        </li>
+        <li class="wall-card" data-cat="cards">
+          <a href="/greeting-card/">
+            <span class="wall-thumb"><img src="/thumbs/greeting-card-480.webp" width="480" height="293" loading="lazy" decoding="async" alt="All-Occasion Card template — real preview thumbnail"></span>
+            <span class="wall-copy"><b>All-Occasion Card</b><small>Thank you, congrats &amp; more</small><span class="wall-go">Open studio →</span></span>
+          </a>
+        </li>
+        <li class="wall-card" data-cat="events">
+          <a href="/invitation/">
+            <span class="wall-thumb"><img src="/thumbs/invitation-480.webp" width="480" height="293" loading="lazy" decoding="async" alt="Invitation Card template — real preview thumbnail"></span>
+            <span class="wall-copy"><b>Invitation Card</b><small>Wedding, party, dinner &amp; more</small><span class="wall-go">Open studio →</span></span>
+          </a>
+        </li>
+        <li class="wall-card" data-cat="cards">
+          <a href="/gift-card/">
+            <span class="wall-thumb"><img src="/thumbs/gift-card-480.webp" width="480" height="293" loading="lazy" decoding="async" alt="Digital Gift Card template — real preview thumbnail"></span>
+            <span class="wall-copy"><b>Digital Gift Card</b><small>Subscription, key &amp; code</small><span class="wall-go">Open studio →</span></span>
+          </a>
+        </li>
+        <li class="wall-card" data-cat="cards">
+          <a href="/sticker-gift-card/">
+            <span class="wall-thumb"><img src="/thumbs/sticker-gift-card-480.webp" width="480" height="293" loading="lazy" decoding="async" alt="Sticker Pack Gift Card template — real preview thumbnail"></span>
+            <span class="wall-copy"><b>Sticker Pack Gift Card</b><small>Chat stickers &amp; emoji packs</small><span class="wall-go">Open studio →</span></span>
+          </a>
+        </li>
+        <li class="wall-card" data-cat="cards">
+          <a href="/phone-wallpaper/">
+            <span class="wall-thumb"><img src="/thumbs/phone-wallpaper-480.webp" width="480" height="293" loading="lazy" decoding="async" alt="Phone Wallpaper template — real preview thumbnail"></span>
+            <span class="wall-copy"><b>Phone Wallpaper</b><small>9:16 lock-screen quote</small><span class="wall-go">Open studio →</span></span>
+          </a>
+        </li>
+        </ul>
+      </div>
+    </section>
 
-        <section class="faq-section" aria-labelledby="faq-title">
+    <div class="wrap"><div class="ad-slot" data-ad-slot="home-mid" aria-hidden="true"><span>Ad space · reserved</span></div></div>
+
+    <section class="section" id="guides" aria-labelledby="guides-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="guides-title">Scene guides</h2>
+          <p>Ideas, wording and printing tips for the three most popular surprises.</p>
+        </div>
+        <div class="guide-grid">
+        <a class="guide-card" href="/guides/how-to-reveal-a-surprise-trip/">
+          <span class="k">TRAVEL REVEAL GUIDE</span>
+          <b>How to Reveal a Surprise Trip with a Printable Boarding Pass</b>
+          <p>Plan a surprise trip reveal step by step: pick the moment, make a printable boarding pass or getaway voucher, and deliver it in person or by link.</p>
+          <span class="more">Read the guide →</span>
+        </a>
+        <a class="guide-card" href="/guides/printable-birthday-card-ideas/">
+          <span class="k">BIRTHDAY CARD GUIDE</span>
+          <b>Printable Birthday Card Ideas: Folded Cards They Keep</b>
+          <p>Printable birthday card ideas you can make at home in minutes: folded keepsake cards, age badges, colour palettes, messages that land and printing tips.</p>
+          <span class="more">Read the guide →</span>
+        </a>
+        <a class="guide-card" href="/guides/travel-esim-qr-backup-card/">
+          <span class="k">TRAVEL eSIM GUIDE</span>
+          <b>Travel eSIM QR Backup Card: Why Print One Before You Fly</b>
+          <p>What a travel eSIM QR backup card is, when you need one, how to make it locally from your LPA string or a screenshot, and how to keep the code safe.</p>
+          <span class="more">Read the guide →</span>
+        </a>
+        <a class="guide-card" href="/guides/phone-wallpaper-sizes-guide/">
+          <span class="k">PHONE WALLPAPER GUIDE</span>
+          <b>How to Find Your Phone Screen Resolution (iPhone, Android &amp; Quick Sizes)</b>
+          <p>Find your phone's exact screen resolution in seconds: step-by-step on iPhone, Pixel, Samsung and Xiaomi, a Google trick, quick sizes and lock-screen tips.</p>
+          <span class="more">Read the guide →</span>
+        </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head">
           <h2 id="faq-title">GiftPass questions, answered</h2>
-          <div class="faq-grid">
-            <article class="faq-item">
-              <h3>Is GiftPass really private — do my details leave my device?</h3>
-              <p>Yes. GiftPass runs entirely in your browser as a static page. Names, dates, messages, eSIM codes and uploaded QR screenshots are processed on your device and never uploaded to a server. Each template keeps its own draft in this browser's local storage only, and you can clear those drafts any time — the page also keeps working offline.</p>
-            </article>
-            <article class="faq-item">
-              <h3>Is the surprise boarding pass a real flight ticket?</h3>
-              <p>No. Every design is a keepsake surprise gift card, not an official document. Ticket-style designs carry the printed line “SURPRISE GIFT VOUCHER · NOT FOR TRAVEL / ENTRY”. The decorative code on the stub is not scannable, and the ticket cannot be used for travel, admission or any booking.</p>
-            </article>
-            <article class="faq-item">
-              <h3>Does the eSIM backup card connect to a carrier or install anything?</h3>
-              <p>No. The eSIM card is a personal backup card: paste your own LPA:1$ activation string or upload a screenshot, and GiftPass draws the QR code locally in your browser. It never contacts a carrier, never activates a plan and prints the notice “PERSONAL ESIM BACKUP CARD · NOT A CARRIER INVOICE”. Uploaded images stay in memory on your device and are not saved.</p>
-            </article>
-            <article class="faq-item">
-              <h3>How do the social, invitation and gift-card QR codes work?</h3>
-              <p>Each QR code is generated offline by a small built-in encoder from a full http:// or https:// link you enter — no QR service, no image upload and no network request. Leave a link empty and its QR code is hidden. A Social Profile QR Card opens your profile when scanned with a phone camera.</p>
-            </article>
-            <article class="faq-item">
-              <h3>Can I print a folded birthday card, table tent or invitation at home?</h3>
-              <p>Yes. Pick US Letter or A4, click Print / Save as PDF and keep the scale at 100% with background graphics turned on. Folded cards and invitations include a dashed fold line, the Social Profile QR Card has a mini table-tent layout with its own fold line, and every template exports to a single-page vector PDF with the folding envelope sheet option.</p>
-            </article>
-            <article class="faq-item">
-              <h3>What does the $7.99 one-time unlock include?</h3>
-              <p>The planned one-time unlock (Stripe or Lemon Squeezy checkout, no subscription) gives you the clean, high-resolution, watermark-free PDF in US Letter and A4, including the folding envelope sheet. Checkout is not connected in this prototype, so no payment is taken yet.</p>
-            </article>
-          </div>
-        </section>
-
-        <div class="footer-bottom">
-          <span>© 2026 GiftPass · Keepable gift cards, invitations &amp; QR cards — not real tickets.</span>
-          <span>100% in-browser · Zero uploads · Works offline</span>
+        </div>
+        <div class="faq-home">
+          <article class="faq-item">
+            <h3>Is GiftPass really private — do my details leave my device?</h3>
+            <p>Yes. GiftPass runs entirely in your browser as a static page. Names, dates, messages, eSIM strings and uploaded QR screenshots are processed on your device and never uploaded to a server. Each template keeps its own draft in this browser's local storage only, and you can clear those drafts any time. There is no account, no uploads — anonymous aggregate analytics only, counted without advertising cookies.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Is the surprise boarding pass a real flight ticket?</h3>
+            <p>No. Every design is a keepsake surprise gift card, not an official document. Ticket-style designs carry the printed line “SURPRISE GIFT VOUCHER · NOT FOR TRAVEL / ENTRY”. The decorative code on the stub is not scannable, and the ticket cannot be used for travel, admission or any booking.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Does the eSIM backup card connect to a carrier or install anything?</h3>
+            <p>No. The eSIM card is a personal backup card: paste your own LPA:1$ activation string or add a screenshot, and GiftPass draws the QR code locally in your browser. It never contacts a carrier, never activates a plan and prints the notice “PERSONAL ESIM BACKUP CARD · NOT A CARRIER INVOICE”. Uploaded images stay in memory on your device and are not saved.</p>
+          </article>
+          <article class="faq-item">
+            <h3>How do the social, invitation and gift-card QR codes work?</h3>
+            <p>Each QR code is generated offline by a small built-in encoder from a full http:// or https:// link you enter — no QR service, no image upload and no network request. Leave a link empty and its QR code is hidden. A Social Profile QR Card opens your profile when scanned with a phone camera.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Can I print a folded birthday card, table tent or invitation at home?</h3>
+            <p>Yes. Pick US Letter or A4, click Print / Save as PDF and keep the scale at 100% with background graphics turned on. Folded cards and invitations include a dashed fold line, the Social Profile QR Card has a mini table-tent layout with its own fold line, and every template exports to a single-page vector PDF with an optional folding envelope sheet.</p>
+          </article>
+          <article class="faq-item">
+            <h3>What does the $2.99 one-time unlock include, and how do share links handle private data?</h3>
+            <p>The preview is clean and free, and the free, ad-supported export is 1× — Print / PDF, PNG and JPG — with a slim “Made with GiftPass · giftpass.github.io” brand strip at the bottom. The planned one-time $2.99 unlock (no subscription, no time limit) removes that strip and unlocks 3× HD PNG and vector PDF (with a text layer) export. Checkout (Creem or Stripe, with a signed unlock code verified by a Cloudflare Worker) launches soon — no payment is taken today and nothing is unlocked early. Share links encode the card's non-secret fields after the # in the URL: for your privacy, codes &amp; images are not included in share links.</p>
+          </article>
         </div>
       </div>
-    </footer>
-  </div>
+    </section>
+  </main>
 
-  <div class="modal-backdrop" id="unlock-modal" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="unlock-title" aria-describedby="unlock-desc">
-      <button type="button" class="modal-x" id="modal-x" aria-label="Close unlock details">×</button>
-      <p class="modal-eyebrow">ONE-TIME UNLOCK · NO SUBSCRIPTION</p>
-      <h2 id="unlock-title">Clean HD PDF — <span class="modal-amount">$7.99</span></h2>
-      <p class="modal-lead" id="unlock-desc">Print-shop quality, watermark-free, and yours to keep.</p>
-      <ul class="modal-list">
-        <li>Clean, high-resolution PDF with no preview watermark</li>
-        <li>US Letter &amp; A4 · single large ticket or folding envelope sheet</li>
-        <li>Keep editing your wording and re-download any time</li>
-      </ul>
-      <div class="modal-note">
-        <b>Prototype note — checkout is not connected yet.</b>
-        <p>No payment is taken and no email is collected. The live store will check out through Stripe or Lemon Squeezy and send your receipt with the clean PDF. In this build, <b>Print / Save as PDF</b> already exports sharp and watermark-free, and the <b>Demo: Toggle Watermark</b> switch previews it on screen.</p>
+  <footer class="site-footer" data-contrast-bg="#090c13">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <h3>GiftPass</h3>
+          <p>Printable surprise gift passes, folded birthday cards, invitations, vouchers and local QR cards — made in your browser. No account, no uploads — anonymous aggregate analytics only, and analytics stay off in the EEA, UK and Switzerland until you accept.</p>
+          <p>Every design is a personal keepsake, not a real ticket, booking or brand-issued card.</p>
+        </div>
+        <div>
+          <h3>Templates</h3>
+          <ul><li><a href="/boarding-pass/">Vintage Boarding Pass</a></li><li><a href="/concert-ticket/">Concert Reveal</a></li><li><a href="/hotel-voucher/">Getaway Voucher</a></li><li><a href="/birthday-card/">Folded Birthday Card</a></li><li><a href="/dinner-voucher/">Dinner Date Voucher</a></li><li><a href="/spa-pass/">Spa Day &amp; Massage</a></li><li><a href="/esim-qr-card/">eSIM QR Backup Card</a></li><li><a href="/social-qr-card/">Social Profile QR Card</a></li><li><a href="/greeting-card/">All-Occasion Card</a></li><li><a href="/invitation/">Invitation Card</a></li><li><a href="/gift-card/">Digital Gift Card</a></li><li><a href="/sticker-gift-card/">Sticker Pack Gift Card</a></li><li><a href="/phone-wallpaper/">Phone Wallpaper</a></li></ul>
+        </div>
+        <div>
+          <h3>Guides &amp; info</h3>
+          <ul><li><a href="/guides/how-to-reveal-a-surprise-trip/">Travel Reveal Guide</a></li><li><a href="/guides/printable-birthday-card-ideas/">Birthday Card Guide</a></li><li><a href="/guides/travel-esim-qr-backup-card/">Travel Esim Guide</a></li><li><a href="/guides/phone-wallpaper-sizes-guide/">Phone Wallpaper Guide</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li><li><a href="/contact/">Contact</a></li><li><button type="button" class="foot-link" data-open-consent>Cookie preferences</button></li></ul>
+        </div>
       </div>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-primary" id="modal-clean">Preview without watermark</button>
-        <button type="button" class="btn btn-soft" id="modal-close">Back to my ticket</button>
+      <div class="bottom">
+        <span>© 2026 GiftPass · Keepable gift cards, invitations &amp; QR cards — not real tickets.</span>
+        <span>100% in-browser · Zero uploads · Works offline</span>
       </div>
+    </div>
+  </footer>
+
+  <div class="consent-bar" id="consent-bar" role="region" aria-label="Privacy preferences" hidden>
+    <p>GiftPass counts anonymous aggregate page views to see which templates are used — no account, no uploads. In the EEA, UK and Switzerland analytics stay off until you accept. <a href="/privacy/">Privacy policy</a></p>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-ghost" id="consent-decline">Decline</button>
+      <button type="button" class="btn btn-primary" id="consent-accept">Accept analytics</button>
     </div>
   </div>
 
-  <noscript>
-    <p style="padding:16px;text-align:center;font-family:Georgia,serif">GiftPass builds your ticket live in the browser. Please enable JavaScript to customize and print your surprise ticket.</p>
-  </noscript>
-
-  <script src="app.js?v=20261224v2"></script>
+  <script>
+  (function () {
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.filter-chip'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#template-wall .wall-card'));
+    function apply(id) {
+      chips.forEach(function (c) {
+        var on = c.dataset.filter === id;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      cards.forEach(function (card) { card.hidden = !(id === 'all' || card.dataset.cat === id); });
+    }
+    chips.forEach(function (c) { c.addEventListener('click', function () { apply(c.dataset.filter); }); });
+  })();
+  </script>
+  <script src="/consent.js?v=20261224v3"></script>
 </body>
 </html>
