@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en" data-template="boarding" data-theme="midnight" data-page="letter" data-layout="single" data-watermark="on">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GiftPass — Surprise Boarding Pass &amp; Reveal Ticket Generator</title>
+  <meta name="description" content="Print a surprise boarding pass, concert reveal ticket or getaway voucher in your browser. 100% private, no uploads, free preview.">
+  <meta name="theme-color" content="#0f1420">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://giftpass.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GiftPass">
+  <meta property="og:title" content="GiftPass — Surprise Boarding Pass &amp; Reveal Ticket Generator">
+  <meta property="og:description" content="Turn a hidden trip, concert or weekend away into a printable keepsake ticket. Made in your browser — your details never leave your device.">
+  <meta property="og:url" content="https://giftpass.github.io/">
+  <meta property="og:image" content="https://giftpass.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GiftPass — Surprise Boarding Pass &amp; Reveal Ticket Generator">
+  <meta name="twitter:description" content="Printable surprise boarding passes, concert reveal tickets and getaway vouchers. 100% private, made in your browser.">
+  <meta name="twitter:image" content="https://giftpass.github.io/assets/og-card.png">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/PlayfairDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Jost-normal-400-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/SpecialElite-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/CormorantGaramond-italic-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/fonts.css">
+  <link rel="stylesheet" href="styles/app.css">
+  <style id="page-rule">@page { size: 8.5in 11in; margin: 0; }</style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "GiftPass",
+        "url": "https://giftpass.github.io/",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any modern browser",
+        "browserRequirements": "Requires JavaScript. Works offline after the first load.",
+        "description": "A private, browser-only generator for printable surprise gift tickets: a vintage gold boarding pass, a live concert or event reveal ticket, and a weekend getaway or hotel voucher. Edit the wording live, preview four color themes on US Letter or A4, and print or save a sharp PDF.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Free watermarked preview; clean HD PDF unlock planned at $7.99 one-time."
+        },
+        "featureList": [
+          "Three original surprise ticket templates",
+          "Four color themes: Midnight Gold, Ivory Cream, Classic Navy, Rose Champagne",
+          "Live text preview, no page reload",
+          "US Letter and A4 print layouts",
+          "Single large ticket or ticket plus folding envelope cut sheet",
+          "100% in-browser — zero uploads, works offline"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is GiftPass really private — do my details leave my device?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. GiftPass runs entirely in your browser as a single static page. Your names, dates and messages are never uploaded, never stored on a server and never tied to an account. Close the tab and nothing is kept — and the page keeps working offline."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the surprise boarding pass a real flight ticket?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every design is a keepsake surprise gift voucher and carries the printed line “SURPRISE GIFT VOUCHER · NOT FOR TRAVEL / ENTRY”. The decorative code on the stub is not scannable, and the ticket cannot be used for travel, admission or any booking."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the $7.99 one-time unlock include?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The planned one-time unlock (Stripe or Lemon Squeezy checkout, no subscription) gives you the clean, high-resolution, watermark-free PDF in US Letter and A4, including the folding envelope sheet. Checkout is not connected in this prototype, so no payment is taken yet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I print it so it looks like a real keepsake?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pick US Letter or A4, click Print / Save as PDF and keep the scale at 100% with background graphics turned on. For the nicest feel, print on 200–300 gsm matte or cotton paper, trim on the corner marks and fold the envelope sheet along the dotted lines."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#preview">Skip to ticket preview</a>
+
+  <div class="app" id="app">
+    <header class="topbar" id="topbar">
+      <div class="brand" aria-label="GiftPass">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M4 9.5A2.5 2.5 0 0 1 6.5 7h19A2.5 2.5 0 0 1 28 9.5v3.2a2.8 2.8 0 0 0 0 5.6v4.2A2.5 2.5 0 0 1 25.5 25h-19A2.5 2.5 0 0 1 4 22.5v-4.2a2.8 2.8 0 0 0 0-5.6V9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19.5 7v18" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.2 2.6"/><path d="m8 13.5 5 2.5-5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">GiftPass</span>
+          <span class="brand-sub">Surprise Ticket Studio</span>
+        </span>
+      </div>
+
+      <p class="privacy-badge" id="privacy-badge">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.6v6.1c0 4.6 3.1 8.5 7.5 9.8 4.4-1.3 7.5-5.2 7.5-9.8V5.6L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8.6 12 2.3 2.4 4.5-4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>100% Private · Zero uploads · Works offline</span>
+      </p>
+
+      <div class="topbar-actions">
+        <label class="demo-switch" for="watermark-toggle" title="Prototype demo: preview the watermark-free print before checkout exists.">
+          <input type="checkbox" id="watermark-toggle">
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span class="demo-switch-label">Demo: Toggle Watermark</span>
+          <span class="switch-state" id="wm-switch-state" aria-hidden="true">ON</span>
+        </label>
+        <button type="button" class="btn btn-outline-light" id="print-top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9M7 18H4.5V9h15v9H17M7 14h10v6.5H7V14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          Print / Save as PDF
+        </button>
+        <button type="button" class="btn btn-gold js-unlock" id="unlock-top">Unlock Clean HD PDF — $7.99<span class="hide-sm"> One-Time</span></button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="editor-panel" aria-label="Customize your surprise ticket">
+        <button type="button" class="editor-toggle" id="editor-toggle" aria-expanded="true" aria-controls="editor-body">
+          <span class="editor-toggle-copy">
+            <span class="editor-toggle-title">Customize your ticket</span>
+            <span class="editor-toggle-summary" id="editor-summary">Vintage Boarding Pass · Midnight Gold</span>
+          </span>
+          <svg class="ico chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="editor-body" id="editor-body">
+          <form id="editor-form" novalidate autocomplete="off">
+            <section class="form-section form-section-intro">
+              <p class="side-intro"><b>The reveal they'll never forget.</b> Pick a ticket, make it theirs, print it at home — nothing leaves this browser.</p>
+            </section>
+
+            <section class="form-section" aria-labelledby="sec-template">
+              <div class="section-head"><span class="step-num" aria-hidden="true">01</span><h2 id="sec-template">Choose the surprise</h2></div>
+              <fieldset class="field plain-fieldset">
+                <legend class="sr-only">Ticket template</legend>
+                <div class="template-grid">
+                  <label class="template-card">
+                    <input type="radio" name="template" value="boarding" checked>
+                    <span class="tpl-ico" aria-hidden="true">
+                      <svg viewBox="0 0 36 24"><rect x="2" y="4" width="32" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M23 4v16" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 2.4"/><path d="M6 14.5c3-3.2 5.4-4.5 8.6-4.5 2.2 0 4-1.6 5.8-3.2l1.6 1.5-3.1 3.4h4.2l.9.9h-5.4l-2.3 2.4-1.7-1.3-3.6 1z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="tpl-copy"><b>Boarding Pass</b><small>Vintage gold trip reveal</small></span>
+                    <span class="tpl-check" aria-hidden="true">✓</span>
+                  </label>
+                  <label class="template-card">
+                    <input type="radio" name="template" value="concert">
+                    <span class="tpl-ico" aria-hidden="true">
+                      <svg viewBox="0 0 36 24"><path d="M4 7h28v10H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 7v10" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 2.4"/><path d="m21 10 1.1 2.3 2.5.4-1.8 1.8.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.8 2.5-.4L21 10Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="tpl-copy"><b>Concert Reveal</b><small>Live show &amp; event ticket</small></span>
+                    <span class="tpl-check" aria-hidden="true">✓</span>
+                  </label>
+                  <label class="template-card">
+                    <input type="radio" name="template" value="hotel">
+                    <span class="tpl-ico" aria-hidden="true">
+                      <svg viewBox="0 0 36 24"><rect x="3" y="4" width="30" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 9.5c4 2.2 10 3.4 15 3.4s11-1.2 15-3.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="26" cy="14" r="2.2" fill="currentColor"/></svg>
+                    </span>
+                    <span class="tpl-copy"><b>Getaway Voucher</b><small>Hotel, spa or weekend away</small></span>
+                    <span class="tpl-check" aria-hidden="true">✓</span>
+                  </label>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="form-section" aria-labelledby="sec-theme">
+              <div class="section-head"><span class="step-num" aria-hidden="true">02</span><h2 id="sec-theme">Pick a palette</h2></div>
+              <fieldset class="field plain-fieldset">
+                <legend class="sr-only">Color theme</legend>
+                <div class="theme-grid">
+                  <label class="theme-opt">
+                    <input type="radio" name="theme" value="midnight" checked>
+                    <span class="theme-swatch sw-midnight" aria-hidden="true"></span>
+                    <span class="theme-name">Midnight Gold</span>
+                  </label>
+                  <label class="theme-opt">
+                    <input type="radio" name="theme" value="ivory">
+                    <span class="theme-swatch sw-ivory" aria-hidden="true"></span>
+                    <span class="theme-name">Ivory Cream</span>
+                  </label>
+                  <label class="theme-opt">
+                    <input type="radio" name="theme" value="navy">
+                    <span class="theme-swatch sw-navy" aria-hidden="true"></span>
+                    <span class="theme-name">Classic Navy</span>
+                  </label>
+                  <label class="theme-opt">
+                    <input type="radio" name="theme" value="rose">
+                    <span class="theme-swatch sw-rose" aria-hidden="true"></span>
+                    <span class="theme-name">Rose Champagne</span>
+                  </label>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="form-section" aria-labelledby="sec-details">
+              <div class="section-head"><span class="step-num" aria-hidden="true">03</span><h2 id="sec-details">Write the reveal</h2></div>
+
+              <!-- Boarding pass fields -->
+              <fieldset class="fieldset-stack template-fields" data-fields="boarding">
+                <legend class="sr-only">Boarding pass details</legend>
+                <div class="field">
+                  <label for="b-passenger">Passenger name</label>
+                  <input id="b-passenger" data-model="boarding.passenger" type="text" maxlength="26" placeholder="e.g. Sophia Bennett" spellcheck="false">
+                </div>
+                <div class="field-row">
+                  <div class="field"><label for="b-from-code">From code</label><input id="b-from-code" data-model="boarding.fromCode" type="text" maxlength="4" placeholder="JFK" spellcheck="false"></div>
+                  <div class="field"><label for="b-from-city">From city</label><input id="b-from-city" data-model="boarding.fromCity" type="text" maxlength="18" placeholder="New York" spellcheck="false"></div>
+                </div>
+                <div class="field-row">
+                  <div class="field"><label for="b-to-code">To code</label><input id="b-to-code" data-model="boarding.toCode" type="text" maxlength="4" placeholder="CDG" spellcheck="false"></div>
+                  <div class="field"><label for="b-to-city">To city</label><input id="b-to-city" data-model="boarding.toCity" type="text" maxlength="18" placeholder="Paris" spellcheck="false"></div>
+                </div>
+                <div class="field-row">
+                  <div class="field"><label for="b-date">Departure date</label><input id="b-date" data-model="boarding.depDate" type="date" value="2026-06-14"></div>
+                  <div class="field"><label for="b-flight">Flight / keepsake no.</label><input id="b-flight" data-model="boarding.flightNo" type="text" maxlength="12" placeholder="GP 0626" spellcheck="false"></div>
+                </div>
+                <div class="field-row field-row-3">
+                  <div class="field"><label for="b-seat">Seat</label><input id="b-seat" data-model="boarding.seat" type="text" maxlength="4" placeholder="1A" spellcheck="false"></div>
+                  <div class="field"><label for="b-gate">Gate</label><input id="b-gate" data-model="boarding.gate" type="text" maxlength="6" placeholder="G7" spellcheck="false"></div>
+                  <div class="field"><label for="b-from">Signed by</label><input id="b-from" data-model="boarding.from" type="text" maxlength="20" placeholder="Alex" spellcheck="false"></div>
+                </div>
+                <div class="field">
+                  <label for="b-whisper">Whisper on the pass</label>
+                  <textarea id="b-whisper" data-model="boarding.whisper" rows="2" maxlength="96" placeholder="A tiny hint they'll read before they look up."></textarea>
+                  <div class="field-foot"><span>Printed in italics under the route.</span><span data-counter-for="b-whisper">0 / 96</span></div>
+                </div>
+              </fieldset>
+
+              <!-- Concert fields -->
+              <fieldset class="fieldset-stack template-fields" data-fields="concert" hidden>
+                <legend class="sr-only">Concert reveal details</legend>
+                <div class="field">
+                  <label for="c-artist">Artist, show or event</label>
+                  <input id="c-artist" data-model="concert.artist" type="text" maxlength="34" placeholder="e.g. The Midnight Hours" spellcheck="false">
+                </div>
+                <div class="field-row">
+                  <div class="field"><label for="c-venue">Venue</label><input id="c-venue" data-model="concert.venue" type="text" maxlength="28" placeholder="Beacon Theatre" spellcheck="false"></div>
+                  <div class="field"><label for="c-city">City</label><input id="c-city" data-model="concert.city" type="text" maxlength="24" placeholder="New York, NY" spellcheck="false"></div>
+                </div>
+                <div class="field-row">
+                  <div class="field"><label for="c-date">Date</label><input id="c-date" data-model="concert.eventDate" type="date" value="2026-08-22"></div>
+                  <div class="field"><label for="c-time">Time</label><input id="c-time" data-model="concert.eventTime" type="time" value="20:00"></div>
+                </div>
+                <div class="field-row">
+                  <div class="field"><label for="c-seat">Seat (section · row · seat)</label><input id="c-seat" data-model="concert.seat" type="text" maxlength="34" placeholder="Orch C · Row 4 · Seat 12" spellcheck="false"></div>
+                  <div class="field"><label for="c-from">Signed by</label><input id="c-from" data-model="concert.from" type="text" maxlength="20" placeholder="Alex" spellcheck="false"></div>
+                </div>
+                <div class="field">
+                  <label for="c-message">Dedication</label>
+                  <textarea id="c-message" data-model="concert.message" rows="2" maxlength="96" placeholder="One line they'll read just before they scream."></textarea>
+                  <div class="field-foot"><span>Printed like a handwritten note on the ticket.</span><span data-counter-for="c-message">0 / 96</span></div>
+                </div>
+              </fieldset>
+
+              <!-- Hotel fields -->
+              <fieldset class="fieldset-stack template-fields" data-fields="hotel" hidden>
+                <legend class="sr-only">Getaway voucher details</legend>
+                <div class="field">
+                  <label for="h-guest">Guest of honour</label>
+                  <input id="h-guest" data-model="hotel.guest" type="text" maxlength="26" placeholder="e.g. Sophia Bennett" spellcheck="false">
+                </div>
+                <div class="field-row">
+                  <div class="field"><label for="h-hotel">Hotel or retreat</label><input id="h-hotel" data-model="hotel.hotel" type="text" maxlength="28" placeholder="The Rosewood Cove" spellcheck="false"></div>
+                  <div class="field"><label for="h-location">Location</label><input id="h-location" data-model="hotel.location" type="text" maxlength="26" placeholder="Big Sur, California" spellcheck="false"></div>
+                </div>
+                <div class="field-row">
+                  <div class="field"><label for="h-checkin">Check-in</label><input id="h-checkin" data-model="hotel.checkin" type="date" value="2026-09-18"></div>
+                  <div class="field"><label for="h-checkout">Check-out</label><input id="h-checkout" data-model="hotel.checkout" type="date" value="2026-09-20"></div>
+                </div>
+                <div class="field-row">
+                  <div class="field"><label for="h-room">Room or retreat</label><input id="h-room" data-model="hotel.room" type="text" maxlength="26" placeholder="Oceanview Suite" spellcheck="false"></div>
+                  <div class="field"><label for="h-from">Signed by</label><input id="h-from" data-model="hotel.from" type="text" maxlength="20" placeholder="Alex" spellcheck="false"></div>
+                </div>
+                <div class="field">
+                  <label for="h-perks">Little extras <span class="opt">comma-separated</span></label>
+                  <input id="h-perks" data-model="hotel.perks" type="text" maxlength="110" placeholder="Champagne on arrival, Spa credit, Late checkout" spellcheck="false">
+                </div>
+                <div class="field">
+                  <label for="h-message">Note to the guest</label>
+                  <textarea id="h-message" data-model="hotel.message" rows="2" maxlength="96" placeholder="Two nights of nothing but sea air."></textarea>
+                  <div class="field-foot"><span>Printed inside quotations above your signature.</span><span data-counter-for="h-message">0 / 96</span></div>
+                </div>
+              </fieldset>
+
+              <button type="button" class="link-btn reset-link" id="reset-sample">Restore this template's sample text</button>
+            </section>
+
+            <section class="form-section" aria-labelledby="sec-paper">
+              <div class="section-head"><span class="step-num" aria-hidden="true">04</span><h2 id="sec-paper">Paper &amp; layout</h2></div>
+              <fieldset class="field plain-fieldset">
+                <legend class="field-legend">Paper size</legend>
+                <div class="seg seg-2">
+                  <label class="seg-opt"><input type="radio" name="pagesize" value="letter" checked><span><b>US Letter</b><small>8.5 × 11 in</small></span></label>
+                  <label class="seg-opt"><input type="radio" name="pagesize" value="a4"><span><b>A4</b><small>210 × 297 mm</small></span></label>
+                </div>
+              </fieldset>
+              <fieldset class="field plain-fieldset">
+                <legend class="field-legend">Sheet layout</legend>
+                <div class="seg seg-2">
+                  <label class="seg-opt"><input type="radio" name="layout" value="single" checked><span><b>Single large ticket</b><small>One framed keepsake</small></span></label>
+                  <label class="seg-opt"><input type="radio" name="layout" value="envelope"><span><b>Envelope sheet</b><small>Ticket + fold &amp; cut wrap</small></span></label>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="form-section form-section-last" aria-labelledby="sec-print">
+              <div class="section-head"><span class="step-num" aria-hidden="true">05</span><h2 id="sec-print">Print &amp; unlock</h2></div>
+              <button type="button" class="btn btn-primary btn-print" id="print-side">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9M7 18H4.5V9h15v9H17M7 14h10v6.5H7V14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                Print / Save as PDF
+              </button>
+              <p class="print-note">
+                <span class="lock-dot" aria-hidden="true">●</span>
+                Prototype build: print output is sharp and watermark-free.
+                <button type="button" class="link-btn js-unlock" id="unlock-side">Unlock Clean HD PDF — $7.99</button>
+              </p>
+              <p class="sidebar-fineprint">No account. No server. Close the tab and nothing is kept. Fonts are bundled — this page works offline.</p>
+            </section>
+          </form>
+        </div>
+      </aside>
+
+      <main class="preview-stage" id="preview">
+        <div class="stage-head screen-only">
+          <span class="stage-title">Live ticket preview</span>
+          <span class="stage-hint">Every keystroke updates the print sheet</span>
+          <span class="stage-state" id="stage-state" aria-live="polite">PREVIEW · WATERMARK ON</span>
+        </div>
+
+        <div class="paper-frame" id="paper-frame">
+          <div class="paper-scaler" id="paper-scaler">
+            <article class="paper" id="paper" aria-label="Printable surprise gift ticket sheet">
+              <header class="sheet-top" aria-hidden="true">
+                <span>GIFTPASS · SURPRISE TICKET STUDIO</span>
+                <span class="sheet-top-mid">A SURPRISE IN HAND</span>
+                <span id="sheet-size-label">US LETTER · 8.5 × 11 IN</span>
+              </header>
+
+              <div class="sheet-main">
+                <div class="ticket-stage" id="ticket-stage">
+                  <span class="crop crop-tl" aria-hidden="true"></span>
+                  <span class="crop crop-tr" aria-hidden="true"></span>
+                  <span class="crop crop-bl" aria-hidden="true"></span>
+                  <span class="crop crop-br" aria-hidden="true"></span>
+
+                  <div class="ticket-scaler" id="ticket-scaler">
+                    <!-- ============ 1. VINTAGE GOLD BOARDING PASS ============ -->
+                    <section class="ticket ticket-boarding" data-ticket="boarding" aria-label="Vintage gold surprise boarding pass preview">
+                      <div class="tk-bg" aria-hidden="true"></div>
+                      <div class="tkc-main">
+                        <header class="tkc-top">
+                          <span class="tk-brand">
+                            <svg class="tk-brand-plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3.6 9.8l6.2 2.4L12.2 20 21 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9.8 12.2 4.6-4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                            <b>GIFTPASS</b><em>SURPRISE AIR</em>
+                          </span>
+                          <span class="tk-doc"><i>Surprise</i><b>Boarding Pass</b></span>
+                        </header>
+
+                        <div class="tkc-pax">
+                          <span class="tk-label">Passenger</span>
+                          <span class="tkc-name" data-bind="boarding.passenger">Sophia Bennett</span>
+                        </div>
+
+                        <div class="tkc-route">
+                          <div class="tkc-end">
+                            <span class="tkc-code" data-bind="boarding.fromCode">JFK</span>
+                            <span class="tkc-city" data-bind="boarding.fromCity">New York</span>
+                          </div>
+                          <div class="tkc-flight-arc" aria-hidden="true">
+                            <svg viewBox="0 0 190 40"><path d="M4 31 C 48 5, 142 5, 186 31" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1.5 5" stroke-linecap="round"/><g transform="translate(102 7) rotate(58)"><path d="M0 10 21 1l-7 16-4.4-6.6L0 10Z" fill="currentColor"/></g></svg>
+                            <span>FIRST CLASS OF SURPRISE</span>
+                          </div>
+                          <div class="tkc-end tkc-end-to">
+                            <span class="tkc-code" data-bind="boarding.toCode">CDG</span>
+                            <span class="tkc-city" data-bind="boarding.toCity">Paris</span>
+                          </div>
+                        </div>
+
+                        <div class="tkc-fields">
+                          <div class="tkc-field">
+                            <span class="tk-label">Date</span>
+                            <span class="tkc-val" data-bind="boarding.depDateMain">Jun 14, 2026</span>
+                            <span class="tkc-sub" data-bind="boarding.depDay">Sunday</span>
+                          </div>
+                          <div class="tkc-field">
+                            <span class="tk-label">Flight · Keepsake</span>
+                            <span class="tkc-val" data-bind="boarding.flightNo">GP 0626</span>
+                            <span class="tkc-sub">Keepsake No. <span data-bind="boarding.serial">0626</span></span>
+                          </div>
+                          <div class="tkc-field tkc-field-sm">
+                            <span class="tk-label">Seat</span>
+                            <span class="tkc-val tkc-val-lg" data-bind="boarding.seat">1A</span>
+                          </div>
+                          <div class="tkc-field tkc-field-sm">
+                            <span class="tk-label">Gate</span>
+                            <span class="tkc-val tkc-val-lg" data-bind="boarding.gate">G7</span>
+                          </div>
+                        </div>
+
+                        <div class="tkc-whisper">
+                          <span class="tk-label">A little whisper</span>
+                          <p class="tkc-whisper-text">“<span data-bind="boarding.whisper">Pack your bags, my love — we leave Friday. ✈</span>” <span class="tkc-from" data-bind="boarding.from">— Alex</span></p>
+                        </div>
+
+                        <footer class="tk-legal"><span>SURPRISE GIFT VOUCHER · NOT FOR TRAVEL / ENTRY</span></footer>
+                      </div>
+
+                      <div class="tkc-tear" aria-hidden="true"><span>TEAR</span></div>
+
+                      <aside class="tkc-stub" aria-label="Keepsake stub">
+                        <span class="tkc-stub-no">KEEPSAKE № <b data-bind="boarding.serial">0626</b></span>
+                        <div class="tkc-qr card-code" id="qr-boarding"></div>
+                        <span class="tkc-qr-cap">DECORATIVE CODE · NOT SCANNABLE</span>
+                        <div class="tkc-stub-row">
+                          <div><span class="tk-label">Seat</span><b data-bind="boarding.seat">1A</b></div>
+                          <div><span class="tk-label">Gate</span><b data-bind="boarding.gate">G7</b></div>
+                        </div>
+                        <div class="barcode tkc-barcode" id="barcode-boarding" aria-hidden="true"></div>
+                      </aside>
+                    </section>
+
+                    <!-- ============ 2. LIVE CONCERT / EVENT REVEAL TICKET ============ -->
+                    <section class="ticket ticket-concert" data-ticket="concert" aria-label="Surprise concert or event reveal ticket preview">
+                      <div class="tk-bg" aria-hidden="true"></div>
+                      <div class="tc-glow" aria-hidden="true"></div>
+                      <aside class="tc-stub" aria-label="Ticket stub">
+                        <span class="tc-stub-top">GIFTPASS</span>
+                        <span class="tc-stub-vertical">ADMIT ONE · SURPRISE ·</span>
+                        <span class="tc-stub-no">№ <b data-bind="concert.serial">0822</b></span>
+                        <div class="barcode tc-barcode" id="barcode-concert" aria-hidden="true"></div>
+                      </aside>
+                      <div class="tc-tear" aria-hidden="true"></div>
+                      <div class="tc-main">
+                        <header class="tc-top">
+                          <span class="tc-live">★ LIVE · ONE NIGHT ONLY ★</span>
+                          <span class="tc-presents">GIFTPASS PRESENTS</span>
+                        </header>
+                        <div class="tc-artist-wrap">
+                          <span class="tk-label">You're going to see</span>
+                          <h2 class="tc-artist" data-bind="concert.artist">The Midnight Hours</h2>
+                          <span class="tc-tour">WORLD TOUR · <span data-bind="concert.year">2026</span></span>
+                        </div>
+                        <div class="tc-details">
+                          <div class="tc-detail">
+                            <span class="tk-label">Venue</span>
+                            <span class="tc-val" data-bind="concert.venue">Beacon Theatre</span>
+                            <span class="tc-sub" data-bind="concert.city">New York, NY</span>
+                          </div>
+                          <div class="tc-detail">
+                            <span class="tk-label">Date &amp; time</span>
+                            <span class="tc-val" data-bind="concert.date">Sat, Aug 22, 2026</span>
+                            <span class="tc-sub" data-bind="concert.time">8:00 PM</span>
+                          </div>
+                          <div class="tc-detail tc-detail-seat">
+                            <span class="tk-label">Seat</span>
+                            <span class="tc-val" data-bind="concert.seat">Orch C · Row 4 · Seat 12</span>
+                          </div>
+                        </div>
+                        <div class="tc-message">
+                          <p>“<span data-bind="concert.message">Clear your calendar — you are going to see them live.</span>” <span class="tc-from" data-bind="concert.from">— Alex</span></p>
+                        </div>
+                        <div class="tc-bottom">
+                          <span class="tc-extra"><i>★</i> Doors open one hour early · bring your best singing voice <i>★</i></span>
+                          <footer class="tk-legal"><span>SURPRISE GIFT VOUCHER · NOT FOR TRAVEL / ENTRY</span></footer>
+                        </div>
+                      </div>
+                      <div class="tc-seal" aria-hidden="true"><span>SURPRISE!</span></div>
+                    </section>
+
+                    <!-- ============ 3. WEEKEND GETAWAY / HOTEL VOUCHER ============ -->
+                    <section class="ticket ticket-hotel" data-ticket="hotel" aria-label="Weekend getaway or hotel gift voucher preview">
+                      <div class="tk-bg" aria-hidden="true"></div>
+                      <div class="th-frame" aria-hidden="true">
+                        <span class="th-corner th-corner-tl">✦</span>
+                        <span class="th-corner th-corner-tr">✦</span>
+                        <span class="th-corner th-corner-bl">✦</span>
+                        <span class="th-corner th-corner-br">✦</span>
+                      </div>
+                      <div class="th-inner">
+                        <header class="th-head">
+                          <span class="th-eyebrow">GIFTPASS PRESENTS · A LITTLE ESCAPE</span>
+                          <h2 class="th-title">Weekend Getaway</h2>
+                          <span class="th-loc"><i>✦</i> <span data-bind="hotel.location">Big Sur, California</span> <i>✦</i></span>
+                        </header>
+                        <div class="th-entitle">
+                          <span class="tk-label">This voucher is gifted to</span>
+                          <span class="th-guest" data-bind="hotel.guest">Sophia Bennett</span>
+                        </div>
+                        <div class="th-details">
+                          <div class="th-detail th-detail-hotel">
+                            <span class="tk-label">Stay at</span>
+                            <b data-bind="hotel.hotel">The Rosewood Cove</b>
+                          </div>
+                          <div class="th-detail">
+                            <span class="tk-label">Dates</span>
+                            <b data-bind="hotel.dates">Sep 18 – 20, 2026</b>
+                            <span class="th-sub" data-bind="hotel.nights">2 nights</span>
+                          </div>
+                          <div class="th-detail">
+                            <span class="tk-label">Retreat</span>
+                            <b data-bind="hotel.room">Oceanview Suite</b>
+                          </div>
+                        </div>
+                        <div class="th-perks-row">
+                          <span class="tk-label">Little extras included</span>
+                          <ul class="th-perks" id="hotel-perks"></ul>
+                        </div>
+                        <div class="th-message">
+                          <p>“<span data-bind="hotel.message">Two nights of nothing but sea air, slow mornings and you.</span>” <span class="th-from" data-bind="hotel.from">— Alex</span></p>
+                        </div>
+                        <footer class="tk-legal"><span>SURPRISE GIFT VOUCHER · NOT FOR TRAVEL / ENTRY</span></footer>
+                      </div>
+                      <div class="th-seal" aria-hidden="true"><span>GIFT</span><b>VOUCHER</b><i>WITH LOVE</i></div>
+                    </section>
+
+                    <!-- Preview watermark overlay -->
+                    <div class="ticket-watermark" id="ticket-watermark" aria-hidden="true">
+                      <div class="wm-inner">
+                        <span>PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS</span>
+                        <span>PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS</span>
+                        <span>PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS</span>
+                        <span>PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS</span>
+                        <span>PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS</span>
+                        <span>PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS · PREVIEW · GIFTPASS</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="ticket-caption">
+                  <span class="cap-single">TRIM ON THE CORNER MARKS · KEEP ON THE SHEET OR FRAME IT</span>
+                  <span class="cap-envelope">ONE-SHEET REVEAL · TICKET ON TOP · FOLDING ENVELOPE BELOW · PRINT AT 100%</span>
+                </p>
+
+                <section class="envelope-sheet" aria-label="Printable folding gift envelope template">
+                  <p class="env-instructions"><span aria-hidden="true">✂</span> CUT ALONG THE DASHED OUTLINE · SCORE &amp; FOLD ON THE DOTTED LINES · PLACE YOUR TICKET FACE-DOWN ON THE CENTER PANEL</p>
+                  <div class="envelope-art">
+                    <svg viewBox="0 0 704 500" role="img" aria-label="Foldable gift envelope template with dashed cut outline and dotted fold lines">
+                      <path class="env-flap" d="M92 100 L92 50 L352 6 L612 50 L612 100 Z"/>
+                      <path class="env-flap" d="M92 400 L612 400 L556 492 L148 492 Z"/>
+                      <path class="env-flap" d="M92 100 L0 120 L0 380 L92 400 Z"/>
+                      <path class="env-flap" d="M612 100 L704 120 L704 380 L612 400 Z"/>
+                      <rect class="env-panel" x="92" y="100" width="520" height="300"/>
+                      <g class="env-fold">
+                        <line x1="92" y1="100" x2="612" y2="100"/>
+                        <line x1="92" y1="400" x2="612" y2="400"/>
+                        <line x1="92" y1="100" x2="92" y2="400"/>
+                        <line x1="612" y1="100" x2="612" y2="400"/>
+                      </g>
+                      <path class="env-cut" d="M92 100 L92 50 L352 6 L612 50 L612 100 L704 120 L704 380 L612 400 L556 492 L148 492 L92 400 L0 380 L0 120 Z"/>
+                      <g class="env-label">
+                        <text class="env-brand" x="352" y="206">GIFTPASS</text>
+                        <text class="env-kicker" x="352" y="236">GIFT ENVELOPE · ONE SURPRISE INSIDE</text>
+                        <text class="env-note" x="352" y="266">Lay your ticket face-down on this panel, then fold</text>
+                        <text class="env-note" x="352" y="284">the side flaps in, the bottom flap up, and seal with the point.</text>
+                        <text class="env-side" transform="translate(60 250) rotate(-90)">FOLD SIDE FLAP IN</text>
+                        <text class="env-side" transform="translate(644 250) rotate(90)">FOLD SIDE FLAP IN</text>
+                        <text class="env-flap-txt" x="352" y="70">FOLD TOP POINT DOWN</text>
+                        <text class="env-flap-txt" x="352" y="452">FOLD BOTTOM FLAP UP</text>
+                        <text class="env-serif" x="352" y="334">“The best surprises fit in a small envelope.”</text>
+                        <text class="env-url" x="352" y="374">GIFTPASS.GITHUB.IO · 100% PRIVATE</text>
+                      </g>
+                    </svg>
+                  </div>
+                </section>
+              </div>
+
+              <footer class="sheet-foot" aria-hidden="true">
+                <span>giftpass.github.io · 100% private · made in your browser</span>
+                <span id="sheet-layout-label">SINGLE FRAMED TICKET · PRINT AT 100%</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+
+        <p class="stage-tip screen-only">
+          <span class="tip-dot" aria-hidden="true"></span>
+          Tip: turn on <b>Background graphics</b> in your print dialog for full colour.
+        </p>
+      </main>
+    </div>
+
+    <button type="button" class="float-cta js-unlock screen-only" id="unlock-float">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+      Unlock Clean HD PDF — $7.99 One-Time
+    </button>
+
+    <footer class="page-footer">
+      <div class="footer-inner">
+        <section class="footer-intro" aria-labelledby="seo-title">
+          <p class="footer-kicker">FREE PREVIEW · NO ACCOUNT · WORKS OFFLINE</p>
+          <h1 class="seo-title" id="seo-title">Surprise boarding pass &amp; reveal ticket generator</h1>
+          <p class="footer-lead">Give the news before the gift. GiftPass turns a hidden trip, a concert you've been plotting or a much-needed weekend away into a printed keepsake ticket they can hold, unfold and keep forever. Type the details, choose a palette, and print on your own paper — everything happens in your browser, so names, dates and little love notes never leave your device.</p>
+          <div class="feature-row">
+            <div class="feature-card">
+              <span class="feature-ico" aria-hidden="true">✈</span>
+              <b>Three reveals, one studio</b>
+              <p>Vintage gold boarding pass with a tear-off stub, a serrated live-event ticket, or a typographic hotel &amp; spa voucher.</p>
+            </div>
+            <div class="feature-card">
+              <span class="feature-ico" aria-hidden="true">✦</span>
+              <b>Foil, ink &amp; paper — not clip art</b>
+              <p>Four rich palettes, engraved patterns and real print sizing for US Letter and A4, with an optional folding envelope sheet.</p>
+            </div>
+            <div class="feature-card">
+              <span class="feature-ico" aria-hidden="true">◈</span>
+              <b>Private by design</b>
+              <p>No accounts, no uploads and no tracking. The fonts are self-hosted with the page, so it keeps working offline.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="faq-section" aria-labelledby="faq-title">
+          <h2 id="faq-title">GiftPass questions, answered</h2>
+          <div class="faq-grid">
+            <article class="faq-item">
+              <h3>Is GiftPass really private — do my details leave my device?</h3>
+              <p>Yes. GiftPass runs entirely in your browser as a single static page. Your names, dates and messages are never uploaded, never stored on a server and never tied to an account. Close the tab and nothing is kept — and the page keeps working offline.</p>
+            </article>
+            <article class="faq-item">
+              <h3>Is the surprise boarding pass a real flight ticket?</h3>
+              <p>No. Every design is a keepsake surprise gift voucher and carries the printed line “SURPRISE GIFT VOUCHER · NOT FOR TRAVEL / ENTRY”. The decorative code on the stub is not scannable, and the ticket cannot be used for travel, admission or any booking.</p>
+            </article>
+            <article class="faq-item">
+              <h3>What does the $7.99 one-time unlock include?</h3>
+              <p>The planned one-time unlock (Stripe or Lemon Squeezy checkout, no subscription) gives you the clean, high-resolution, watermark-free PDF in US Letter and A4, including the folding envelope sheet. Checkout is not connected in this prototype, so no payment is taken yet.</p>
+            </article>
+            <article class="faq-item">
+              <h3>How do I print it so it looks like a real keepsake?</h3>
+              <p>Pick US Letter or A4, click Print / Save as PDF and keep the scale at 100% with background graphics turned on. For the nicest feel, print on 200–300 gsm matte or cotton paper, trim on the corner marks and fold the envelope sheet along the dotted lines.</p>
+            </article>
+          </div>
+        </section>
+
+        <div class="footer-bottom">
+          <span>© 2026 GiftPass · Surprise gift vouchers for keeps — not real tickets.</span>
+          <span>100% in-browser · Zero uploads · Works offline</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="unlock-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="unlock-title" aria-describedby="unlock-desc">
+      <button type="button" class="modal-x" id="modal-x" aria-label="Close unlock details">×</button>
+      <p class="modal-eyebrow">ONE-TIME UNLOCK · NO SUBSCRIPTION</p>
+      <h2 id="unlock-title">Clean HD PDF — <span class="modal-amount">$7.99</span></h2>
+      <p class="modal-lead" id="unlock-desc">Print-shop quality, watermark-free, and yours to keep.</p>
+      <ul class="modal-list">
+        <li>Clean, high-resolution PDF with no preview watermark</li>
+        <li>US Letter &amp; A4 · single large ticket or folding envelope sheet</li>
+        <li>Keep editing your wording and re-download any time</li>
+      </ul>
+      <div class="modal-note">
+        <b>Prototype note — checkout is not connected yet.</b>
+        <p>No payment is taken and no email is collected. The live store will check out through Stripe or Lemon Squeezy and send your receipt with the clean PDF. In this build, <b>Print / Save as PDF</b> already exports sharp and watermark-free, and the <b>Demo: Toggle Watermark</b> switch previews it on screen.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="modal-clean">Preview without watermark</button>
+        <button type="button" class="btn btn-soft" id="modal-close">Back to my ticket</button>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <p style="padding:16px;text-align:center;font-family:Georgia,serif">GiftPass builds your ticket live in the browser. Please enable JavaScript to customize and print your surprise ticket.</p>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>
