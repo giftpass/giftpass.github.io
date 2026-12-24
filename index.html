@@ -118,6 +118,21 @@
     ]
   }
   </script>
+  <!-- GA4 (production hostname only — no external requests on file:// or localhost) -->
+  <script>
+    (function () {
+      if (location.hostname !== 'giftpass.github.io') return;
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', 'G-ZWNTJYQL5G');
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent('G-ZWNTJYQL5G');
+      document.head.appendChild(s);
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#preview">Skip to card preview</a>
