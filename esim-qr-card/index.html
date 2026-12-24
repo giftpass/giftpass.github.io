@@ -25,11 +25,11 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/PlayfairDisplay-700-sub.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Jost-400-sub.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles/fonts.css?v=20261224v3m">
-  <link rel="stylesheet" href="/styles/ui.css?v=20261224v3m">
-  <link rel="stylesheet" href="/styles/v3.css?v=20261224v3m">
+  <link rel="stylesheet" href="/styles/fonts.css?v=20261224v3p">
+  <link rel="stylesheet" href="/styles/ui.css?v=20261224v3p">
+  <link rel="stylesheet" href="/styles/v3.css?v=20261224v3p">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebApplication","name":"GiftPass eSIM Backup Card Studio","url":"https://giftpass.github.io/esim-qr-card/","applicationCategory":"DesignApplication","operatingSystem":"Any modern browser","browserRequirements":"Requires JavaScript. Works offline after the first load.","description":"Keep your travel data one scan away. Paste your eSIM activation string or add a screenshot and GiftPass builds a wallet-size backup card with a vector QR code — generated on your device, never uploaded, and never included in share links. The on-screen preview is clean and free, ad-supported exports are 1× with a slim “Made with GiftPass” brand strip at the bottom; a planned one-time $2.99 unlock removes the strip and adds 3× HD PNG and vector PDF export (checkout is not connected yet). No account, no uploads — anonymous aggregate analytics only.","isPartOf":{"@type":"WebApplication","name":"GiftPass","url":"https://giftpass.github.io/"},"featureList":["Dedicated Personal eSIM QR Backup Card template with live preview in an isolated Shadow DOM","Three card-style presets and four colour palettes for this template","Local QR code generation — offline, zero uploads","US Letter and A4 single-page print layouts, single card or folding envelope sheet","PNG and JPG export rendered in the browser on demand","Private #hash share links that exclude codes and uploaded images","Per-template draft saved only in this browser (localStorage)"]}
+  {"@context":"https://schema.org","@type":"WebApplication","name":"GiftPass eSIM Backup Card Studio","url":"https://giftpass.github.io/esim-qr-card/","applicationCategory":"DesignApplication","operatingSystem":"Any modern browser","browserRequirements":"Requires JavaScript. Works offline after the first load.","description":"Keep your travel data one scan away. Paste your eSIM activation string or add a screenshot and GiftPass builds a wallet-size backup card with a vector QR code — generated on your device, never uploaded, and never included in share links. The on-screen preview is clean and free, ad-supported exports are 1× with a slim “Made with GiftPass” brand strip at the bottom; a one-time $2.99 Stripe checkout unlock removes the strip and adds 3× HD PNG and vector PDF export (a signed restore code restores it on another device). No account, no uploads — anonymous aggregate analytics only.","isPartOf":{"@type":"WebApplication","name":"GiftPass","url":"https://giftpass.github.io/"},"featureList":["Dedicated Personal eSIM QR Backup Card template with live preview in an isolated Shadow DOM","Three card-style presets and four colour palettes for this template","Local QR code generation — offline, zero uploads","US Letter and A4 single-page print layouts, single card or folding envelope sheet","PNG and JPG export rendered in the browser on demand","Private #hash share links that exclude codes and uploaded images","Per-template draft saved only in this browser (localStorage)"]}
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the card install an eSIM or connect to a carrier?","acceptedAnswer":{"@type":"Answer","text":"No. It is a personal backup card: paste your own LPA:1$ activation string or add a screenshot and GiftPass draws the QR code locally in your browser. It never contacts a carrier, never activates a plan and prints “PERSONAL ESIM BACKUP CARD · NOT A CARRIER INVOICE”."}},{"@type":"Question","name":"Where is my eSIM activation string stored?","acceptedAnswer":{"@type":"Answer","text":"Only on your device. The LPA string is turned into a QR code by a built-in encoder in this browser and kept in this browser's local draft. Uploaded screenshots stay in memory, are not saved and are never sent anywhere — no account, no uploads — anonymous aggregate analytics only."}},{"@type":"Question","name":"Is it safe to copy a share link for this card?","acceptedAnswer":{"@type":"Answer","text":"The share link carries only the card design and its non-secret labels. For your privacy, codes & images are not included in share links — your LPA string, QR screenshot and uploaded images never go into the URL. Print, PDF, PNG or JPG to keep a copy with the real QR."}},{"@type":"Question","name":"Which paper sizes can I print the eSIM card on?","acceptedAnswer":{"@type":"Answer","text":"Print or save a single-page vector PDF on US Letter or A4, with or without the folding envelope sheet. The card is sized to sit in a passport holder or wallet."}}]}
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://giftpass.github.io/"},{"@type":"ListItem","position":2,"name":"Templates","item":"https://giftpass.github.io/#templates"},{"@type":"ListItem","position":3,"name":"eSIM QR Backup Card","item":"https://giftpass.github.io/esim-qr-card/"}]}
   </script>
@@ -206,7 +206,7 @@
               <fieldset class="field plain-fieldset"><legend class="field-legend">Sheet layout (Print sheet view)</legend><div class="seg seg-2"><label class="seg-opt"><input type="radio" name="layout" value="single" checked><span><b>Single large card</b><small>One framed keepsake</small></span></label><label class="seg-opt"><input type="radio" name="layout" value="envelope"><span><b>Envelope sheet</b><small>Card + fold &amp; cut wrap</small></span></label></div></fieldset>
               <fieldset class="field plain-fieldset">
                 <legend class="field-legend">About exports</legend>
-                <p class="field-foot" style="margin:0">The preview is clean. Free exports are 1× with a slim “Made with GiftPass” strip at the bottom; the one-time $2.99 unlock removes it and exports 3× HD PNG + vector PDF — checkout launches soon.</p>
+                <p class="field-foot" style="margin:0">The preview is clean. Free exports are 1× with a slim “Made with GiftPass” strip at the bottom; the one-time $2.99 Stripe checkout unlock removes it and exports 3× HD PNG + vector PDF.</p>
               </fieldset>
             </section>
 
@@ -244,7 +244,7 @@
           <button type="button" class="btn btn-unlock" id="unlock-btn">Remove watermark · $2.99 one-time</button>
           <p class="share-privacy" id="share-privacy">For your privacy, codes &amp; images are not included in share links</p>
         </div>
-        <p class="planned-note screen-only">The preview is clean. Free Print / PDF / PNG / JPG export is <b>1×</b> with a slim “Made with GiftPass” strip at the bottom — <b>Remove watermark · $2.99 one-time</b> unlocks <b>3× HD PNG</b> and vector PDF without the strip. Checkout launches soon; no payment is taken today.</p>
+        <p class="planned-note screen-only">The preview is clean. Free Print / PDF / PNG / JPG export is <b>1×</b> with a slim “Made with GiftPass” strip at the bottom — <b>Remove watermark · $2.99 one-time</b> unlocks <b>3× HD PNG</b> and vector PDF without the strip. Checkout runs on Stripe’s secure page and unlocks automatically when you return.</p>
         <p class="export-status" id="export-status" role="status" aria-live="polite"></p>
         <div class="share-box screen-only" id="share-box" hidden>
           <label for="share-output">Share link</label>
@@ -491,25 +491,37 @@
     </div>
   </div>
 
-  <!-- Honest launch-soon dialog shown by entitlement.js — no payment is taken -->
+  <!-- One-time unlock dialog: live Stripe checkout + “Already paid? Restore with code” -->
   <div class="modal-backdrop" id="pay-modal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pay-title" aria-describedby="pay-desc">
       <button type="button" class="modal-x" id="pay-x" aria-label="Close">×</button>
       <p class="modal-eyebrow">ONE-TIME UNLOCK · NO SUBSCRIPTION · NO TIME LIMIT</p>
       <h2 id="pay-title">Remove watermark · $2.99 one-time</h2>
-      <p class="modal-lead" id="pay-desc">Payment checkout launching soon — watermark preview is free right now</p>
+      <p class="modal-lead" id="pay-desc">Secure Stripe checkout — one-time $2.99. After payment you’ll come straight back here and unlock automatically.</p>
       <ul class="modal-list">
         <li>One-time $2.99 — not a subscription, no time limit</li>
         <li>Removes the “Made with GiftPass” strip and unlocks 3× HD PNG + vector PDF (text layer) export</li>
-        <li>Checkout (Creem / Stripe, with a signed unlock code) is not connected yet — no payment is taken today</li>
+        <li>Paid on Stripe’s secure checkout page; your signed restore code brings the unlock back on any device</li>
       </ul>
       <div class="modal-actions">
-        <button type="button" class="btn btn-primary" id="pay-close">Keep the free version (1× + brand strip)</button>
+        <a class="btn btn-primary pay-go" id="pay-go" href="https://buy.stripe.com/8x28wR6304cW5J1byYefC02" rel="noopener">Continue to secure checkout — $2.99</a>
+        <button type="button" class="btn btn-secondary" id="pay-close">Keep the free version (1× + brand strip)</button>
       </div>
+      <details class="pay-restore" id="pay-restore">
+        <summary>Already paid? Restore with code</summary>
+        <div class="pay-restore-body">
+          <label for="pay-restore-input">Paste your restore code (starts with v1.)</label>
+          <div class="pay-restore-row">
+            <input id="pay-restore-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="v1.…" aria-describedby="pay-restore-msg">
+            <button type="button" class="btn btn-primary btn-sm" id="pay-restore-btn">Restore</button>
+          </div>
+          <p class="pay-restore-msg" id="pay-restore-msg" role="status" aria-live="polite"></p>
+        </div>
+      </details>
     </div>
   </div>
 
-  <script src="/app.js?v=20261224v3m"></script>
-  <script src="/consent.js?v=20261224v3m"></script>
+  <script src="/app.js?v=20261224v3p"></script>
+  <script src="/consent.js?v=20261224v3p"></script>
 </body>
 </html>

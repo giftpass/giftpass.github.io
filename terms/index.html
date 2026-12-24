@@ -25,8 +25,8 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/PlayfairDisplay-700-sub.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Jost-400-sub.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles/fonts.css?v=20261224v3m">
-  <link rel="stylesheet" href="/styles/site.css?v=20261224v3m">
+  <link rel="stylesheet" href="/styles/fonts.css?v=20261224v3p">
+  <link rel="stylesheet" href="/styles/site.css?v=20261224v3p">
 
   <!-- GA4 + Advanced Consent Mode v2 (production hostname only — no external requests on localhost/file://) -->
   <script>
@@ -83,8 +83,8 @@
 <p>QR codes for eSIM strings, profile links, RSVP links and redemption links are generated locally by a built-in encoder from the exact text or link you enter. Check the destination before printing or sharing; we do not control third-party links.</p>
 <h2>Acceptable use</h2>
 <p>Do not use GiftPass to produce unlawful, harassing or deceptive material, to imitate official documents, or to infringe trademarks. Share links are plain URL fragments — anyone with a link can read the fields inside it, so never add secrets (secrets are excluded automatically, but treat links as public).</p>
-<h2>Price: free ad-supported export and the planned $2.99 unlock</h2>
-<p>The preview is clean and free. The free, ad-supported export is rendered at 1× (Print / Save as PDF, PNG and JPG) and adds a slim “Made with GiftPass · giftpass.github.io” brand strip at the bottom of the card. The planned one-time unlock costs $2.99 (no subscription, no time limit) and removes that strip while unlocking 3× HD PNG and vector PDF (text layer) export. Checkout is not connected yet — no payment is taken today and nothing is unlocked early. When checkout launches (Creem or Stripe, with a signed unlock code verified by a Cloudflare Worker), these terms will be updated before any payment is taken.</p>
+<h2>Price: free ad-supported export and the $2.99 unlock</h2>
+<p>The preview is clean and free. The free, ad-supported export is rendered at 1× (Print / Save as PDF, PNG and JPG) and adds a slim “Made with GiftPass · giftpass.github.io” brand strip at the bottom of the card. The one-time unlock costs $2.99 (no subscription, no time limit) and removes that strip while unlocking 3× HD PNG and vector PDF (text layer) export. Payment is taken on Stripe’s secure checkout page; a Cloudflare Worker verifies the checkout and unlocks clean export in your browser, and the signed restore code it issues restores the unlock on another device.</p>
 <h2>Availability and disclaimer</h2>
 <p>GiftPass is provided “as is” and “as available”, without warranties of any kind. Printing results depend on your printer, paper and browser settings. To the extent permitted by law, we are not liable for any indirect or consequential loss arising from use of the site.</p>
 <h2>Contact</h2>
@@ -110,6 +110,6 @@
     </div>
   </div>
 
-  <script src="/consent.js?v=20261224v3m"></script>
+  <script src="/consent.js?v=20261224v3p"></script>
 </body>
 </html>

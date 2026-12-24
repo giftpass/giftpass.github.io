@@ -291,7 +291,8 @@
     if (!el) return false;
     const qr = QR.encode(text);
     if (!qr) { el.innerHTML = ''; return false; }
-    const quiet = 2, total = qr.size + quiet * 2;
+    /* 4-module quiet zone (QR spec) + a pure-white backing so phone cameras get clean contrast */
+    const quiet = 4, total = qr.size + quiet * 2;
     /* one <path> (run-length merged rows) instead of hundreds of <rect> nodes:
        keeps the DOM tiny and rasterises fast */
     let d = '';
@@ -307,7 +308,7 @@
         } else c++;
       }
     }
-    el.innerHTML = `<svg viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true" data-qr-version="${qr.version}"><path d="${d}"/></svg>`;
+    el.innerHTML = `<svg viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true" data-qr-version="${qr.version}"><rect width="${total}" height="${total}" fill="#fff"/><path d="${d}"/></svg>`;
     return true;
   }
 
@@ -323,7 +324,7 @@
      - export.js (PNG / JPG / Print) is a dynamic import, loaded on click.
      ====================================================================== */
 
-  const VERSION = '20261224v3m';
+  const VERSION = '20261224v3p';
   const TPL = root.dataset.template || 'boarding';
 
   /* ---------- Sample copy per template ---------- */
@@ -536,6 +537,9 @@
     hotel:    { g: 'guest', h: 'hotel', l: 'location', ci: 'checkin', co: 'checkout', r: 'room', p: 'perks', m: 'message', f: 'from' },
     dinner:   { o: 'occasion', g: 'guest', v: 'venue', c: 'cuisine', d: 'date', t: 'time', tr: 'treats', m: 'message', f: 'from' }
   };
+  /* v2 #reveal payload: single-letter template code + only fields that differ from the sample */
+  const REVEAL_TPL_CODE = { boarding: 'b', concert: 'c', hotel: 'h', dinner: 'd' };
+  const REVEAL_CODE_TPL = { b: 'boarding', c: 'concert', h: 'hotel', d: 'dinner' };
 
   const SCENES = ['auto', 'solid', 'gradient', 'paper', 'image'];
   const SCENE_NAMES = { auto: 'Auto (style)', solid: 'Solid', gradient: 'Gradient', paper: 'Paper', image: 'Image' };
@@ -977,8 +981,12 @@
       try { new ResizeObserver(() => { if (miniReady) queueMiniSync(); }).observe(miniStage); } catch (e) { /* ignore */ }
     }
 
-    /* Keep the focused field clear of the sticky mini preview + bottom bar (visualViewport aware) */
+    /* Keep the focused field clear of the sticky mini preview + bottom bar (visualViewport aware).
+       Only a real soft-keyboard shrink (visualViewport < 72% of the layout viewport while an
+       INPUT/TEXTAREA is focused) toggles body.is-kb-open; address-bar show/hide never does, so
+       scrolling never bounces. No scrollIntoView runs on visualViewport scroll. */
     const form = $('#editor-form');
+    let kbOpen = false;
     function ensureFocusVisible(el) {
       if (!el || !mq.matches || root.dataset.mobileTab !== 'edit') return;
       if (!form || !form.contains(el)) return;
@@ -989,7 +997,7 @@
         if (r.height > 0 && r.top < window.innerHeight * 0.6) top = Math.max(top, r.bottom);
       });
       const bar = $('#mobile-action-bar');
-      const barRect = bar ? bar.getBoundingClientRect() : null;
+      const barRect = (bar && getComputedStyle(bar).display !== 'none') ? bar.getBoundingClientRect() : null;
       const bottomH = (barRect && barRect.height > 0) ? barRect.height : 0;
       const vv = window.visualViewport;
       const vh = vv ? vv.height : window.innerHeight;
@@ -998,17 +1006,25 @@
       if (r.top < top + margin) window.scrollTo({ top: Math.max(0, window.scrollY + r.top - top - margin), behavior: 'instant' });
       else if (r.bottom > vh - bottomH - margin) window.scrollTo({ top: window.scrollY + r.bottom - (vh - bottomH - margin), behavior: 'instant' });
     }
+    function updateKbState() {
+      const vv = window.visualViewport;
+      const a = document.activeElement;
+      const typing = !!(a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && form && form.contains(a));
+      const shrunk = !!(vv && vv.height < window.innerHeight * 0.72);
+      const next = !!(mq.matches && typing && shrunk);
+      if (next === kbOpen) return;
+      kbOpen = next;
+      document.body.classList.toggle('is-kb-open', next);
+      if (next && a) window.requestAnimationFrame(() => ensureFocusVisible(a));
+    }
     if (form) form.addEventListener('focusin', (e) => {
       const t = e.target;
       if (!t || !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
-      window.setTimeout(() => ensureFocusVisible(t), 260);
+      window.setTimeout(() => { updateKbState(); ensureFocusVisible(t); }, 260);
     });
-    const onVp = () => { const a = document.activeElement; if (a) ensureFocusVisible(a); };
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener('resize', onVp);
-      window.visualViewport.addEventListener('scroll', onVp);
-    }
-    window.addEventListener('resize', () => { if (miniReady) queueMiniSync(); });
+    if (form) form.addEventListener('focusout', () => window.setTimeout(updateKbState, 120));
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', updateKbState);
+    window.addEventListener('resize', () => { updateKbState(); if (miniReady) queueMiniSync(); });
   }
 
   /* ---------- Date / text helpers (no timezone drift) ---------- */
@@ -1181,15 +1197,23 @@
     return raw || '—';
   }
 
-  /* Mystery Mode: encode the real reveal fields into a zero-server #reveal URL */
+  /* Mystery Mode: encode the real reveal fields into a zero-server #reveal URL.
+     v2 payload: template code (b/c/h/d) + ONLY the fields that differ from the template's
+     sample defaults (and are non-empty). This cuts the URL by 60–80 % for typical use, which
+     keeps the QR matrix low-density enough for a phone camera to read. */
   function buildRevealUrl() {
     const fields = REVEAL_FIELDS[TPL] || {};
+    const dflt = DEFAULTS[TPL] || {};
     const m = {};
     Object.keys(fields).forEach(k => {
       const v = state[TPL][fields[k]];
-      if (v !== undefined && v !== null && String(v).trim() !== '') m[k] = String(v);
+      if (v === undefined || v === null) return;
+      const s = String(v).trim();
+      if (s === '') return;
+      if (String(dflt[fields[k]] === undefined ? '' : dflt[fields[k]]).trim() === s) return;
+      m[k] = s;
     });
-    const payload = { v: 1, t: TPL, m: m };
+    const payload = { t: REVEAL_TPL_CODE[TPL] || TPL, m: m };
     const code = b64urlEncode(JSON.stringify(payload));
     return { url: window.location.origin + window.location.pathname + '#reveal=' + code, code: code };
   }
@@ -2073,14 +2097,19 @@
     if (!m || !view) return;
     let obj = null;
     try { obj = JSON.parse(b64urlDecode(m[1])); } catch (e) { obj = null; }
-    if (!obj || obj.v !== 1 || !obj.m || typeof obj.m !== 'object') return;
-    const tpl = MYSTERY_TPLS.indexOf(obj.t) !== -1 ? obj.t : null;
+    if (!obj || !obj.m || typeof obj.m !== 'object') return;
+    const legacy = obj.v === 1;
+    if (!legacy && obj.v !== undefined && obj.v !== 2) return;
+    let tpl = null;
+    if (typeof obj.t === 'string' && REVEAL_CODE_TPL[obj.t]) tpl = REVEAL_CODE_TPL[obj.t];
+    else if (MYSTERY_TPLS.indexOf(obj.t) !== -1) tpl = obj.t;
     if (!tpl) return;
-    /* map the compact short keys back to full field names (accept full keys too) */
-    const f = {};
+    /* map the compact short keys back to full field names (accept full keys too).
+       v2 stores only what differs from the sample defaults, so fill the rest from them. */
+    const f = legacy ? {} : Object.assign({}, DEFAULTS[tpl]);
     const map = REVEAL_FIELDS[tpl] || {};
     Object.keys(map).forEach(k => { if (obj.m[k] !== undefined) f[map[k]] = obj.m[k]; });
-    Object.keys(obj.m).forEach(k => { if (f[k] === undefined) f[k] = obj.m[k]; });
+    Object.keys(obj.m).forEach(k => { if (map[k] === undefined && (legacy || f[k] === undefined)) f[k] = obj.m[k]; });
     const str = v => String(v == null ? '' : v).trim();
     const rv = document.getElementById('reveal-view');
     rv.hidden = false;
@@ -2427,6 +2456,8 @@
        connected it returns the honest launch-soon message (no fake charge). */
     const payModal = $('#pay-modal');
     let payLastFocus = null;
+    let entMod = null;
+    async function loadEnt() { if (!entMod) entMod = await import('/entitlement.js?v=' + VERSION); return entMod; }
     function openPayModal() {
       if (!payModal) return;
       payLastFocus = document.activeElement;
@@ -2448,22 +2479,75 @@
       payModal.addEventListener('click', e => { if (e.target === payModal) closePayModal(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && !payModal.hidden) { e.preventDefault(); closePayModal(); } });
     }
+
+    /* Restore-code flow: GET /verify?token=…&app=giftpass through entitlement.js */
+    const payRestoreInput = $('#pay-restore-input'), payRestoreBtn = $('#pay-restore-btn'), payRestoreMsg = $('#pay-restore-msg');
+    async function doPayRestore() {
+      if (!payRestoreInput || !payRestoreMsg) return;
+      const code = payRestoreInput.value.trim();
+      if (!code) { payRestoreMsg.textContent = 'Paste your restore code first.'; payRestoreMsg.classList.add('is-error'); return; }
+      if (payRestoreBtn) payRestoreBtn.disabled = true;
+      payRestoreMsg.classList.remove('is-error');
+      payRestoreMsg.textContent = 'Checking your restore code…';
+      let res;
+      try { const ent = await loadEnt(); res = await ent.restoreWithCode(code); }
+      catch (err) { res = { ok: false, message: 'Verification failed — please try again.' }; }
+      if (payRestoreBtn) payRestoreBtn.disabled = false;
+      if (res && res.ok) {
+        payRestoreMsg.textContent = 'Restored — clean HD export is unlocked on this browser.';
+        await syncUnlockUi();
+        setStatus('Unlock restored — clean HD export enabled ✓', 'is-ok');
+        window.setTimeout(closePayModal, 900);
+      } else {
+        payRestoreMsg.textContent = (res && res.message) || 'That restore code could not be verified.';
+        payRestoreMsg.classList.add('is-error');
+      }
+    }
+    if (payRestoreBtn) payRestoreBtn.addEventListener('click', doPayRestore);
+    if (payRestoreInput) payRestoreInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doPayRestore(); } });
+
+    const UNLOCK_LABEL = 'Remove watermark · $2.99 one-time';
+    async function syncUnlockUi() {
+      const ent = await loadEnt();
+      const paid = ent.hasEntitlement();
+      const ub = $('#unlock-btn');
+      if (ub) {
+        ub.dataset.unlocked = paid ? '1' : '';
+        ub.textContent = paid ? 'Unlocked · Copy restore code' : UNLOCK_LABEL;
+        ub.setAttribute('aria-label', paid ? 'Unlocked. Copy your restore code' : UNLOCK_LABEL);
+      }
+      const sub = $('#sheet-unlock-btn');
+      if (sub) sub.textContent = paid ? 'Unlocked · Copy restore code' : UNLOCK_LABEL;
+      window.__gpUnlocked = paid;
+      return paid;
+    }
     const unlockBtn = $('#unlock-btn');
     if (unlockBtn) unlockBtn.addEventListener('click', async () => {
       try {
-        const ent = await import('/entitlement.js?v=' + VERSION);
+        const ent = await loadEnt();
+        if (ent.hasEntitlement()) {
+          const code = ent.getRestoreCode();
+          let copied = false;
+          try { if (navigator.clipboard && navigator.clipboard.writeText && code) { await navigator.clipboard.writeText(code); copied = true; } } catch (err) { copied = false; }
+          setStatus(copied ? 'Restore code copied — save it somewhere safe. Paste it under “Already paid? Restore with code” on another device.' : 'Copy blocked by the browser — open the browser console and read localStorage key giftpass.entitlement.v1.', copied ? 'is-ok' : '');
+          return;
+        }
         const res = ent.requestUnlockCheckout();
         const msgEl = $('#pay-desc');
         if (msgEl && res && res.message) msgEl.textContent = res.message;
         window.__gpUnlock = res;
-        if (res && res.status === 'checkout-open' && typeof ent.startCheckout === 'function') {
-          ent.startCheckout();   // future: redirect / embedded Creem checkout
-        }
       } catch (err) {
         console.warn('GiftPass entitlement module failed:', err);
       }
       openPayModal();
     });
+    syncUnlockUi();
+    loadEnt().then((ent) => ent.consumeReturnSession()).then((res) => {
+      if (!res) return;
+      window.__gpUnlockReturn = res;
+      if (res.ok) { syncUnlockUi(); setStatus('Payment confirmed — clean HD export unlocked ✓', 'is-ok'); }
+      else setStatus(res.message || 'We could not verify that payment.', 'is-error');
+    }).catch(() => {});
 
     /* Mobile tabs */
     $$('.mobile-tab').forEach(b => {

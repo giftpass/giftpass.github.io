@@ -176,6 +176,25 @@ button { font: inherit; color: inherit; }
 .hero-stats { margin: 0; font-size: 12.5px; line-height: 1.4; color: #9e978a; letter-spacing: .01em; }
 .hero-stats b { color: #e4c07d; font-weight: 600; }
 
+/* Desktop (>= 1024px): two-column hero — copy + CTAs on the left, tilted boarding pass on the right.
+   Mobile (< 1024px) keeps its existing stacked layout untouched. */
+@media (min-width: 1024px) {
+  .hero { padding: 44px 0 48px; }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    grid-template-areas: "title art" "lead art" "cta art" "stats art";
+    column-gap: 48px;
+    align-items: start;
+  }
+  .hero h1 { grid-area: title; max-width: none; margin: 0 0 14px; }
+  .hero-lead { grid-area: lead; max-width: none; margin: 0 0 20px; }
+  .hero-cta { grid-area: cta; margin: 0 0 16px; }
+  .hero-cta .btn { min-width: 220px; justify-content: center; }
+  .hero-stats { grid-area: stats; }
+  .hero-art { grid-area: art; align-self: center; justify-self: center; width: 100%; max-width: 560px; margin: 0; }
+}
+
 @media (max-width: 720px) {
   .hero { padding: 16px 0 20px; }
   .hero h1 { margin: 0 0 8px; font-size: clamp(32px, 8.6vw, 36px); line-height: 1.08; }

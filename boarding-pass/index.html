@@ -25,11 +25,11 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/PlayfairDisplay-700-sub.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Jost-400-sub.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles/fonts.css?v=20261224v3m">
-  <link rel="stylesheet" href="/styles/ui.css?v=20261224v3m">
-  <link rel="stylesheet" href="/styles/v3.css?v=20261224v3m">
+  <link rel="stylesheet" href="/styles/fonts.css?v=20261224v3p">
+  <link rel="stylesheet" href="/styles/ui.css?v=20261224v3p">
+  <link rel="stylesheet" href="/styles/v3.css?v=20261224v3p">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebApplication","name":"GiftPass Boarding Pass Studio","url":"https://giftpass.github.io/boarding-pass/","applicationCategory":"DesignApplication","operatingSystem":"Any modern browser","browserRequirements":"Requires JavaScript. Works offline after the first load.","description":"Give someone the trip before the trip. This boarding pass studio turns a destination, date and seat into a vintage keepsake card they can hold in their hands — printed at home on US Letter or A4, or shared as a private link. Nothing you type leaves this browser. The on-screen preview is clean and free, ad-supported exports are 1× with a slim “Made with GiftPass” brand strip at the bottom; a planned one-time $2.99 unlock removes the strip and adds 3× HD PNG and vector PDF export (checkout is not connected yet). No account, no uploads — anonymous aggregate analytics only.","isPartOf":{"@type":"WebApplication","name":"GiftPass","url":"https://giftpass.github.io/"},"featureList":["Dedicated Vintage Boarding Pass template with live preview in an isolated Shadow DOM","Three card-style presets and four colour palettes for this template","Local QR code generation — offline, zero uploads","US Letter and A4 single-page print layouts, single card or folding envelope sheet","PNG and JPG export rendered in the browser on demand","Private #hash share links that exclude codes and uploaded images","Per-template draft saved only in this browser (localStorage)"]}
+  {"@context":"https://schema.org","@type":"WebApplication","name":"GiftPass Boarding Pass Studio","url":"https://giftpass.github.io/boarding-pass/","applicationCategory":"DesignApplication","operatingSystem":"Any modern browser","browserRequirements":"Requires JavaScript. Works offline after the first load.","description":"Give someone the trip before the trip. This boarding pass studio turns a destination, date and seat into a vintage keepsake card they can hold in their hands — printed at home on US Letter or A4, or shared as a private link. Nothing you type leaves this browser. The on-screen preview is clean and free, ad-supported exports are 1× with a slim “Made with GiftPass” brand strip at the bottom; a one-time $2.99 Stripe checkout unlock removes the strip and adds 3× HD PNG and vector PDF export (a signed restore code restores it on another device). No account, no uploads — anonymous aggregate analytics only.","isPartOf":{"@type":"WebApplication","name":"GiftPass","url":"https://giftpass.github.io/"},"featureList":["Dedicated Vintage Boarding Pass template with live preview in an isolated Shadow DOM","Three card-style presets and four colour palettes for this template","Local QR code generation — offline, zero uploads","US Letter and A4 single-page print layouts, single card or folding envelope sheet","PNG and JPG export rendered in the browser on demand","Private #hash share links that exclude codes and uploaded images","Per-template draft saved only in this browser (localStorage)"]}
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this a real flight ticket?","acceptedAnswer":{"@type":"Answer","text":"No. Every boarding pass from GiftPass is a keepsake surprise gift card, not an official document. It carries the printed notice “SURPRISE GIFT VOUCHER · NOT FOR TRAVEL / ENTRY”, and the code on the stub is decorative — not scannable and not valid for travel or any booking."}},{"@type":"Question","name":"Will my personal details be uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. GiftPass runs entirely in your browser: names, dates and notes are processed on your device and saved only as a local draft in this browser. There is no account, no uploads — anonymous aggregate analytics only, counted without advertising cookies."}},{"@type":"Question","name":"Can I send the boarding pass as a link instead of printing it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose Copy Share Link and the non-secret fields on the card are encoded after the # in the URL — the part browsers never send to a server. Open the link and the same boarding pass renders on any device. Share links never include uploaded images, eSIM activation strings or gift-card codes."}},{"@type":"Question","name":"Which paper sizes and file types can I export?","acceptedAnswer":{"@type":"Answer","text":"Print or save a single-page vector PDF on US Letter or A4, with an optional folding envelope sheet, or download the card as PNG or JPG. Turn on background graphics in your print dialog for full colour."}}]}
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://giftpass.github.io/"},{"@type":"ListItem","position":2,"name":"Templates","item":"https://giftpass.github.io/#templates"},{"@type":"ListItem","position":3,"name":"Vintage Boarding Pass","item":"https://giftpass.github.io/boarding-pass/"}]}
   </script>
@@ -202,7 +202,7 @@
               <fieldset class="field plain-fieldset"><legend class="field-legend">Sheet layout (Print sheet view)</legend><div class="seg seg-2"><label class="seg-opt"><input type="radio" name="layout" value="single" checked><span><b>Single large card</b><small>One framed keepsake</small></span></label><label class="seg-opt"><input type="radio" name="layout" value="envelope"><span><b>Envelope sheet</b><small>Card + fold &amp; cut wrap</small></span></label></div></fieldset>
               <fieldset class="field plain-fieldset">
                 <legend class="field-legend">About exports</legend>
-                <p class="field-foot" style="margin:0">The preview is clean. Free exports are 1× with a slim “Made with GiftPass” strip at the bottom; the one-time $2.99 unlock removes it and exports 3× HD PNG + vector PDF — checkout launches soon.</p>
+                <p class="field-foot" style="margin:0">The preview is clean. Free exports are 1× with a slim “Made with GiftPass” strip at the bottom; the one-time $2.99 Stripe checkout unlock removes it and exports 3× HD PNG + vector PDF.</p>
               </fieldset>
             </section>
 
@@ -239,7 +239,7 @@
           <button type="button" class="btn btn-secondary" id="share-copy">Copy Share Link</button>
           <button type="button" class="btn btn-unlock" id="unlock-btn">Remove watermark · $2.99 one-time</button>
         </div>
-        <p class="planned-note screen-only">The preview is clean. Free Print / PDF / PNG / JPG export is <b>1×</b> with a slim “Made with GiftPass” strip at the bottom — <b>Remove watermark · $2.99 one-time</b> unlocks <b>3× HD PNG</b> and vector PDF without the strip. Checkout launches soon; no payment is taken today.</p>
+        <p class="planned-note screen-only">The preview is clean. Free Print / PDF / PNG / JPG export is <b>1×</b> with a slim “Made with GiftPass” strip at the bottom — <b>Remove watermark · $2.99 one-time</b> unlocks <b>3× HD PNG</b> and vector PDF without the strip. Checkout runs on Stripe’s secure page and unlocks automatically when you return.</p>
         <p class="export-status" id="export-status" role="status" aria-live="polite"></p>
         <div class="share-box screen-only" id="share-box" hidden>
           <label for="share-output">Share link</label>
@@ -544,25 +544,37 @@
     </div>
   </div>
 
-  <!-- Honest launch-soon dialog shown by entitlement.js — no payment is taken -->
+  <!-- One-time unlock dialog: live Stripe checkout + “Already paid? Restore with code” -->
   <div class="modal-backdrop" id="pay-modal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pay-title" aria-describedby="pay-desc">
       <button type="button" class="modal-x" id="pay-x" aria-label="Close">×</button>
       <p class="modal-eyebrow">ONE-TIME UNLOCK · NO SUBSCRIPTION · NO TIME LIMIT</p>
       <h2 id="pay-title">Remove watermark · $2.99 one-time</h2>
-      <p class="modal-lead" id="pay-desc">Payment checkout launching soon — watermark preview is free right now</p>
+      <p class="modal-lead" id="pay-desc">Secure Stripe checkout — one-time $2.99. After payment you’ll come straight back here and unlock automatically.</p>
       <ul class="modal-list">
         <li>One-time $2.99 — not a subscription, no time limit</li>
         <li>Removes the “Made with GiftPass” strip and unlocks 3× HD PNG + vector PDF (text layer) export</li>
-        <li>Checkout (Creem / Stripe, with a signed unlock code) is not connected yet — no payment is taken today</li>
+        <li>Paid on Stripe’s secure checkout page; your signed restore code brings the unlock back on any device</li>
       </ul>
       <div class="modal-actions">
-        <button type="button" class="btn btn-primary" id="pay-close">Keep the free version (1× + brand strip)</button>
+        <a class="btn btn-primary pay-go" id="pay-go" href="https://buy.stripe.com/8x28wR6304cW5J1byYefC02" rel="noopener">Continue to secure checkout — $2.99</a>
+        <button type="button" class="btn btn-secondary" id="pay-close">Keep the free version (1× + brand strip)</button>
       </div>
+      <details class="pay-restore" id="pay-restore">
+        <summary>Already paid? Restore with code</summary>
+        <div class="pay-restore-body">
+          <label for="pay-restore-input">Paste your restore code (starts with v1.)</label>
+          <div class="pay-restore-row">
+            <input id="pay-restore-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="v1.…" aria-describedby="pay-restore-msg">
+            <button type="button" class="btn btn-primary btn-sm" id="pay-restore-btn">Restore</button>
+          </div>
+          <p class="pay-restore-msg" id="pay-restore-msg" role="status" aria-live="polite"></p>
+        </div>
+      </details>
     </div>
   </div>
 
-  <script src="/app.js?v=20261224v3m"></script>
-  <script src="/consent.js?v=20261224v3m"></script>
+  <script src="/app.js?v=20261224v3p"></script>
+  <script src="/consent.js?v=20261224v3p"></script>
 </body>
 </html>

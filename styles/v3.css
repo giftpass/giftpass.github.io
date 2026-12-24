@@ -4,6 +4,10 @@
    areas, palette ring fix, privacy badge fix, reserved ad slot & consent bar.
    ========================================================================== */
 
+/* ---------- Scrolling stability: disable scroll anchoring so sticky preview never bounces ---------- */
+html, body { overflow-anchor: none; }
+.editor-panel, .workspace, .editor-body, .preview-stage { overflow-anchor: none; }
+
 /* ---------- Brand link + topbar link ---------- */
 a.brand { color: inherit; text-decoration: none; }
 .topbar-link {
@@ -530,7 +534,9 @@ body.reveal-lock { overflow: hidden; }
     box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .75);
   }
   .mini-stage {
-    height: calc(30vh - 44px); min-height: 140px; max-height: 270px;
+    height: calc(30vh - 44px);
+    height: calc(30svh - 44px); /* stable when the mobile address bar hides/shows — no sticky jump */
+    min-height: 140px; max-height: 270px;
     display: flex; align-items: center; justify-content: center;
     padding: 8px 10px 4px; overflow: hidden;
   }
@@ -646,16 +652,31 @@ body.reveal-lock { overflow: hidden; }
     display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
     position: fixed; left: 0; right: 0; bottom: var(--consent-h, 0px); z-index: 120;
     padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
-    background: rgba(13, 18, 29, .97); border-top: 1px solid rgba(201, 163, 92, .38);
+    background: #0d121d; border-top: 1px solid rgba(201, 163, 92, .38);
     box-shadow: 0 -10px 26px rgba(0, 0, 0, .4);
   }
   .mobile-action-bar .btn { width: 100%; min-height: 52px; height: 52px; font-size: 15px; }
-  .mobile-action-bar .btn-ghost { background: transparent; border: 1px solid rgba(233, 205, 143, .45); color: #f3e7ce; }
+  .mobile-action-bar .btn-ghost { background: #141923; border: 1px solid rgba(233, 205, 143, .45); color: #f3e7ce; }
   .mobile-action-bar .btn-primary {
     background: linear-gradient(135deg, #f3d898, #c99b4d 68%, #b98a3f); color: #1b1407; border-color: transparent;
     box-shadow: 0 8px 20px -8px rgba(201, 155, 77, .55), inset 0 1px 0 rgba(255, 255, 255, .35);
   }
   html[data-mobile-tab="preview"] .mobile-action-bar { display: none; }
+
+  /* Footer clearance for the fixed action bar (+ consent bar) on phones: the last footer row
+     (Privacy · Terms · Contact · Cookie preferences) must never sit under the bar. */
+  .page-footer { padding-bottom: calc(88px + var(--consent-h, 0px) + env(safe-area-inset-bottom, 0px)); }
+
+  /* Soft keyboard open (only while an INPUT/TEXTAREA is focused and the viewport really shrank):
+     collapse the sticky preview to a thin 38px bar and hide the bottom action bar, so the whole
+     area above the keyboard belongs to the field being typed in. */
+  body.is-kb-open .mini-preview .mini-stage { display: none !important; }
+  body.is-kb-open .mini-preview { position: static; box-shadow: none; }
+  body.is-kb-open .mini-toggle { min-height: 38px; height: 38px; padding: 0 12px; }
+  body.is-kb-open .mobile-action-bar { display: none !important; }
+  body.is-kb-open .editor-panel { padding-bottom: 16px; }
+  body.is-kb-open #editor-form input, body.is-kb-open #editor-form textarea, body.is-kb-open #editor-form select { scroll-margin-top: 52px; scroll-margin-bottom: 12px; }
+  body.is-kb-open .page-footer { padding-bottom: 0; }
 
   /* one screen = one pane */
   html[data-mobile-tab="edit"] .preview-stage { display: none !important; }

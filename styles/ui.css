@@ -427,6 +427,21 @@ html[data-watermark="off"] .stage-state { border-color: rgba(120, 200, 150, .4);
 .modal-note p b { font-weight: 600; color: #3f3730; }
 .modal-actions { display: flex; gap: 9px; flex-wrap: wrap; }
 .modal-actions .btn { flex: 1 1 auto; padding: 11px 14px; font-size: 12.5px; white-space: normal; }
+.modal-actions .pay-go { flex: 1 1 100%; display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; min-height: 48px; font-weight: 600; }
+.pay-restore { margin-top: 14px; border-top: 1px solid #e4d6bb; padding-top: 6px; }
+.pay-restore summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; min-height: 44px; font-family: var(--font-ui); font-weight: 600; font-size: 12px; letter-spacing: .04em; color: #6d6557; }
+.pay-restore summary::-webkit-details-marker { display: none; }
+.pay-restore summary::before { content: "▸"; font-size: 11px; color: #9a732f; }
+.pay-restore[open] summary::before { content: "▾"; }
+.pay-restore summary:hover { color: #1c212c; }
+.pay-restore-body { display: grid; gap: 8px; padding: 4px 0 2px; }
+.pay-restore-body label { font-family: var(--font-ui); font-size: 12px; color: #5f5748; }
+.pay-restore-row { display: flex; gap: 8px; }
+.pay-restore-row input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid #cfc3ad; border-radius: 10px; background: #fffdf9; color: #242832; font-family: var(--font-ui); font-size: 16px; }
+.pay-restore-row input:focus { outline: none; border-color: #b58a45; box-shadow: 0 0 0 3px rgba(201, 163, 92, .28); }
+.pay-restore-row .btn { flex: 0 0 auto; min-height: 44px; padding: 0 14px; }
+.pay-restore-msg { margin: 0; min-height: 1.1em; font-family: var(--font-ui); font-size: 12px; line-height: 1.45; color: #5f5748; }
+.pay-restore-msg.is-error { color: #9c2f25; }
 
 /* ==========================================================================
    Editor UI — style presets, preset chips, uploads, checkbox
