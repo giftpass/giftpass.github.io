@@ -25,9 +25,9 @@
   <link rel="icon" href="/assets/favicon.svg?v=20261224v41" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/PlayfairDisplay-700-sub.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Jost-400-sub.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles/fonts.css?v=20261225v1">
-  <link rel="stylesheet" href="/styles/ui.css?v=20261225v1">
-  <link rel="stylesheet" href="/styles/v3.css?v=20261225v1">
+  <link rel="stylesheet" href="/styles/fonts.css?v=20261226v1">
+  <link rel="stylesheet" href="/styles/ui.css?v=20261226v1">
+  <link rel="stylesheet" href="/styles/v3.css?v=20261226v1">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebApplication","name":"GiftPass Boarding Pass Studio","url":"https://giftpass.github.io/boarding-pass/","applicationCategory":"DesignApplication","operatingSystem":"Any modern browser","browserRequirements":"Requires JavaScript. Works offline after the first load.","description":"Give someone the trip before the trip. This boarding pass studio turns a destination, date and seat into a vintage keepsake card they can hold in their hands — printed at home on US Letter or A4, or shared as a private link. Nothing you type leaves this browser. The on-screen preview is clean and free, ad-supported exports are 1× with a slim “Made with GiftPass” brand strip at the bottom; a one-time $2.99 Stripe checkout unlock removes the strip and adds 3× HD PNG and vector PDF export (a signed restore code restores it on another device). No account, no uploads — anonymous aggregate analytics only.","isPartOf":{"@type":"WebApplication","name":"GiftPass","url":"https://giftpass.github.io/"},"featureList":["Dedicated Vintage Boarding Pass template with live preview in an isolated Shadow DOM","Three card-style presets and four colour palettes for this template","Local QR code generation — offline, zero uploads","US Letter and A4 single-page print layouts, single card or folding envelope sheet","PNG and JPG export rendered in the browser on demand","Private #hash share links that exclude codes and uploaded images","Per-template draft saved only in this browser (localStorage)"]}
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this a real flight ticket?","acceptedAnswer":{"@type":"Answer","text":"No. Every boarding pass from GiftPass is a keepsake surprise gift card, not an official document. It carries the printed notice “SURPRISE GIFT VOUCHER · NOT FOR TRAVEL / ENTRY”, and the code on the stub is decorative — not scannable and not valid for travel or any booking."}},{"@type":"Question","name":"Will my personal details be uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. GiftPass runs entirely in your browser: names, dates and notes are processed on your device and saved only as a local draft in this browser. There is no account, no uploads — anonymous aggregate analytics only, counted without advertising cookies."}},{"@type":"Question","name":"Can I send the boarding pass as a link instead of printing it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose Copy Share Link and the non-secret fields on the card are encoded after the # in the URL — the part browsers never send to a server. Open the link and the same boarding pass renders on any device. Share links never include uploaded images, eSIM activation strings or gift-card codes."}},{"@type":"Question","name":"Which paper sizes and file types can I export?","acceptedAnswer":{"@type":"Answer","text":"Print or save a single-page vector PDF on US Letter or A4, with an optional folding envelope sheet, or download the card as PNG or JPG. Turn on background graphics in your print dialog for full colour."}}]}
@@ -563,14 +563,19 @@
         <button type="button" class="sheet-x" id="sheet-close" aria-label="Close">×</button>
       </div>
       <div class="sheet-opts">
-        <div class="sheet-row">
+        <div class="sheet-formats" role="group" aria-label="Export formats">
           <button type="button" class="btn btn-gold sheet-opt" id="sheet-png">PNG</button>
-          <button type="button" class="btn btn-soft sheet-unlock" id="sheet-unlock-btn">Remove watermark · $2.99 one-time</button>
+          <button type="button" class="btn btn-soft sheet-opt" id="sheet-jpg">JPG</button>
+          <button type="button" class="btn btn-soft sheet-opt" id="sheet-print">Print / PDF</button>
         </div>
-        <button type="button" class="btn btn-soft sheet-opt" id="sheet-jpg">JPG</button>
-        <button type="button" class="btn btn-soft sheet-opt" id="sheet-print">Print / PDF</button>
+        <div class="sheet-upgrade">
+          <p class="sheet-upgrade-lead">Free exports add a small “Made with GiftPass” strip at the bottom.</p>
+          <button type="button" class="btn btn-soft sheet-unlock" id="sheet-unlock-btn">
+            <span class="su-main"><span class="su-star" aria-hidden="true">✦</span><span class="su-main-text">Remove watermark · $2.99 one-time</span></span>
+            <small class="su-sub">No strip · 3× HD PNG + print-ready PDF · one-time unlock, restore code for any device</small>
+          </button>
+        </div>
       </div>
-      <p class="sheet-note">Free export adds a small GiftPass strip at the bottom.</p>
     </div>
   </div>
 
@@ -604,7 +609,7 @@
     </div>
   </div>
 
-  <script src="/app.js?v=20261225v1"></script>
-  <script src="/consent.js?v=20261225v1"></script>
+  <script src="/app.js?v=20261226v1"></script>
+  <script src="/consent.js?v=20261226v1"></script>
 </body>
 </html>

@@ -25,9 +25,9 @@
   <link rel="icon" href="/assets/favicon.svg?v=20261224v41" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/PlayfairDisplay-700-sub.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Jost-400-sub.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles/fonts.css?v=20261225v1">
-  <link rel="stylesheet" href="/styles/ui.css?v=20261225v1">
-  <link rel="stylesheet" href="/styles/v3.css?v=20261225v1">
+  <link rel="stylesheet" href="/styles/fonts.css?v=20261226v1">
+  <link rel="stylesheet" href="/styles/ui.css?v=20261226v1">
+  <link rel="stylesheet" href="/styles/v3.css?v=20261226v1">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebApplication","name":"GiftPass Concert Ticket Studio","url":"https://giftpass.github.io/concert-ticket/","applicationCategory":"DesignApplication","operatingSystem":"Any modern browser","browserRequirements":"Requires JavaScript. Works offline after the first load.","description":"Announce the show before the night. Fill in the artist, venue, date and seat and print a serrated keepsake ticket that says “you're going” — made in your browser, with nothing uploaded. The on-screen preview is clean and free, ad-supported exports are 1× with a slim “Made with GiftPass” brand strip at the bottom; a one-time $2.99 Stripe checkout unlock removes the strip and adds 3× HD PNG and vector PDF export (a signed restore code restores it on another device). No account, no uploads — anonymous aggregate analytics only.","isPartOf":{"@type":"WebApplication","name":"GiftPass","url":"https://giftpass.github.io/"},"featureList":["Dedicated Live Concert Reveal template with live preview in an isolated Shadow DOM","Three card-style presets and four colour palettes for this template","Local QR code generation — offline, zero uploads","US Letter and A4 single-page print layouts, single card or folding envelope sheet","PNG and JPG export rendered in the browser on demand","Private #hash share links that exclude codes and uploaded images","Per-template draft saved only in this browser (localStorage)"]}
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the concert ticket valid for entry?","acceptedAnswer":{"@type":"Answer","text":"No. It is a keepsake reveal card, not a real ticket. It prints “SURPRISE GIFT VOUCHER · NOT FOR TRAVEL / ENTRY” and cannot be used for admission — buy the real tickets separately and use this card to reveal them."}},{"@type":"Question","name":"Can I use a real artist or venue name?","acceptedAnswer":{"@type":"Answer","text":"Yes, type any artist, show and venue you like. The sample text uses a fictional act (The Midnight Hours) and a fictional venue (The Starlight Pavilion) so the default never imitates a real ticket."}},{"@type":"Question","name":"Is my event information private?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everything happens in this browser tab: there is no account, no uploads — anonymous aggregate analytics only, counted without advertising cookies. Drafts stay in this browser's local storage and can be cleared at any time."}},{"@type":"Question","name":"What can I export?","acceptedAnswer":{"@type":"Answer","text":"Print or save a one-page vector PDF on US Letter or A4, download a PNG or JPG of the ticket, or choose Copy Share Link to send the card without printing it."}}]}
@@ -530,14 +530,19 @@
         <button type="button" class="sheet-x" id="sheet-close" aria-label="Close">×</button>
       </div>
       <div class="sheet-opts">
-        <div class="sheet-row">
+        <div class="sheet-formats" role="group" aria-label="Export formats">
           <button type="button" class="btn btn-gold sheet-opt" id="sheet-png">PNG</button>
-          <button type="button" class="btn btn-soft sheet-unlock" id="sheet-unlock-btn">Remove watermark · $2.99 one-time</button>
+          <button type="button" class="btn btn-soft sheet-opt" id="sheet-jpg">JPG</button>
+          <button type="button" class="btn btn-soft sheet-opt" id="sheet-print">Print / PDF</button>
         </div>
-        <button type="button" class="btn btn-soft sheet-opt" id="sheet-jpg">JPG</button>
-        <button type="button" class="btn btn-soft sheet-opt" id="sheet-print">Print / PDF</button>
+        <div class="sheet-upgrade">
+          <p class="sheet-upgrade-lead">Free exports add a small “Made with GiftPass” strip at the bottom.</p>
+          <button type="button" class="btn btn-soft sheet-unlock" id="sheet-unlock-btn">
+            <span class="su-main"><span class="su-star" aria-hidden="true">✦</span><span class="su-main-text">Remove watermark · $2.99 one-time</span></span>
+            <small class="su-sub">No strip · 3× HD PNG + print-ready PDF · one-time unlock, restore code for any device</small>
+          </button>
+        </div>
       </div>
-      <p class="sheet-note">Free export adds a small GiftPass strip at the bottom.</p>
     </div>
   </div>
 
@@ -571,7 +576,7 @@
     </div>
   </div>
 
-  <script src="/app.js?v=20261225v1"></script>
-  <script src="/consent.js?v=20261225v1"></script>
+  <script src="/app.js?v=20261226v1"></script>
+  <script src="/consent.js?v=20261226v1"></script>
 </body>
 </html>

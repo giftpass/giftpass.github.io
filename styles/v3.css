@@ -475,17 +475,31 @@ body.reveal-lock { overflow: hidden; }
 .sheet-head h2 { margin: 0; font-family: var(--font-ui); font-weight: 600; font-size: 16px; letter-spacing: .02em; }
 .sheet-x { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #dbcfba; background: #fffdf9; color: #5c5345; font-size: 22px; line-height: 1; cursor: pointer; }
 .sheet-opts { display: flex; flex-direction: column; gap: 8px; }
-.sheet-row { display: grid; grid-template-columns: minmax(84px, .72fr) 1.6fr; gap: 8px; align-items: stretch; }
+.sheet-formats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: stretch; }
 .sheet-opts .btn { width: 100%; min-height: 52px; font-size: 15px; white-space: normal; }
 .sheet-opts .sheet-opt { height: 52px; }
 .sheet-opts .btn-gold {
   background: linear-gradient(135deg, #f3d898, #c99b4d 68%, #b98a3f); color: #1b1407;
   border-color: transparent; box-shadow: 0 8px 20px -8px rgba(201, 155, 77, .55), inset 0 1px 0 rgba(255, 255, 255, .35);
 }
-.sheet-opts .sheet-unlock {
-  height: auto; min-height: 52px; padding: 6px 10px; font-size: 13px; line-height: 1.25;
-  color: #7a5a22; border-color: #d7c09a; background: #fff9ec;
+/* Paid upgrade lives in its own bordered band below the format tiles — never a 4th format tile */
+.sheet-upgrade {
+  margin-top: 4px; padding-top: 12px;
+  border-top: 1px dashed #d8ccb6;
+  display: flex; flex-direction: column; gap: 8px;
 }
+.sheet-upgrade-lead { margin: 0; text-align: center; font-size: 12px; line-height: 1.4; color: #6d6557; }
+.sheet-opts .sheet-unlock {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  height: auto; min-height: 60px; padding: 10px 12px;
+  font-size: 14px; line-height: 1.25; border-radius: 12px;
+  color: #6b4a12; border: 1.5px solid #c9a227; background: #fff9ec;
+  box-shadow: 0 8px 18px -12px rgba(201, 162, 39, .6);
+}
+.sheet-opts .sheet-unlock:hover { background: #fff4d9; }
+.sheet-opts .sheet-unlock .su-main { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; line-height: 1.25; }
+.sheet-opts .sheet-unlock .su-star { color: #b98a3f; font-size: 13px; line-height: 1; }
+.sheet-opts .sheet-unlock .su-sub { font-size: 11.5px; font-weight: 500; line-height: 1.35; color: #7a6030; white-space: normal; }
 .sheet-note { margin: 10px 0 0; text-align: center; font-size: 12.5px; color: #6d6557; }
 
 @media screen and (max-width: 1023px) {

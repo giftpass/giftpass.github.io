@@ -25,9 +25,9 @@
   <link rel="icon" href="/assets/favicon.svg?v=20261224v41" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/PlayfairDisplay-700-sub.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Jost-400-sub.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles/fonts.css?v=20261225v1">
-  <link rel="stylesheet" href="/styles/ui.css?v=20261225v1">
-  <link rel="stylesheet" href="/styles/v3.css?v=20261225v1">
+  <link rel="stylesheet" href="/styles/fonts.css?v=20261226v1">
+  <link rel="stylesheet" href="/styles/ui.css?v=20261226v1">
+  <link rel="stylesheet" href="/styles/v3.css?v=20261226v1">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebApplication","name":"GiftPass Dinner Voucher Studio","url":"https://giftpass.github.io/dinner-voucher/","applicationCategory":"DesignApplication","operatingSystem":"Any modern browser","browserRequirements":"Requires JavaScript. Works offline after the first load.","description":"Clear the evening. Fill in the restaurant, date and what's on the menu and print a keepsake dinner voucher that does the inviting for you. The on-screen preview is clean and free, ad-supported exports are 1× with a slim “Made with GiftPass” brand strip at the bottom; a one-time $2.99 Stripe checkout unlock removes the strip and adds 3× HD PNG and vector PDF export (a signed restore code restores it on another device). No account, no uploads — anonymous aggregate analytics only.","isPartOf":{"@type":"WebApplication","name":"GiftPass","url":"https://giftpass.github.io/"},"featureList":["Dedicated Dinner Date / Afternoon Tea template with live preview in an isolated Shadow DOM","Three card-style presets and four colour palettes for this template","Local QR code generation — offline, zero uploads","US Letter and A4 single-page print layouts, single card or folding envelope sheet","PNG and JPG export rendered in the browser on demand","Private #hash share links that exclude codes and uploaded images","Per-template draft saved only in this browser (localStorage)"]}
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this a restaurant reservation or paid booking?","acceptedAnswer":{"@type":"Answer","text":"No. It is a keepable gift voucher, not a reservation and not a paid booking — the card prints “SURPRISE GIFT VOUCHER · NOT A PAID BOOKING”. Book the table with the restaurant yourself and use the voucher to present the plan."}},{"@type":"Question","name":"Can I list several dishes or treats on the voucher?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type the menu items separated by commas and GiftPass turns them into small chips on the card, up to six items."}},{"@type":"Question","name":"Is my information private?","acceptedAnswer":{"@type":"Answer","text":"Yes. The voucher is generated in your browser: no account, no uploads — anonymous aggregate analytics only, counted without advertising cookies. Drafts are kept in this browser's local storage and can be cleared any time."}},{"@type":"Question","name":"Can I send the voucher as a link?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose Copy Share Link and the non-secret fields are stored after the # in the URL, never sent to a server. The link reopens the same voucher on the recipient's device."}}]}
@@ -520,14 +520,19 @@
         <button type="button" class="sheet-x" id="sheet-close" aria-label="Close">×</button>
       </div>
       <div class="sheet-opts">
-        <div class="sheet-row">
+        <div class="sheet-formats" role="group" aria-label="Export formats">
           <button type="button" class="btn btn-gold sheet-opt" id="sheet-png">PNG</button>
-          <button type="button" class="btn btn-soft sheet-unlock" id="sheet-unlock-btn">Remove watermark · $2.99 one-time</button>
+          <button type="button" class="btn btn-soft sheet-opt" id="sheet-jpg">JPG</button>
+          <button type="button" class="btn btn-soft sheet-opt" id="sheet-print">Print / PDF</button>
         </div>
-        <button type="button" class="btn btn-soft sheet-opt" id="sheet-jpg">JPG</button>
-        <button type="button" class="btn btn-soft sheet-opt" id="sheet-print">Print / PDF</button>
+        <div class="sheet-upgrade">
+          <p class="sheet-upgrade-lead">Free exports add a small “Made with GiftPass” strip at the bottom.</p>
+          <button type="button" class="btn btn-soft sheet-unlock" id="sheet-unlock-btn">
+            <span class="su-main"><span class="su-star" aria-hidden="true">✦</span><span class="su-main-text">Remove watermark · $2.99 one-time</span></span>
+            <small class="su-sub">No strip · 3× HD PNG + print-ready PDF · one-time unlock, restore code for any device</small>
+          </button>
+        </div>
       </div>
-      <p class="sheet-note">Free export adds a small GiftPass strip at the bottom.</p>
     </div>
   </div>
 
@@ -561,7 +566,7 @@
     </div>
   </div>
 
-  <script src="/app.js?v=20261225v1"></script>
-  <script src="/consent.js?v=20261225v1"></script>
+  <script src="/app.js?v=20261226v1"></script>
+  <script src="/consent.js?v=20261226v1"></script>
 </body>
 </html>

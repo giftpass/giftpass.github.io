@@ -25,9 +25,9 @@
   <link rel="icon" href="/assets/favicon.svg?v=20261224v41" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/PlayfairDisplay-700-sub.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Jost-400-sub.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles/fonts.css?v=20261225v1">
-  <link rel="stylesheet" href="/styles/ui.css?v=20261225v1">
-  <link rel="stylesheet" href="/styles/v3.css?v=20261225v1">
+  <link rel="stylesheet" href="/styles/fonts.css?v=20261226v1">
+  <link rel="stylesheet" href="/styles/ui.css?v=20261226v1">
+  <link rel="stylesheet" href="/styles/v3.css?v=20261226v1">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebApplication","name":"GiftPass Spa Pass Studio","url":"https://giftpass.github.io/spa-pass/","applicationCategory":"DesignApplication","operatingSystem":"Any modern browser","browserRequirements":"Requires JavaScript. Works offline after the first load.","description":"Wrap up a bit of calm. Fill in the treatment, duration and valid-until date and print a spa pass that feels as relaxing as the day itself. The on-screen preview is clean and free, ad-supported exports are 1× with a slim “Made with GiftPass” brand strip at the bottom; a one-time $2.99 Stripe checkout unlock removes the strip and adds 3× HD PNG and vector PDF export (a signed restore code restores it on another device). No account, no uploads — anonymous aggregate analytics only.","isPartOf":{"@type":"WebApplication","name":"GiftPass","url":"https://giftpass.github.io/"},"featureList":["Dedicated Spa Day & Massage Pass template with live preview in an isolated Shadow DOM","Three card-style presets and four colour palettes for this template","Local QR code generation — offline, zero uploads","US Letter and A4 single-page print layouts, single card or folding envelope sheet","PNG and JPG export rendered in the browser on demand","Private #hash share links that exclude codes and uploaded images","Per-template draft saved only in this browser (localStorage)"]}
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this a redeemable spa voucher?","acceptedAnswer":{"@type":"Answer","text":"No. It is a personal keepsake gift pass, not a paid booking or a redeemable voucher from the spa. It prints “SURPRISE GIFT VOUCHER · NOT A PAID BOOKING”; book the appointment directly with the spa."}},{"@type":"Question","name":"What does the valid-until date do?","acceptedAnswer":{"@type":"Answer","text":"It prints as a neat “Valid until …” line on the pass. Leave the date empty and the card shows “No expiry date” instead of a broken date."}},{"@type":"Question","name":"Is my information private?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everything is built in your browser: no account, no uploads — anonymous aggregate analytics only, counted without advertising cookies. Your draft stays in this browser's local storage until you clear it."}},{"@type":"Question","name":"Can I share the pass as a link?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose Copy Share Link to encode the card's non-secret fields after the # in the URL; the link reopens the same pass on another device without uploading anything."}}]}
@@ -476,14 +476,19 @@
         <button type="button" class="sheet-x" id="sheet-close" aria-label="Close">×</button>
       </div>
       <div class="sheet-opts">
-        <div class="sheet-row">
+        <div class="sheet-formats" role="group" aria-label="Export formats">
           <button type="button" class="btn btn-gold sheet-opt" id="sheet-png">PNG</button>
-          <button type="button" class="btn btn-soft sheet-unlock" id="sheet-unlock-btn">Remove watermark · $2.99 one-time</button>
+          <button type="button" class="btn btn-soft sheet-opt" id="sheet-jpg">JPG</button>
+          <button type="button" class="btn btn-soft sheet-opt" id="sheet-print">Print / PDF</button>
         </div>
-        <button type="button" class="btn btn-soft sheet-opt" id="sheet-jpg">JPG</button>
-        <button type="button" class="btn btn-soft sheet-opt" id="sheet-print">Print / PDF</button>
+        <div class="sheet-upgrade">
+          <p class="sheet-upgrade-lead">Free exports add a small “Made with GiftPass” strip at the bottom.</p>
+          <button type="button" class="btn btn-soft sheet-unlock" id="sheet-unlock-btn">
+            <span class="su-main"><span class="su-star" aria-hidden="true">✦</span><span class="su-main-text">Remove watermark · $2.99 one-time</span></span>
+            <small class="su-sub">No strip · 3× HD PNG + print-ready PDF · one-time unlock, restore code for any device</small>
+          </button>
+        </div>
       </div>
-      <p class="sheet-note">Free export adds a small GiftPass strip at the bottom.</p>
     </div>
   </div>
 
@@ -517,7 +522,7 @@
     </div>
   </div>
 
-  <script src="/app.js?v=20261225v1"></script>
-  <script src="/consent.js?v=20261225v1"></script>
+  <script src="/app.js?v=20261226v1"></script>
+  <script src="/consent.js?v=20261226v1"></script>
 </body>
 </html>

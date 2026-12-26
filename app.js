@@ -2717,7 +2717,15 @@
         ub.setAttribute('aria-label', paid ? 'Unlocked. Copy your restore code' : UNLOCK_LABEL);
       }
       const sub = $('#sheet-unlock-btn');
-      if (sub) sub.textContent = paid ? 'Unlocked · Copy restore code' : UNLOCK_LABEL;
+      if (sub) {
+        const subLbl = sub.querySelector('.su-main-text');
+        const label = paid ? 'Unlocked · Copy restore code' : UNLOCK_LABEL;
+        if (subLbl) subLbl.textContent = label; else sub.textContent = label;
+        const subNote = sub.querySelector('.su-sub');
+        if (subNote) subNote.textContent = paid
+          ? 'Unlocked on this device — your restore code works on any device'
+          : 'No strip · 3× HD PNG + print-ready PDF · one-time unlock, restore code for any device';
+      }
       window.__gpUnlocked = paid;
       return paid;
     }
